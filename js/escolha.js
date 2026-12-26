@@ -44,12 +44,13 @@ campo.oninput = filtra; $('#busca').onsubmit = async e => { e.preventDefault(); 
 
 /* ---------- voz ---------- */
 let ouvindo = null, pulso = null;
-function paraVoz() { ouvindo = null; falar.classList.remove('on'); falar.setAttribute('aria-label', 'Falar o que tem'); pulso?.stop?.(); pulso = null; anima(falar, { scale: 1 }, { duration: .15 }); campo.placeholder = 'Ovo, arroz, queijo…'; }
+function paraVoz() { ouvindo = null; falar.classList.remove('on', 'aberto'); falar.setAttribute('aria-label', 'Falar o que tem'); pulso?.stop?.(); pulso = null; anima(falar, { scale: 1 }, { duration: .15 }); campo.placeholder = 'Ovo, arroz, queijo…'; }
 falar.onclick = () => {
   if (ouvindo) return ouvindo.para(); if (!temVoz()) { campo.focus(); return aviso('Toque no microfone do teclado e fale o que tem.'); }
-  toque(20); falar.classList.add('on'); falar.setAttribute('aria-label', 'Parar de ouvir'); campo.placeholder = 'Pode falar…'; if (!calmo) pulso = anima(falar, { scale: [1, 1.13, 1] }, { duration: .9, repeat: Infinity, ease: 'easeInOut' });
+  toque(20); falar.classList.add('on'); falar.setAttribute('aria-label', 'Pronto, parar de ouvir'); campo.placeholder = 'Abrindo o microfone…';
+  const abriu = () => { campo.placeholder = 'Pode falar o que tem…'; toque([12, 40, 12]); falar.classList.add('aberto'); if (!calmo) pulso = anima(falar, { scale: [1, 1.13, 1] }, { duration: .9, repeat: Infinity, ease: 'easeInOut' }); };
   let fila = Promise.resolve(), total = 0; const poeOuvidos = t => { campo.value = t; const ids = leIngredientes(t).filter(x => !tem.has(x)); fila = fila.then(() => poeVarios(ids)).then(n => { total += n; }); };
-  try { ouvindo = escuta({ aoOuvir: poeOuvidos, aoFim: async t => { paraVoz(); if (t) poeOuvidos(t); await fila; campo.value = ''; filtra(); if (t) aviso(total ? `Pus ${total} ${total === 1 ? 'coisa' : 'coisas'} na geladeira.` : leIngredientes(t).length ? 'Isso já está na geladeira.' : 'Não reconheci nenhum ingrediente. Tente falar um por um.'); }, aoErro: m => { paraVoz(); aviso(m); } }); } catch { paraVoz(); aviso('O microfone não abriu. Dá pra escrever.'); }
+  try { ouvindo = escuta({ aoAbrir: abriu, pausa: t => / (?:e|de|um|uma|mais|tem|tambem|também)$/i.test(t) ? 2800 : 2000, aoOuvir: poeOuvidos, aoFim: async t => { paraVoz(); if (t) poeOuvidos(t); await fila; campo.value = ''; filtra(); if (t) aviso(total ? `Pus ${total} ${total === 1 ? 'coisa' : 'coisas'} na geladeira.` : leIngredientes(t).length ? 'Isso já está na geladeira.' : 'Não reconheci nenhum ingrediente. Tente falar um por um.'); }, aoErro: m => { paraVoz(); aviso(m); } }); } catch { paraVoz(); aviso('O microfone não abriu. Dá pra escrever.'); }
 };
 
 $('#esvazia').onclick = () => { const l = [...tem]; l.forEach(id => marca(id, false)); aviso('Geladeira vazia.', 'Desfazer', () => l.forEach(id => marca(id, true))); };

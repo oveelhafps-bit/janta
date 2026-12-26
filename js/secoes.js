@@ -21,12 +21,12 @@ export function liga(abre) {
     anima(its, { opacity: 0, y: 14 }, SAI); await anima(k, { y: 90, opacity: 0, rotate: 8 }, { duration: .25, ease: 'easeIn' }).finished; await espera(120);
   });
 
-  /* o cardápio inteiro, em duas filas que andam devagar. Os 58 desenhos saem aos poucos, quando a vitrine está chegando */
+  /* o cardápio inteiro, em duas filas que andam devagar. Cada dia aparece um pedaço dele, e os desenhos saem aos poucos, quando a vitrine está chegando */
   const F = [], fila = (img, faz) => { F.push([img, faz]); return img; }, desenha = () => { const t = performance.now(); while (F.length && performance.now() - t < 9) { const [img, faz] = F.shift(); img.src = faz(); } if (F.length) setTimeout(desenha, 16); };
   new IntersectionObserver(([q], o) => { if (q.isIntersecting) { o.disconnect(); desenha(); } }, { rootMargin: '1400px 0px' }).observe($('.esteira'));
   const pratoM = r => { const c = encaixa(r, new Set(r.precisa.flat().concat(r.combina)), false); return el('button.prato-m', { onclick: () => abre(r.id) }, el('span.pr', {}, fila(el('img', { alt: '', width: 112, height: 112, decoding: 'async' }), () => pratoImg(r.id, c.escolha.concat(c.extras)))), el('b', {}, r.n), el('span.min', {}, ic('relogio'), `${r.min} min`)); };
-  const JANTAS = RECEITAS.filter(r => r.quando !== 'lanche'), meio = Math.ceil(JANTAS.length / 2); $$('.esteira').forEach((e, i) => {
-    const pista = el('div', {}, (i ? JANTAS.slice(meio) : JANTAS.slice(0, meio)).map(pratoM)); e.append(pista); if (calmo) return;
+  const hoje = Math.floor(Date.now() / 864e5), V = Array.from({ length: 88 }, (_, i) => RECEITAS[(hoje * 88 + i) * 37 % RECEITAS.length]), meio = Math.ceil(V.length / 2); $$('.esteira').forEach((e, i) => {
+    const pista = el('div', {}, (i ? V.slice(meio) : V.slice(0, meio)).map(pratoM)); e.append(pista); if (calmo) return;
     let x = 0, d = i ? -1 : 1, para = 0, ult = 0, vivo = false; const max = () => pista.scrollWidth - e.clientWidth; if (i) { x = Math.min(900, max()); } const mexeu = () => { para = performance.now() + 3500; };
     for (const ev of ['pointerdown', 'wheel', 'touchmove', 'focusin']) e.addEventListener(ev, mexeu, { passive: true }); e.addEventListener('pointerenter', a => { if (a.pointerType === 'mouse') para = Infinity; }); e.addEventListener('pointerleave', a => { if (a.pointerType === 'mouse') para = 0; });
     const anda = t => { if (!vivo) return; requestAnimationFrame(anda); const dt = Math.min(50, t - (ult || t)); ult = t; if (t < para) return; x += d * dt * .026; if (x > max() - e.scrollLeft) d = -1; if (x < -e.scrollLeft) d = 1; pista.style.transform = `translate3d(${-x}px,0,0)`; };

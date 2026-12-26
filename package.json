@@ -1,1 +1,1 @@
-{ "name": "janta", "private": true, "type": "module", "scripts": { "teste": "node testes/motor.mjs && node testes/fit.mjs" } }
+{ "name": "janta", "private": true, "type": "module", "scripts": { "teste": "node testes/motor.mjs && node testes/fit.mjs && node testes/plano.mjs" } }

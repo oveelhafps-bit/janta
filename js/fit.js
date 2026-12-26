@@ -2,9 +2,7 @@
 import { $, $$, el, ic, anima, depois, calmo, espera, stagger, MOLA, PULO, SAI, toque, aviso, folha } from './ui.js';
 import { registra, vai, vista } from './nav.js';
 import * as D from './diario.js';
-import { RECEITAS, encaixa } from './motor.js';
-import { nutre, ehFit } from './nutri.js';
-import { pratoImg } from './pratos.js';
+import { leves, foto, abreLivro } from './livro.js';
 import { abreComer, abreItem, figura } from './comer.js';
 import { abreCorpo } from './corpo.js';
 import { TREINOS, abreTreino, abreFora, gastoDe } from './treino.js';
@@ -43,13 +41,8 @@ function refeicao([id, nome], itens) {
 const comer = (m, falando) => abreComer({ dia, m: m || (dia === D.hoje() ? D.refeicaoDeAgora() : 'almoco'), falando, aoPor: () => pinta(true) });
 
 /* ---------- receitas leves ---------- */
-const encaixada = r => encaixa(r, new Set(r.precisa.flat().concat(r.combina)), false), simples = r => encaixa(r, new Set(), false); let FIT = null; const fits = () => FIT ||= RECEITAS.map(r => [r, simples(r)]).filter(([, c]) => ehFit(c)).map(([r, c]) => ({ r, n: nutre(c) }));
-const foto = r => { const c = encaixada(r); return pratoImg(r.id, c.escolha.concat(c.extras)); }, abreR = (id, e) => { const i = $('img', e)?.getBoundingClientRect(); if (i) viagem.de = { x: i.left, y: i.top, w: i.width, h: i.height }; vai('receita', { id }); };
+const abreR = (id, e) => { const i = $('img', e)?.getBoundingClientRect(); if (i) viagem.de = { x: i.left, y: i.top, w: i.width, h: i.height }; vai('receita', { id }); };
 const cartaR = ({ r, n }) => el('button.prato-m', { onclick: e => abreR(r.id, e.currentTarget) }, el('span.pr', {}, el('img', { src: foto(r), alt: '', width: 112, height: 112 })), el('b', {}, r.n), el('span.f-kc', {}, `${n.k} kcal`), el('span.f-pt', {}, `${n.p} g de proteína`));
-export function abreReceitas() {
-  const F = [['Tudo', () => true], ['Almoço e janta', x => !x.r.quando], ['Café e lanche', x => x.r.quando === 'lanche' || x.r.id === 'crepioca' || x.r.id === 'panquecabanana'], ['Até 20 min', x => x.r.min <= 20], ['Mais proteína', x => x.n.p >= 30], ['Até 300 kcal', x => x.n.k <= 300], ['Sem carne', x => !!encaixa(x.r, new Set(), true)]]; let q = F[0]; const ul = el('ul.f-lista'), fs = el('div.t-chips', { role: 'radiogroup', 'aria-label': 'Filtrar' }, F.map(x => el('button', { type: 'button', role: 'radio', 'aria-checked': x === q, onclick: e => { q = x; toque(8); $$('button', fs).forEach(b => b.setAttribute('aria-checked', b === e.currentTarget)); pinta2(); } }, x[0])));
-  const f = folha('Receitas leves', fs, ul); const pinta2 = () => { ul.replaceChildren(...fits().filter(q[1]).map(({ r, n }) => el('li', {}, el('button', { onclick: () => { f.fecha(); vai('receita', { id: r.id }); } }, el('span.pr', {}, el('img', { src: foto(r), alt: '', loading: 'lazy', width: 64, height: 64 })), el('span.tx', {}, el('b', {}, r.n), el('small', {}, `${r.min} min, ${n.p} g de proteína`)), el('em', {}, `${n.k}`, el('i', {}, 'kcal')))))); if (!calmo) anima([...ul.children].slice(0, 9), { opacity: [0, 1], x: [30, 0] }, { ...MOLA, delay: stagger(.03) }); }; pinta2(); return f;
-}
 
 /* ---------- treino e semana ---------- */
 function treino() {
@@ -72,10 +65,10 @@ const rotulo = d => { const h = D.hoje(); return d === h ? 'Hoje' : d === D.mais
 function monta() {
   semana.vista = false; Object.assign(visto, { k: 0, p: 0, c: 0, g: 0, a: 0 }); bon?.para(); bon = null; prato = discoVazio(); prato._f = 0; potes = [pote('Proteína', 'p', '#e2493a', '#a8231c'), pote('Carboidrato', 'c', '#ffb92e', '#d98f12'), pote('Gordura', 'g', '#5a9ac6', '#2f6f9e')]; ag = cartao({ diaDe: () => dia, vaiDia, mudou: () => pinta() }); gole = barra(() => { ag.scrollIntoView({ block: 'center', behavior: calmo ? 'instant' : 'smooth' }); $('#f-agua-t').focus({ preventScroll: true }); }, ml => ag.bebe(ml));
   sec.replaceChildren(el('div.f-topo', {}, el('div.f-dia', {}, el('button.x', { id: 'f-antes', 'aria-label': 'Dia anterior', onclick: () => vaiDia(D.maisDias(dia, -1)) }, ic('volta')), el('h2', { id: 'fit-t', tabIndex: -1, 'aria-live': 'polite' }), el('button.x', { id: 'f-depois', 'aria-label': 'Próximo dia', onclick: () => vaiDia(D.maisDias(dia, 1)) }, ic('vai')), el('button.f-meta', { onclick: () => abreCorpo(() => pinta()) })), prato, el('div.f-cta', {}, el('button.bt.tomate', { onclick: () => comer() }, ic('mais'), 'Pôr comida'), el('button.quad', { 'aria-label': 'Falar o que comi', onclick: () => comer(null, true) }, ic('mic'))), gole),
-    el('article.f-folha', {}, el('div.f-potes', {}, potes), el('div.f-convite'), el('div.f-refs'), ag, el('div.f-tr'), el('section.f-leves', { 'aria-labelledby': 'f-lev-t' }, el('div', {}, el('h3', { id: 'f-lev-t' }, 'Receitas leves'), el('button.link', { onclick: abreReceitas }, `Ver as ${fits().length}`)), el('div.f-fila', { tabindex: 0, role: 'group', 'aria-label': 'Receitas leves' }, daHora().map(cartaR))), el('div.f-se'), el('div.f-pe'), el('button.bt.vidro.f-manda-dia', { onclick: () => manda(texto(), 'Meu dia') }, ic('zap'), 'Mandar meu dia pra alguém'), el('p.f-nota', {}, 'Tudo aqui é estimativa. Os valores vêm da tabela de alimentos da Unicamp (TACO) e de rótulos comuns, e mudam com a marca e o tamanho da porção. Não substitui nutricionista nem médico.')));
+    el('article.f-folha', {}, el('div.f-potes', {}, potes), el('div.f-convite'), el('div.f-refs'), ag, el('div.f-tr'), el('section.f-leves', { 'aria-labelledby': 'f-lev-t' }, el('div', {}, el('h3', { id: 'f-lev-t' }, 'Receitas leves'), el('button.link', { onclick: () => abreLivro('Leves') }, `Ver as ${leves().length}`)), el('div.f-fila', { tabindex: 0, role: 'group', 'aria-label': 'Receitas leves' }, daHora().map(cartaR))), el('div.f-se'), el('div.f-pe'), el('button.bt.vidro.f-manda-dia', { onclick: () => manda(texto(), 'Meu dia') }, ic('zap'), 'Mandar meu dia pra alguém'), el('p.f-nota', {}, 'Tudo aqui é estimativa. Os valores vêm da tabela de alimentos da Unicamp (TACO) e de rótulos comuns, e mudam com a marca e o tamanho da porção. Não substitui nutricionista nem médico.')));
 }
 // começa pelas que combinam com a hora
-const daHora = () => { const m = D.refeicaoDeAgora(), lan = m === 'cafe' || m === 'lanche', s = new Date().getDate(); return fits().filter(x => (x.r.quando === 'lanche') === lan && x.r.fit).sort((a, b) => (a.r.id.charCodeAt(1) * 7 + s) % 11 - (b.r.id.charCodeAt(1) * 7 + s) % 11).slice(0, 10); };
+const daHora = () => { const m = D.refeicaoDeAgora(), lan = m === 'cafe' || m === 'lanche', s = new Date().getDate(); return leves().filter(x => (x.r.quando === 'lanche') === lan && x.r.fit).sort((a, b) => (a.r.id.charCodeAt(1) * 7 + s) % 11 - (b.r.id.charCodeAt(1) * 7 + s) % 11).slice(0, 10); };
 function pinta(cai) {
   const x = D.dia(dia), t = D.soma(x.itens), m = D.meta(), k = m?.k, h = dia === D.hoje(); $('#fit-t').textContent = rotulo(dia); $('#f-depois').disabled = h; $('.f-meta', sec).replaceChildren(el('span', {}, m ? 'Meta' : 'Pôr meta'));
   arruma(prato, x.itens, cai === true); gira(prato, t.k, k); const num = $('.f-num', prato); if (!num.firstChild) num.append(el('b'), el('span'), el('small')); sobe('k', t.k, v => { $('b', num).textContent = D.mil(v); }); $('span', num).textContent = k ? `de ${D.mil(k)} kcal` : 'kcal'; const f = k - t.k; $('small', num).textContent = !k ? h ? 'até agora' : 'no dia' : !t.k ? 'Prato limpo' : f > 60 ? `Cabem mais ${D.mil(Math.round(f / 10) * 10)}` : f > -120 ? 'Na medida' : `Passou ${D.mil(-f)}`;

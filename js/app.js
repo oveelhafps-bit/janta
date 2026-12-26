@@ -14,7 +14,7 @@ import { abreLista } from './compras.js';
 import * as D from './diario.js';
 import { bebi } from './gole.js';
 
-poeIcones(); instalar('Janta'); $('#n-receitas').textContent = RECEITAS.filter(r => r.quando !== 'lanche').length;
+poeIcones(); instalar('Janta'); $('#n-receitas').textContent = RECEITAS.length; $('#todas').lastChild.textContent = `Ver todas as ${RECEITAS.length}`; $('#todas').onclick = async () => (await import('./livro.js')).abreLivro();
 const abrir = () => { if (vista === 'inicio') { scrollTo({ top: 0, behavior: 'instant' }); vai('escolha'); } };
 $('#abrir').onclick = abrir; cena.aoTocar(abrir);
 /* o fitness só carrega quando alguém abre */

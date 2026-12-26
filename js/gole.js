@@ -11,7 +11,7 @@ const falta = () => { const m = D.meta()?.agua || 2000, a = D.dia(D.hoje()).agua
 export function bebi(ml = COPO) { D.poeAgua(D.hoje(), ml); toque([10, 60, 10]); dispatchEvent(new Event('fit')); }
 async function mostra(c) {
   const f = falta(), txt = f > 0 ? `Faltam ${Math.ceil(f / COPO)} ${f > COPO ? 'copos' : 'copo'} pra fechar o dia.` : 'Um copo agora vai bem.';
-  if (document.hidden) { if (!c.aqui || !('Notification' in window) || Notification.permission !== 'granted') return false; const r = await navigator.serviceWorker?.ready.catch(() => null), o = { body: txt, tag: 'agua', renotify: true, icon: 'img/icone-192.png', badge: 'img/icone-192.png', lang: 'pt-BR', actions: [{ action: 'bebi', title: 'Bebi um copo' }] }; try { r ? await r.showNotification('Hora da água', o) : new Notification('Hora da água', { body: txt }); } catch { return false; } return true; }
+  if (document.hidden) { if (!c.aqui || !('Notification' in window) || Notification.permission !== 'granted') return false; const r = await navigator.serviceWorker?.ready.catch(() => null), o = { body: txt, tag: 'agua', renotify: true, icon: 'img/ovo-192.png', badge: 'img/ovo-192.png', lang: 'pt-BR', actions: [{ action: 'bebi', title: 'Bebi um copo' }] }; try { r ? await r.showNotification('Hora da água', o) : new Notification('Hora da água', { body: txt }); } catch { return false; } return true; }
   aviso(`Hora da água. ${txt}`, 'Bebi um copo', () => { bebi(); aviso('Anotado.'); }); toque([40, 60, 40]); return true;
 }
 let mostrando = false; async function vigia() {

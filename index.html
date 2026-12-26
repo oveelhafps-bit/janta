@@ -38,14 +38,14 @@
 <div id="app" data-v="inicio">
   <canvas id="cozinha" aria-hidden="true"></canvas>
   <img id="cozinha-foto" src="img/cozinha.webp" alt="" width="582" height="1090" hidden>
-  <header id="topo"><button class="x" id="fechar" aria-label="Voltar"><span data-ic="volta"></span></button><span class="marca-topo">Janta</span><button class="x" id="b-lista" aria-label="Lista de compras"><span data-ic="sacola"></span><em hidden></em></button></header>
+  <header id="topo"><button class="x" id="fechar" aria-label="Voltar"><span data-ic="volta"></span></button><span class="marca-topo">Janta</span><button class="x" id="b-fit-topo" aria-label="Fitness: meu dia"><svg viewBox="-34 -34 68 68" aria-hidden="true"><circle r="29" fill="none" stroke="#ffe3a0" stroke-width="6"/><circle class="volta" r="29" pathLength="1" transform="rotate(-90)" stroke-dashoffset=".36"/><path d="M-18-5v10M18-5v10M-12-10v20M12-10v20M-12 0h24" fill="none" stroke="#12211b" stroke-width="5.500" stroke-linecap="round"/></svg></button><button class="x" id="b-lista" aria-label="Lista de compras"><span data-ic="sacola"></span><em hidden></em></button></header>
 
   <div id="inicio">
     <h1>O que tem <br class="quebra">pra janta?</h1>
     <p class="sub">Marque o que tem aí. Saem três opções, com passo a passo e cronômetro.</p>
-    <button id="b-fit"><svg viewBox="-34 -34 68 68" aria-hidden="true"><circle r="30" fill="none" stroke="#ffe3a0" stroke-width="6"/><circle class="volta" r="30" pathLength="1" transform="rotate(-90)" stroke-dashoffset=".36"/><path d="M-19-5v10M19-5v10M-13-10v20M13-10v20M-13 0h26" fill="none" stroke="#12211b" stroke-width="5.500" stroke-linecap="round"/></svg><span><b>Fitness</b><small>Calorias, treino e água</small></span></button>
   </div>
-  <div id="chamada"><button class="bt" id="abrir">Abrir a geladeira</button><button class="bt vidro" id="foto-inicio"><span data-ic="camera"></span>Tirar foto</button></div>
+  <div id="chamada"><button class="bt" id="abrir">Abrir a geladeira</button><button class="bt vidro" id="foto-inicio"><span data-ic="camera"></span>Tirar foto</button>
+    <button id="b-fit"><span class="bf-gente" aria-hidden="true"></span><span class="bf-tx"><b>Fitness</b><small>Calorias, água e treino</small></span><span class="bf-anel" aria-hidden="true"><svg viewBox="-34 -34 68 68"><circle r="28" fill="none" stroke="#35594b" stroke-width="8"/><circle class="volta" r="28" pathLength="1" transform="rotate(-90)" stroke-dashoffset=".36"/><path d="M-7-10l10 10-10 10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
 
   <section id="escolha" hidden aria-labelledby="escolha-t">
     <h2 id="escolha-t" class="so-leitor" tabindex="-1">O que tem na sua geladeira</h2>
@@ -75,6 +75,18 @@
 </div>
 
 <div id="resto">
+  <section id="fitness" class="faixa" aria-labelledby="fitness-t">
+    <div class="miolo dois">
+      <div><h2 id="fitness-t">Comeu? O prato conta.</h2><p class="gr">Escreva ou fale “dois ovos e um pão com manteiga”. As calorias entram na hora, e a meta sai do seu corpo.</p><button class="bt escuro" id="abre-fit">Abrir o fitness</button></div>
+      <div class="demo-fit" aria-hidden="true"></div>
+    </div>
+    <div class="miolo fit-vitrine">
+      <button class="v-treino" data-vai="treino"><span class="v-gente" aria-hidden="true"></span><span class="v-tx"><b>Treino em casa</b><span>O boneco mostra, o relógio conta e a voz avisa. <em></em></span></span></button>
+      <button class="v-agua" data-vai="agua"><span class="v-filtro" aria-hidden="true"></span><span class="v-tx"><b>Água com lembrete</b><span>O celular avisa a hora do copo, mesmo com o app fechado.</span></span></button>
+      <button class="v-leves" data-vai="receitas"><span class="v-pratos" aria-hidden="true"></span><span class="v-tx"><b>Receitas leves</b><span>Com calorias e proteína na porção, do café à janta.</span></span></button>
+    </div>
+  </section>
+
   <section id="como" class="faixa clara" aria-labelledby="como-t">
     <div class="miolo dois">
       <div><h2 id="como-t">Não precisa ter tudo.</h2><p class="gr">Marque só o que está aí. Ele escolhe primeiro o que aproveita mais coisa sua, e o que faltar vai direto pra lista de compras.</p></div>
@@ -100,13 +112,6 @@
     <div class="miolo dois">
       <div><h2 id="maos-t">Mão suja? Ele lê pra você.</h2><p class="gr">Na hora de cozinhar aparece um passo por vez, em letra grande. A tela não apaga, o cronômetro toca na hora e o celular pode ler em voz alta.</p></div>
       <div class="demo-passo" aria-hidden="true"><div class="aparece"></div></div>
-    </div>
-  </section>
-
-  <section id="fitness" class="faixa" aria-labelledby="fitness-t">
-    <div class="miolo dois">
-      <div><h2 id="fitness-t">Comeu? O prato conta.</h2><p class="gr">Escreva ou fale “dois ovos e um pão com manteiga” e as calorias entram na hora. A meta sai do seu corpo, a água sai do filtro de barro, com lembrete no celular, e o treino em casa vem com um boneco que mostra o movimento.</p><button class="bt escuro" id="abre-fit">Abrir o fitness</button></div>
-      <div class="demo-fit" aria-hidden="true"></div>
     </div>
   </section>
 

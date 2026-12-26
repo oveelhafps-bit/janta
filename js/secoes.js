@@ -57,4 +57,15 @@ export function liga(abre) {
       await espera(3600); if (vivo()) await anima($$('.f-coisa', p), { scale: 0, rotate: 90 }, { ...SAI, delay: i => i * .03 }).finished;
     });
   }, { rootMargin: '500px 0px' }).observe(dfit);
+
+  /* os três cartões do fitness: o boneco troca de exercício, a água corre e os pratos giram */
+  const vt = $('.fit-vitrine'), vaiFit = depoisDe => { dispatchEvent(new Event('abre-fit')); setTimeout(depoisDe, 1100); }; $('.v-agua', vt).onclick = () => vaiFit(() => $('.a-barra')?.click()); $('.v-treino', vt).onclick = () => vaiFit(() => $('.f-treino')?.scrollIntoView({ block: 'center', behavior: calmo ? 'instant' : 'smooth' })); $('.v-leves', vt).onclick = () => vaiFit(() => $('.f-leves .link')?.click());
+  new IntersectionObserver(async ([q], o) => {
+    if (!q.isIntersecting) return; o.disconnect(); const [{ boneco, EXERCICIOS }, { FILTRO }, { ehFit }] = await Promise.all([import('./boneco.js'), import('./agua.js'), import('./nutri.js')]), nomes = Object.keys(EXERCICIOS), b = boneco('agachamento'), em = $('.v-treino em', vt), fl = $('.v-filtro', vt), pr = $('.v-pratos', vt); $('.v-gente', vt).append(b.svg); fl.innerHTML = FILTRO.replaceAll('jarra', 'jarra-v');
+    const nv = $('.nivel', fl), fio = $('.fio', fl), L = RECEITAS.map(r => encaixa(r, new Set(r.precisa.flat().concat(r.combina)), false)).filter(c => c.r.fit && ehFit(c)), img = () => { const c = L[k++ % L.length], i = el('img', { src: pratoImg(c.r.id, c.escolha.concat(c.extras)), alt: '' }); return i; }; let n = 1, k = 3; fio.style.strokeDasharray = '1 1'; fio.style.strokeDashoffset = 1; nv.style.transform = 'translateY(178px)'; pr.append(img()); if (calmo) { nv.style.transform = 'translateY(130px)'; return; }
+    naTela(vt, async () => {
+      em.textContent = `Agora: ${EXERCICIOS[nomes[n]].n.toLowerCase()}.`; b.troca(nomes[n]); n = (n + 1) % nomes.length; const nivel = 178 - (n % 5) * 14; anima(fio, { strokeDashoffset: [1, 0] }, { duration: .2 }); anima(nv, { y: nivel }, { type: 'spring', stiffness: 50, damping: 12 }); const velho = $('img', pr), novo = img(); pr.append(novo); anima(velho, { x: [0, -170], rotate: [0, -90], opacity: [1, 0] }, { duration: .4, ease: 'easeIn' }).finished.then(() => velho.remove()); anima(novo, { x: [190, 0], rotate: [120, 0], opacity: [0, 1] }, { type: 'spring', stiffness: 120, damping: 15 });
+      await espera(900); anima(fio, { strokeDashoffset: [0, -1] }, { duration: .2 }); await espera(2700);
+    });
+  }, { rootMargin: '300px 0px' }).observe(vt);
 }

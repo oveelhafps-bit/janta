@@ -1,6 +1,6 @@
 /* O aplicativo: a cozinha, a geladeira aberta, a porta com as receitas e o fogão. */
-#app { position: relative; height: 100vh; height: 100svh; min-height: 590px; overflow: hidden; isolation: isolate; background: var(--azulejo); }
-.usando #app { position: fixed; inset: 0; height: auto; min-height: 0; z-index: 20; } .usando main { padding-top: max(100svh, 590px); }
+#app { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; isolation: isolate; background: var(--azulejo); }
+.usando #app { position: fixed; inset: 0; height: auto; min-height: 0; z-index: 20; } .usando main { padding-top: max(100svh, 560px); }
 #app.por-cima { background: none; } #app.por-cima > :is(#cozinha, #cozinha-foto, #inicio, #chamada) { visibility: hidden; }
 #cozinha { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; touch-action: pan-y; } .com3d #cozinha { opacity: 1; }
 #cozinha-foto { position: absolute; left: 50%; bottom: 60px; height: 58%; width: auto; translate: -50% 0; } @media (min-width: 900px) { #cozinha-foto { left: 76%; height: 82%; bottom: 5%; } }
@@ -14,7 +14,7 @@
 #inicio { position: absolute; inset: 0 0 auto; padding: calc(24px + var(--t)) var(--e) 0; z-index: 2; pointer-events: none; }
 #inicio h1 { font-size: clamp(54px, 17.200vw, 100px); line-height: .88; letter-spacing: -.055em; font-weight: 900; max-width: 9ch; }
 .sub { margin-top: 12px; font-size: 18px; line-height: 1.32; font-weight: 600; max-width: 34ch; }
-#chamada { position: absolute; left: 14px; right: 14px; bottom: calc(18px + var(--b)); z-index: 3; display: grid; grid-template-columns: 1.500fr 1fr; gap: 10px; } #chamada .bt { padding-inline: 10px; min-height: 62px; }
+#chamada { position: absolute; left: 14px; right: 14px; bottom: calc(18px + var(--b)); z-index: 3; display: grid; grid-template-columns: 1.500fr 1fr; gap: 17px 10px; } #chamada .bt { padding-inline: 10px; min-height: 62px; }
 [data-v]:not([data-v="inicio"]) > :is(#inicio, #chamada) { opacity: 0 !important; visibility: hidden; transition: opacity .16s, visibility 0s .16s; }
 .voa { position: absolute; z-index: 9; pointer-events: none; } .voa svg, .des svg { width: 100%; height: 100%; overflow: visible; }
 
@@ -84,7 +84,7 @@
 .mesa { justify-items: center; gap: 24px; } .mesa .r-prato { width: 250px; height: 250px; margin: 36px 0 14px; } .mesa .r-prato::before { content: ""; position: absolute; inset: -16px; border-radius: 50%; background: var(--azulejo); } .mesa .r-prato .pr svg { height: 250px; } .acabou { width: 100%; max-width: 520px; } .acabou p { font-size: 18px; line-height: 1.35; margin-bottom: 14px; } .acabou .item { color: var(--tinta); }
 
 @media (max-width: 899px) and (max-height: 700px) { #inicio { padding-top: calc(16px + var(--t)); } #inicio h1 { font-size: clamp(48px, 15.200vw, 84px); } .sub { font-size: 16.500px; margin-top: 9px; } #escolha { top: 33%; } .r-topo { height: 250px; } .r-prato, .r-prato .pr svg { height: 188px; } }
-@media (max-width: 350px) { .carta { grid-template-columns: 100px 1fr; } .carta b { font-size: 21px; } #grupos button { font-size: 12.500px; } #pronto .bt { flex-basis: 170px; } .bt { font-size: 17px; } .anel { width: 150px; height: 150px; } }
+@media (max-width: 350px) { #chamada .bt { min-height: 56px; } #chamada .bt span { display: none; }  .carta { grid-template-columns: 100px 1fr; } .carta b { font-size: 21px; } #grupos button { font-size: 12.500px; } #pronto .bt { flex-basis: 170px; } .bt { font-size: 17px; } .anel { width: 150px; height: 150px; } }
 @media (min-width: 900px) {
   #inicio { inset: auto auto calc(50% - 116px) 0; padding: 0 0 0 max(5vw, calc(50vw - 760px)); } #inicio h1 { font-size: clamp(76px, min(10.800vw, 21vh), 230px); white-space: nowrap; max-width: none; } .sub { font-size: clamp(20px, 1.500vw, 30px); margin-top: 34px; max-width: 32ch; }
   #chamada { left: max(5vw, calc(50vw - 760px)); right: auto; bottom: auto; top: calc(50% + 146px); display: flex; gap: 14px; } #chamada .bt { padding-inline: 30px; min-height: 68px; font-size: 21px; }

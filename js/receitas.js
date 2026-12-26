@@ -1,12 +1,12 @@
 // Ingredientes e receitas do Janta.
 // ING: n nome, a artigo, p plural, g grupo, c é carne/peixe
-const i = (n, a, g, p, c) => ({ n, a, g, p: p || n, c: !!c });
+const i = (n, a, g, p, c, u) => ({ n, a, g, p: p || n, c: !!c, u }); // u: nome quando se conta um só
 export const ING = {
-  ovo: i('ovo', 'o', 'carne', 'ovos'), frango: i('frango', 'o', 'carne', '', 1), carne: i('bife', 'o', 'carne', 'bifes', 1), moida: i('carne moída', 'a', 'carne', '', 1), linguica: i('linguiça', 'a', 'carne', 'linguiças', 1), salsicha: i('salsicha', 'a', 'carne', 'salsichas', 1),
+  ovo: i('ovo', 'o', 'carne', 'ovos'), frango: i('frango', 'o', 'carne', '', 1), carne: i('carne', 'a', 'carne', 'bifes', 1, 'bife'), porco: i('bisteca de porco', 'a', 'carne', 'bistecas de porco', 1), moida: i('carne moída', 'a', 'carne', '', 1), linguica: i('linguiça', 'a', 'carne', 'linguiças', 1), salsicha: i('salsicha', 'a', 'carne', 'salsichas', 1),
   bacon: i('bacon', 'o', 'carne', '', 1), presunto: i('presunto', 'o', 'carne', '', 1), atum: i('atum', 'o', 'carne', '', 1), sardinha: i('sardinha', 'a', 'carne', '', 1), peixe: i('peixe', 'o', 'carne', '', 1), camarao: i('camarão', 'o', 'carne', '', 1),
   queijo: i('queijo', 'o', 'frio'), parmesao: i('queijo ralado', 'o', 'frio'), leite: i('leite', 'o', 'frio'), creme: i('creme de leite', 'o', 'frio'), requeijao: i('requeijão', 'o', 'frio'), manteiga: i('manteiga', 'a', 'frio'),
-  tomate: i('tomate', 'o', 'horta', 'tomates'), cebola: i('cebola', 'a', 'horta', 'cebolas'), alho: i('alho', 'o', 'horta'), batata: i('batata', 'a', 'horta', 'batatas'), cenoura: i('cenoura', 'a', 'horta', 'cenouras'), pimentao: i('pimentão', 'o', 'horta', 'pimentões'), abobrinha: i('abobrinha', 'a', 'horta', 'abobrinhas'), berinjela: i('berinjela', 'a', 'horta', 'berinjelas'), brocolis: i('brócolis', 'o', 'horta'), couve: i('couve', 'a', 'horta'), repolho: i('repolho', 'o', 'horta'), alface: i('alface', 'a', 'horta'), pepino: i('pepino', 'o', 'horta', 'pepinos'), milho: i('milho', 'o', 'horta'), ervilha: i('ervilha', 'a', 'horta'), cogumelo: i('cogumelo', 'o', 'horta', 'cogumelos'), abobora: i('abóbora', 'a', 'horta'), mandioca: i('mandioca', 'a', 'horta'), batatadoce: i('batata-doce', 'a', 'horta', 'batatas-doces'), espinafre: i('espinafre', 'o', 'horta'), cheiro: i('cheiro-verde', 'o', 'horta'), limao: i('limão', 'o', 'horta', 'limões'), banana: i('banana', 'a', 'horta', 'bananas'),
-  arrozp: i('arroz pronto', 'o', 'armario'), feijao: i('feijão pronto', 'o', 'armario'), arroz: i('arroz cru', 'o', 'armario'), macarrao: i('macarrão', 'o', 'armario'), lamen: i('macarrão instantâneo', 'o', 'armario'), pao: i('pão francês', 'o', 'armario', 'pães franceses'), paoforma: i('pão de forma', 'o', 'armario'), molho: i('molho de tomate', 'o', 'armario'), tapioca: i('goma de tapioca', 'a', 'armario'), flocao: i('flocão de milho', 'o', 'armario'), farofa: i('farinha de mandioca', 'a', 'armario'), trigo: i('farinha de trigo', 'a', 'armario'), maionese: i('maionese', 'a', 'armario'), ketchup: i('ketchup', 'o', 'armario'), shoyu: i('shoyu', 'o', 'armario'), grao: i('grão-de-bico', 'o', 'armario'), lentilha: i('lentilha', 'a', 'armario'), azeitona: i('azeitona', 'a', 'armario', 'azeitonas'), aveia: i('aveia', 'a', 'armario'), batatapalha: i('batata palha', 'a', 'armario'),
+  tomate: i('tomate', 'o', 'horta', 'tomates'), cebola: i('cebola', 'a', 'horta', 'cebolas'), alho: i('alho', 'o', 'horta'), batata: i('batata', 'a', 'horta', 'batatas'), cenoura: i('cenoura', 'a', 'horta', 'cenouras'), pimentao: i('pimentão', 'o', 'horta', 'pimentões'), abobrinha: i('abobrinha', 'a', 'horta', 'abobrinhas'), berinjela: i('berinjela', 'a', 'horta', 'berinjelas'), brocolis: i('brócolis', 'o', 'horta'), couve: i('couve', 'a', 'horta'), repolho: i('repolho', 'o', 'horta'), alface: i('alface', 'a', 'horta'), pepino: i('pepino', 'o', 'horta', 'pepinos'), milho: i('milho', 'o', 'horta'), ervilha: i('ervilha', 'a', 'horta'), cogumelo: i('cogumelo', 'o', 'horta', 'cogumelos'), abobora: i('abóbora', 'a', 'horta'), mandioca: i('mandioca', 'a', 'horta'), batatadoce: i('batata-doce', 'a', 'horta', 'batatas-doces'), espinafre: i('espinafre', 'o', 'horta'), couveflor: i('couve-flor', 'a', 'horta'), quiabo: i('quiabo', 'o', 'horta', 'quiabos'), chuchu: i('chuchu', 'o', 'horta', 'chuchus'), cheiro: i('cheiro-verde', 'o', 'horta'), limao: i('limão', 'o', 'horta', 'limões'), banana: i('banana', 'a', 'horta', 'bananas'),
+  arrozp: i('arroz pronto', 'o', 'armario'), feijao: i('feijão pronto', 'o', 'armario'), arroz: i('arroz cru', 'o', 'armario'), macarrao: i('macarrão', 'o', 'armario'), lamen: i('macarrão instantâneo', 'o', 'armario'), pao: i('pão francês', 'o', 'armario', 'pães franceses'), paoforma: i('pão de forma', 'o', 'armario'), molho: i('molho de tomate', 'o', 'armario'), tapioca: i('goma de tapioca', 'a', 'armario'), flocao: i('flocão de milho', 'o', 'armario'), farofa: i('farinha de mandioca', 'a', 'armario'), trigo: i('farinha de trigo', 'a', 'armario'), maionese: i('maionese', 'a', 'armario'), ketchup: i('ketchup', 'o', 'armario'), shoyu: i('shoyu', 'o', 'armario'), grao: i('grão-de-bico', 'o', 'armario'), lentilha: i('lentilha', 'a', 'armario'), azeitona: i('azeitona', 'a', 'armario', 'azeitonas'), aveia: i('aveia', 'a', 'armario'), batatapalha: i('batata palha', 'a', 'armario'), mostarda: i('mostarda', 'a', 'armario'), lcoco: i('leite de coco', 'o', 'armario'), fuba: i('fubá', 'o', 'armario'), palmito: i('palmito', 'o', 'armario'), wrap: i('pão folha', 'o', 'armario', 'pães folha'), pastel: i('massa de pastel', 'a', 'armario'),
 };
 export const GRUPOS = { frio: 'Geladeira', carne: 'Carnes e ovos', horta: 'Verduras e legumes', armario: 'Armário' };
 
@@ -192,5 +192,264 @@ r('cogumelo', 'Macarrão com cogumelo na manteiga', 18, 2, ['cogumelo', 'macarra
 r('saladona', 'Salada que vira janta', 15, 2, [['alface', 'repolho', 'couve', 'espinafre'], ['frango', 'atum', 'ovo', 'grao', 'queijo', 'sardinha'], ['tomate', 'cenoura', 'pepino', 'milho']], ['limao', 'azeitona', 'parmesao', 'pao', 'cebola'],
   [[4, 'xícaras de', 0, 'rasgadas'], [200, 'g de', 1, 'em tiras'], [1, 'xícara de', 2, 'em cubinhos']],
   ['Lave bem as folhas e seque. Folha molhada não segura tempero.', e => ({ frango: ['Grelhe {1} com sal até não ter parte rosada.', 8], ovo: ['Cozinhe os ovos em água fervendo e corte ao meio.', 10], grao: 'Lave {1} em água corrente e escorra.', queijo: 'Corte {1} em cubos.' })[e[1]] || 'Escorra bem {1}.', 'Misture limão, azeite e sal num pote e chacoalhe.', 'Monte com {2} e tempere só na hora de comer.'], 'Pão velho em cubos, tostado na frigideira, dá a crocância.');
+/* ---------- massas ---------- */
+r('macbrocolis', 'Macarrão com brócolis e alho', 18, 2, ['macarrao', 'brocolis', 'alho'], ['parmesao', 'bacon', 'linguica', 'limao', 'queijo'],
+  [[200, 'g de', 0], [2, 'xícaras de', 1, 'em buquês pequenos'], [5, 'dentes de', 2, 'fatiados'], [4, 'colheres (sopa) de', 'oleo', 'ou azeite']],
+  [['Cozinhe o macarrão em água com sal. Nos 3 minutos finais, jogue o brócolis junto.', 9], ['Doure o alho no óleo em fogo baixo, sem queimar.', 4], 'Guarde meia xícara da água e escorra o macarrão com o brócolis.', ['Misture tudo na frigideira, pingando a água até virar um molho.', 2]], 'Brócolis cozido junto da massa economiza uma panela.');
+r('maclinguica', 'Macarrão com linguiça e tomate', 28, 3, ['macarrao', 'linguica', ['tomate', 'molho'], ['cebola', 'alho']], ['parmesao', 'pimentao', 'cheiro', 'azeitona'],
+  [[250, 'g de', 0], [250, 'g de', 1, 'sem a pele, em pedaços'], [3, '', 2, 'picados'], [1, '', 'cebola', 'picada']],
+  [['Doure a linguiça em fogo alto até ficar bem corada.', 8], ['Refogue a cebola ou o alho na mesma panela.', 3], ['Junte {2} e meia xícara de água e deixe apurar.', 8], ['Cozinhe o macarrão em água com sal e misture no molho.', 9]], 'Tire a pele da linguiça: ela se desfaz e vira molho.');
+r('macqueijo', 'Macarrão com queijo de panela', 16, 2, ['macarrao', ['queijo', 'parmesao'], ['leite', 'creme', 'requeijao']], ['manteiga', 'bacon', 'presunto', 'cheiro'],
+  [[200, 'g de', 0], [150, 'g de', 1, 'ralado'], [0.5, 'xícara de', 2]],
+  [['Cozinhe o macarrão em água com sal e guarde meia xícara da água.', 9], ['Volte a massa pra panela com {2}, em fogo baixo, e mexa.', 2], ['Junte {1} aos poucos, mexendo, até virar um creme.', 3], 'Ficou grosso? Pingue a água guardada.'], 'Fogo baixo: quente demais, o queijo empelota.');
+r('macforno', 'Macarrão de forno', 45, 4, ['macarrao', ['molho', 'tomate'], 'queijo', ['presunto', 'moida', 'frango', 'linguica', 'atum']], ['requeijao', 'creme', 'milho', 'ervilha', 'azeitona', 'parmesao'],
+  [[400, 'g de', 0], [1, 'sachê de', 1], [200, 'g de', 2, 'em fatias ou ralado'], [200, 'g de', 3, 'picado']],
+  [['Cozinhe o macarrão em água com sal, 2 minutos a menos que o pacote manda.', 8], e => /presunto|atum/.test(e[3]) ? 'Misture {3} no molho.' : ['Refogue {3} até cozinhar por completo.', 10], 'Numa travessa, misture a massa com {1} e metade do queijo.', ['Cubra com o resto do queijo e leve ao forno a 200 graus até dourar.', 20]], 'Massa bem molhada antes do forno não resseca.');
+r('macabobrinha', 'Macarrão com abobrinha e limão', 18, 2, ['macarrao', 'abobrinha', ['alho', 'cebola']], ['limao', 'parmesao', 'queijo', 'cheiro', 'camarao'],
+  [[200, 'g de', 0], [1, '', 1, 'em tirinhas'], [3, 'dentes de', 'alho']],
+  [['Cozinhe o macarrão em água com sal e guarde meia xícara da água.', 9], ['Doure o alho ou a cebola em azeite.', 2], ['Junte a abobrinha em fogo alto, com sal, só até murchar.', 4], 'Misture a massa com a água guardada e finalize com limão, se tiver.'], 'Abobrinha solta água se ficar muito tempo no fogo. Quatro minutos bastam.');
+r('macsugo', 'Espaguete ao sugo de tomate fresco', 25, 2, ['macarrao', 'tomate', ['alho', 'cebola']], ['parmesao', 'cheiro', 'azeitona', 'queijo'],
+  [[200, 'g de', 0], [5, '', 1, 'bem maduros, picados'], [3, 'dentes de', 'alho']],
+  [['Doure o alho ou a cebola em 3 colheres de óleo ou azeite.', 2], ['Junte o tomate, sal e uma pitada de açúcar. Fogo médio, amassando.', 12], ['Cozinhe o macarrão em água com sal e guarde meia xícara da água.', 9], ['Jogue a massa no molho e mexa com um pouco da água guardada.', 2]], 'Tomate pálido? Uma colher de molho pronto dá cor.');
+r('macbranco', 'Macarrão ao molho branco', 25, 3, ['macarrao', 'leite', 'trigo', 'manteiga'], ['queijo', 'parmesao', 'presunto', 'brocolis', 'frango', 'ervilha', 'cebola'],
+  [[250, 'g de', 0], [2, 'xícaras de', 1], [2, 'colheres (sopa) de', 2], [2, 'colheres (sopa) de', 3]],
+  [['Cozinhe o macarrão em água com sal.', 9], ['Derreta a manteiga, junte a farinha e mexa por 1 minuto.', 1], ['Ponha o leite aos poucos, sem parar de mexer, até engrossar.', 6], 'Acerte o sal, junte o queijo ou o presunto, se tiver, e misture a massa.'], 'Empelotou? Tire do fogo e bata com um garfo.');
+r('nhoque', 'Nhoque de batata', 50, 3, ['batata', 'trigo', 'ovo', ['molho', 'tomate']], ['parmesao', 'queijo', 'moida', 'linguica'],
+  [[600, 'g de', 0], [1, 'xícara de', 1, 'e mais um pouco pra polvilhar'], [1, '', 2], [1, 'sachê de', 3]],
+  [['Cozinhe a batata com casca em água com sal até ficar macia.', 20], 'Descasque, esprema e espere amornar.', 'Misture o ovo, sal e a farinha aos poucos, só até desgrudar das mãos.', 'Faça rolinhos, corte em pedaços e polvilhe farinha.', ['Cozinhe os pedaços em água fervendo. Subiu, espere 1 minuto e tire.', 4], ['Sirva com {3} bem quente.', 5]], 'Farinha demais deixa o nhoque duro. Pare assim que a massa não grudar.');
+r('lasanhapao', 'Lasanha de pão de forma', 35, 4, ['paoforma', ['molho', 'tomate'], 'queijo', ['presunto', 'moida', 'frango']], ['requeijao', 'creme', 'parmesao', 'milho'],
+  [[12, 'fatias de', 0], [1, 'sachê de', 1], [250, 'g de', 2, 'em fatias'], [200, 'g de', 3]],
+  [e => /moida|frango/.test(e[3]) && ['Refogue {3} com sal até cozinhar por completo.', 10], 'Espalhe um pouco do molho no fundo da travessa.', 'Monte camadas de pão, molho, {3n} e queijo. Termine com queijo.', ['Cubra com papel-alumínio e leve ao forno a 200 graus.', 15], ['Tire o papel e deixe dourar.', 8]], 'Pão bem molhado fica com textura de massa.');
+r('lasanhaabobrinha', 'Lasanha de abobrinha', 45, 4, ['abobrinha', 'moida', ['molho', 'tomate'], 'queijo'], ['cebola', 'alho', 'parmesao', 'presunto', 'requeijao'],
+  [[3, '', 0, 'em fatias finas, no comprido'], [400, 'g de', 1], [1, 'sachê de', 2], [250, 'g de', 3, 'em fatias']],
+  [['Salgue a abobrinha, espere soltar água e seque bem.', 10], ['Doure a carne moída até secar a água. Junte cebola e alho, se tiver.', 9], ['Entre com {2} e deixe apurar.', 6], 'Numa travessa, alterne abobrinha, carne e queijo.', ['Leve ao forno a 200 graus até borbulhar.', 20]], 'Secar a abobrinha é o que impede a lasanha de virar sopa.');
+r('yakisoba', 'Yakisoba de casa', 30, 3, [['lamen', 'macarrao'], ['frango', 'carne'], ['cenoura', 'repolho', 'brocolis', 'pimentao'], 'shoyu'], ['cebola', 'alho', 'cogumelo', 'couveflor'],
+  [[2, 'pacotes de', 0, 'sem o tempero'], [300, 'g de', 1, 'em tiras'], [3, 'xícaras de', 2, 'em tiras'], [0.25, 'xícara de', 3]],
+  [['Cozinhe {0} em água, escorra e solte com um fio de óleo.', 4], ['Doure {1} em fogo alto até cozinhar por completo. Reserve.', 7], ['Na mesma panela, salteie {2} com cebola e alho, se tiver. Tem que ficar firme.', 5], 'Misture num pote o shoyu, meia xícara de água e 1 colher (chá) de amido ou farinha.', ['Volte {1} e o macarrão, regue com o molho e mexa até engrossar.', 2]], 'Fogo alto e panela larga. Amontoado, o legume cozinha no vapor e murcha.');
+r('sopafeijao', 'Sopa de feijão com macarrão', 25, 4, ['feijao', 'macarrao', ['bacon', 'linguica'], ['alho', 'cebola']], ['couve', 'cenoura', 'batata', 'cheiro', 'tomate'],
+  [[3, 'xícaras de', 0, 'com o caldo'], [1, 'xícara de', 1, 'miúdo ou quebrado'], [100, 'g de', 2, 'picado'], [2, 'dentes de', 'alho'], [2, 'xícaras de', 'agua']],
+  [['Frite {2} até dourar.', 5], ['Refogue o alho ou a cebola na gordura.', 2], ['Bata metade do feijão com a água e junte tudo na panela.', 5], ['Quando ferver, ponha o macarrão e cozinhe, mexendo de vez em quando.', 10]], 'Engrossa ao esfriar. Guarde um pouco de água quente pra soltar.');
+
+/* ---------- arroz ---------- */
+r('galinhada', 'Galinhada', 45, 4, ['arroz', 'frango', ['cebola', 'alho'], ['tomate', 'pimentao', 'cenoura']], ['milho', 'ervilha', 'cheiro', 'azeitona', 'linguica'],
+  [[2, 'xícaras de', 0], [600, 'g de', 1, 'em pedaços'], [1, '', 'cebola', 'picada'], [2, '', 3, 'picados'], [4, 'xícaras de', 'agua', 'quente']],
+  [['Tempere o frango com sal e doure bem de todos os lados.', 12], ['Junte cebola, alho e {3} e refogue.', 4], ['Ponha o arroz e mexa bem.', 1], ['Cubra com a água quente, tampe e cozinhe em fogo baixo até secar.', 18], ['Desligue e deixe tampado.', 5]], 'Colorau ou açafrão-da-terra dão a cor amarela de festa.');
+r('risoto', 'Risoto de panela comum', 35, 3, ['arroz', ['parmesao', 'queijo'], ['manteiga', 'creme', 'requeijao'], ['cebola', 'alho']], ['cogumelo', 'abobora', 'linguica', 'camarao', 'limao', 'ervilha', 'espinafre', 'frango'],
+  [[1, 'xícara de', 0], [0.5, 'xícara de', 1], [2, 'colheres (sopa) de', 2], [1, '', 'cebola', 'picada'], [4, 'xícaras de', 'agua', 'quente, com sal']],
+  [['Refogue a cebola ou o alho em um fio de óleo.', 3], ['Junte o arroz sem lavar e mexa até ficar transparente nas pontas.', 2], ['Ponha uma concha de água quente, mexa e espere secar. Repita até o arroz ficar macio.', 20], ['Desligue e misture {2} e {1} com força, até ficar cremoso.', 1]], 'Com arroz arbóreo fica clássico. Com o comum, mexa mais no final.');
+r('arrozforno', 'Arroz de forno', 35, 4, ['arrozp', 'queijo', ['presunto', 'frango', 'linguica', 'atum'], ['creme', 'requeijao', 'ovo']], ['milho', 'ervilha', 'cenoura', 'azeitona', 'molho', 'batatapalha', 'tomate'],
+  [[4, 'xícaras de', 0], [200, 'g de', 1, 'ralado'], [150, 'g de', 2, 'picado'], [1, 'caixinha de', 3]],
+  [e => /frango|linguica/.test(e[2]) && ['Refogue {2} até cozinhar por completo.', 8], 'Misture o arroz com {2}, {3} e o que tiver de milho, ervilha ou cenoura.', 'Prove o sal e ponha numa travessa.', ['Cubra com o queijo e leve ao forno a 200 graus até dourar.', 20]], 'Arroz de ontem fica melhor que o feito na hora.');
+r('baiao', 'Baião de dois', 25, 4, ['arrozp', 'feijao', ['queijo', 'requeijao'], ['bacon', 'linguica']], ['cebola', 'alho', 'cheiro', 'manteiga', 'tomate', 'pimentao'],
+  [[3, 'xícaras de', 0], [2, 'xícaras de', 1, 'escorrido'], [150, 'g de', 2, 'em cubos'], [150, 'g de', 3, 'em cubos'], [1, '', 'cebola', 'picada']],
+  [['Frite {3} até dourar.', 6], ['Refogue cebola e alho na gordura.', 3], ['Junte o feijão e depois o arroz, mexendo com cuidado.', 4], ['Misture {2} e cheiro-verde, se tiver. Tampe só até derreter.', 2]], 'Queijo coalho dourado à parte deixa com cara de restaurante.');
+r('bolinhoarroz', 'Bolinho de arroz', 25, 3, ['arrozp', 'ovo', 'trigo'], ['queijo', 'parmesao', 'cheiro', 'cebola', 'cenoura', 'presunto', 'atum'],
+  [[2, 'xícaras de', 0, 'bem cozido'], [2, '', 1], [4, 'colheres (sopa) de', 2]],
+  ['Amasse o arroz com um garfo. Misture os ovos, sal e o que tiver de queijo, cheiro-verde ou cebola.', 'Junte a farinha até dar liga.', ['Frite colheradas em óleo quente, virando, até dourar.', 10], 'Escorra em papel e sirva quente.'], 'Na airfryer: pincele óleo e deixe 15 minutos a 200 graus.');
+r('mjadra', 'Arroz com lentilha e cebola dourada', 40, 3, ['arroz', 'lentilha', 'cebola'], ['alho', 'cheiro', 'limao', 'frango', 'linguica'],
+  [[1, 'xícara de', 0], [0.5, 'xícara de', 1], [3, '', 2, 'em rodelas finas'], [3.5, 'xícaras de', 'agua']],
+  [['Cozinhe a lentilha na água com sal.', 10], ['Enquanto isso, frite a cebola em bastante óleo, em fogo médio, até ficar bem marrom.', 15], ['Junte o arroz à lentilha, tampe e cozinhe em fogo baixo até secar.', 15], 'Cubra com a cebola dourada.'], 'A cebola bem escura, sem queimar, é o tempero do prato.');
+r('arrozcamarao', 'Arroz com camarão', 35, 3, ['arroz', 'camarao', ['tomate', 'molho'], ['cebola', 'alho']], ['pimentao', 'lcoco', 'cheiro', 'limao', 'ervilha'],
+  [[1, 'xícara de', 0], [400, 'g de', 1, 'limpo'], [2, '', 2, 'picados'], [1, '', 'cebola', 'picada'], [2, 'xícaras de', 'agua', 'quente']],
+  [['Salteie o camarão em fogo alto e reserve.', 2], ['Refogue cebola, alho e {2} na mesma panela.', 5], ['Junte o arroz, a água quente e sal. Tampe em fogo baixo.', 16], ['Volte o camarão, misture e deixe tampado com o fogo desligado.', 5]], 'Camarão entra no fim. Passou do ponto, vira borracha.');
+r('arrozgrega', 'Arroz à grega de sobra', 12, 3, ['arrozp', ['cenoura', 'pimentao'], ['ervilha', 'milho'], ['presunto', 'bacon']], ['cebola', 'alho', 'manteiga', 'ovo', 'cheiro'],
+  [[3, 'xícaras de', 0], [1, '', 1, 'em cubinhos'], [0.5, 'xícara de', 2], [100, 'g de', 3, 'picado']],
+  [['Doure {3} em um fio de óleo ou manteiga.', 3], ['Junte {1} em cubinhos bem pequenos e refogue.', 4], ['Ponha {2} e o arroz e mexa até aquecer.', 4]], 'Cubinhos pequenos cozinham rápido e ficam firmes.');
+
+/* ---------- frango e carne ---------- */
+r('fileparm', 'Filé à parmegiana', 35, 2, [['frango', 'carne'], 'ovo', ['trigo', 'farofa', 'aveia'], ['molho', 'tomate'], 'queijo'], ['presunto', 'parmesao', 'arrozp', 'batata'],
+  [[2, 'filés de', 0, 'finos'], [1, '', 1, 'batido'], [1, 'xícara de', 2, 'ou de rosca'], [1, 'sachê de', 3], [150, 'g de', 4, 'em fatias']],
+  ['Tempere {0} com sal. Passe no ovo batido e depois na farinha.', ['Doure em óleo quente, virando na metade, até cozinhar por completo.', 8], 'Arrume numa travessa, cubra com {3} e o queijo.', ['Leve ao forno a 200 graus até derreter e borbulhar.', 12]], 'Farinha de rosca ou pão velho ralado deixa mais crocante.');
+r('frangomostarda', 'Frango ao molho de mostarda', 25, 3, ['frango', 'mostarda', ['creme', 'requeijao', 'leite']], ['cebola', 'alho', 'cogumelo', 'brocolis', 'batata'],
+  [[500, 'g de', 0, 'em cubos'], [2, 'colheres (sopa) de', 1], [1, 'caixinha de', 2]],
+  [['Tempere o frango com sal e doure até não ter parte rosada.', 10], ['Refogue cebola e alho, se tiver, na mesma panela.', 3], ['Baixe o fogo e junte a mostarda e {2}.', 3], ['Deixe engrossar sem ferver.', 3]], 'Uma colherinha de mel equilibra a mostarda forte.');
+r('frangobatata', 'Frango assado com batata', 60, 4, ['frango', 'batata', ['alho', 'cebola']], ['limao', 'cenoura', 'cheiro', 'linguica', 'batatadoce'],
+  [[1, 'kg de', 0, 'coxa e sobrecoxa'], [4, '', 1, 'em gomos'], [4, 'dentes de', 'alho']],
+  ['Tempere o frango com sal, alho amassado e limão, se tiver.', 'Espalhe as batatas na assadeira com óleo e sal. Frango por cima, pele pra cima.', ['Cubra com papel-alumínio e leve ao forno a 200 graus.', 30], ['Tire o papel e deixe dourar até o suco sair transparente.', 20]], 'Regue as batatas com o caldo da assadeira antes de servir.');
+r('frangoquiabo', 'Frango com quiabo', 42, 4, ['frango', 'quiabo', ['cebola', 'alho'], ['tomate', 'molho']], ['pimentao', 'cheiro', 'limao', 'fuba', 'arrozp'],
+  [[600, 'g de', 0, 'em pedaços'], [300, 'g de', 1, 'em rodelas'], [1, '', 'cebola', 'picada'], [2, '', 3, 'picados']],
+  [['Frite o quiabo em fogo alto, sem tampa, até perder a baba. Reserve.', 7], ['Tempere o frango com sal e doure bem.', 10], ['Junte cebola, alho e {3}.', 4], ['Ponha uma xícara de água, tampe e cozinhe até o frango ficar macio.', 15], ['Volte o quiabo só pra aquecer.', 2]], 'Quiabo seco e panela quente: é assim que a baba vai embora.');
+r('frangoempanado', 'Frango empanado crocante', 25, 3, ['frango', 'ovo', ['trigo', 'farofa', 'aveia']], ['limao', 'parmesao', 'alho', 'maionese', 'batata'],
+  [[500, 'g de', 0, 'em tiras'], [2, '', 1, 'batidos'], [1.5, 'xícaras de', 2]],
+  ['Tempere o frango com sal e alho, se tiver.', 'Passe as tiras no ovo e depois na farinha, apertando bem.', ['Frite em óleo quente, poucas por vez, até dourar e cozinhar por dentro.', 12], 'Escorra em papel e esprema limão na hora.'], 'Na airfryer: 200 graus por 15 minutos, virando na metade.');
+r('frangoensopado', 'Frango ensopado com batata', 45, 4, ['frango', 'batata', ['tomate', 'molho'], ['cebola', 'alho']], ['cenoura', 'pimentao', 'cheiro', 'ervilha', 'mandioca', 'chuchu'],
+  [[700, 'g de', 0, 'em pedaços'], [3, '', 1, 'em cubos grandes'], [2, '', 2, 'picados'], [1, '', 'cebola', 'picada'], [2, 'xícaras de', 'agua', 'quente']],
+  [['Tempere o frango com sal e doure bem na panela.', 10], ['Junte cebola, alho e {2} e refogue.', 5], ['Cubra com a água quente, tampe e cozinhe em fogo baixo.', 12], ['Ponha a batata e cozinhe até ficar macia.', 15]], 'Amasse dois pedaços de batata no caldo: engrossa sem farinha.');
+r('salpicao', 'Salpicão de frango', 28, 4, ['frango', ['maionese', 'creme', 'requeijao'], ['cenoura', 'milho', 'repolho']], ['batatapalha', 'presunto', 'ervilha', 'azeitona', 'cheiro', 'cebola', 'limao'],
+  [[400, 'g de', 0, 'cozido e desfiado'], [4, 'colheres (sopa) de', 1], [2, '', 2]],
+  [['Cozinhe o frango em água com sal até ficar macio.', 18], 'Escorra, espere esfriar e desfie.', 'Misture com {2}, {1} e o que mais tiver. Prove o sal.', 'Sirva gelado, com batata palha por cima na hora.'], 'Só misture a maionese com tudo frio e guarde na geladeira.');
+r('bobo', 'Bobó cremoso', 45, 4, ['mandioca', ['frango', 'camarao'], 'lcoco', ['tomate', 'molho'], ['cebola', 'alho']], ['pimentao', 'cheiro', 'limao', 'arrozp'],
+  [[500, 'g de', 0, 'sem o fio do meio'], [500, 'g de', 1], [1, 'garrafinha de', 2], [2, '', 3, 'picados'], [1, '', 'cebola', 'picada']],
+  [['Cozinhe a mandioca em água com sal até desmanchar.', 20], 'Bata a mandioca com o leite de coco até virar creme.', e => e[1] === 'frango' ? ['Doure {1} com sal até não ter parte rosada. Reserve.', 8] : ['Salteie {1} com sal em fogo alto. Reserve.', 2], ['Refogue cebola, alho e {3}.', 5], ['Junte o creme e {1}, misture e aqueça sem ferver.', 4]], 'Uma colher de dendê no final dá o sabor da Bahia.');
+r('carnepanela', 'Carne de panela com legumes', 60, 4, ['carne', ['batata', 'cenoura', 'mandioca'], ['cebola', 'alho'], ['tomate', 'molho']], ['cheiro', 'pimentao', 'chuchu'],
+  [[700, 'g de', 0, 'em cubos grandes'], [4, '', 1, 'em pedaços'], [1, '', 'cebola', 'picada'], [2, '', 3, 'picados']],
+  [['Seque a carne, tempere com sal e doure em fogo alto, em duas levas.', 10], ['Refogue cebola, alho e {3}.', 5], ['Cubra com água quente e cozinhe na pressão, contando depois que ela pegar.', 25], ['Abra só quando sair toda a pressão. Junte {1} e cozinhe sem tampa até amaciar.', 15]], 'Sem panela de pressão, conte 1 hora e meia em fogo baixo e vá repondo a água.');
+r('almondega', 'Almôndegas ao molho', 35, 4, ['moida', 'ovo', ['farofa', 'aveia', 'pao', 'trigo'], ['molho', 'tomate']], ['cebola', 'alho', 'cheiro', 'parmesao', 'queijo', 'macarrao'],
+  [[500, 'g de', 0], [1, '', 1], [3, 'colheres (sopa) de', 2], [1, 'sachê de', 3]],
+  ['Misture a carne moída com o ovo, {2}, sal e cebola picada, se tiver. Não amasse demais.', 'Faça bolinhas do tamanho de uma noz.', ['Doure as bolinhas de todos os lados em um fio de óleo.', 8], ['Cubra com {3} e meia xícara de água, tampe e cozinhe em fogo baixo.', 15]], 'Mão molhada não gruda na hora de enrolar.');
+r('bolocarne', 'Bolo de carne', 55, 5, ['moida', 'ovo', ['aveia', 'farofa', 'pao', 'trigo']], ['cebola', 'alho', 'cenoura', 'queijo', 'presunto', 'cheiro', 'molho', 'bacon'],
+  [[600, 'g de', 0], [1, '', 1], [0.5, 'xícara de', 2]],
+  ['Misture a carne moída, o ovo, {2}, sal e o que tiver de cebola, alho e cenoura ralada.', 'Aperte metade numa forma untada. Recheie com queijo e presunto, se tiver, e cubra com o resto.', ['Leve ao forno a 200 graus até dourar e o suco sair claro.', 40], ['Espere antes de cortar, pra não desmanchar.', 5]], 'Pincele molho de tomate nos 10 minutos finais.');
+r('chili', 'Chili com feijão', 30, 4, ['moida', 'feijao', ['molho', 'tomate'], ['cebola', 'alho']], ['pimentao', 'milho', 'queijo', 'cheiro', 'wrap', 'arrozp'],
+  [[400, 'g de', 0], [2, 'xícaras de', 1], [1, 'sachê de', 2], [1, '', 'cebola', 'picada']],
+  [['Doure a carne moída em fogo alto até secar a água.', 8], ['Junte cebola, alho e pimentão, se tiver.', 3], ['Entre com {2} e o feijão, com um pouco do caldo.', 5], ['Cozinhe em fogo baixo até engrossar. Acerte o sal e a pimenta.', 12]], 'Um quadradinho de chocolate amargo arredonda o sabor.');
+r('iscas', 'Iscas de carne com pimentão', 20, 2, ['carne', 'pimentao', 'cebola'], ['alho', 'shoyu', 'tomate', 'cheiro', 'arrozp', 'mostarda'],
+  [[400, 'g de', 0, 'em tiras finas'], [1, '', 1, 'em tiras'], [1, '', 2, 'em tiras']],
+  ['Seque a carne e tempere com sal.', ['Doure em fogo bem alto, sem amontoar, e reserve.', 5], ['Na mesma frigideira, salteie o pimentão e a cebola.', 6], ['Volte a carne, ponha um gole de água ou shoyu e raspe o fundo.', 2]], 'Corte contra as fibras: até carne de segunda fica macia.');
+r('vacaatolada', 'Vaca atolada', 60, 4, ['carne', 'mandioca', ['cebola', 'alho'], ['tomate', 'molho']], ['cheiro', 'pimentao', 'bacon', 'couve'],
+  [[600, 'g de', 0, 'em cubos'], [600, 'g de', 1, 'em pedaços'], [1, '', 'cebola', 'picada'], [2, '', 3, 'picados']],
+  [['Doure a carne em fogo alto, em duas levas.', 10], ['Refogue cebola, alho e {3}.', 5], ['Cubra com água quente e cozinhe na pressão, contando depois que ela pegar.', 20], ['Abra só quando sair toda a pressão. Junte a mandioca e cozinhe até desmanchar.', 20]], 'A mandioca é que engrossa o caldo. Amasse uns pedaços.');
+r('mandiocalinguica', 'Mandioca na manteiga com linguiça', 38, 3, ['mandioca', 'linguica', 'manteiga'], ['cebola', 'alho', 'cheiro', 'queijo', 'couve'],
+  [[600, 'g de', 0], [300, 'g de', 1, 'em rodelas'], [2, 'colheres (sopa) de', 2]],
+  [['Cozinhe a mandioca em água com sal até ficar macia, sem desmanchar.', 20], ['Enquanto isso, doure a linguiça na frigideira.', 8], ['Junte a cebola, se tiver, e refogue na gordura.', 3], ['Ponha a manteiga e a mandioca e deixe pegar cor.', 5]], 'Mandioca boa quebra fácil e é branquinha por dentro.');
+r('espetinho', 'Espetinho de forno', 35, 3, [['frango', 'carne', 'linguica'], ['pimentao', 'cebola', 'abobrinha']], ['tomate', 'limao', 'shoyu', 'alho', 'farofa', 'queijo', 'cogumelo'],
+  [[500, 'g de', 0, 'em cubos'], [2, '', 1, 'em quadrados']],
+  [['Tempere {0} com sal, alho e limão ou shoyu. Deixe pegar gosto.', 10], 'Monte nos espetos, alternando com {1}.', ['Forno bem quente ou airfryer a 200 graus, virando na metade, até cozinhar por dentro.', 18]], 'Espeto de madeira fica 10 minutos de molho pra não queimar.');
+r('feijoada', 'Feijoada rápida', 35, 4, ['feijao', 'linguica', ['bacon', 'porco'], ['alho', 'cebola']], ['couve', 'arrozp', 'farofa', 'cheiro', 'limao'],
+  [[4, 'xícaras de', 0, 'com o caldo, de preferência preto'], [250, 'g de', 1, 'em rodelas'], [150, 'g de', 2, 'em cubos'], [3, 'dentes de', 'alho']],
+  [['Frite {2} até dourar bem.', 8], ['Junte a linguiça e deixe pegar cor.', 6], ['Refogue alho e cebola na gordura.', 2], ['Entre com o feijão e o caldo. Fogo baixo, até engrossar.', 15]], 'Laranja em fatias e couve refogada fecham o prato.');
+r('choripan', 'Choripán com vinagrete', 20, 2, ['linguica', 'pao', 'tomate', 'cebola'], ['pimentao', 'cheiro', 'limao', 'queijo', 'mostarda', 'alho'],
+  [[2, '', 0], [2, '', 1], [1, '', 2, 'em cubinhos'], [0.5, '', 3, 'em cubinhos']],
+  [['Cozinhe a linguiça na frigideira com um dedo de água, tampada.', 8], ['Destampe, deixe secar e doure.', 5], 'Misture num pote o tomate, a cebola, sal, óleo e limão ou vinagre.', 'Abra o pão, toste, ponha a linguiça aberta ao meio e cubra com o vinagrete.'], 'Doure também o lado de dentro da linguiça aberta: crocância garantida.');
+r('abobrinharecheada', 'Abobrinha recheada', 40, 3, ['abobrinha', ['moida', 'frango', 'linguica'], 'queijo'], ['molho', 'tomate', 'cebola', 'alho', 'requeijao', 'parmesao', 'cheiro'],
+  [[3, '', 0, 'ao meio, no comprido'], [300, 'g de', 1], [150, 'g de', 2, 'ralado']],
+  ['Tire o miolo da abobrinha com uma colher e pique.', ['Refogue {1} com o miolo, sal e cebola, se tiver, até cozinhar por completo.', 10], 'Recheie as abobrinhas numa travessa e cubra com o queijo.', ['Leve ao forno a 200 graus até ficar macia e dourada.', 22]], 'O miolo vai junto no recheio: nada se perde.');
+r('pimentaorecheado', 'Pimentão recheado', 45, 4, ['pimentao', ['moida', 'frango', 'atum'], ['arrozp', 'queijo']], ['molho', 'tomate', 'cebola', 'alho', 'cheiro', 'milho', 'azeitona'],
+  [[4, '', 0], [300, 'g de', 1], [1, 'xícara de', 2]],
+  ['Corte a tampa dos pimentões e tire as sementes.', e => e[1] === 'atum' ? 'Escorra {1} e misture com {2}, sal e cebola picada.' : ['Refogue {1} com sal até cozinhar por completo e misture {2}.', 10], 'Recheie e arrume em pé numa travessa, com um pouco de molho ou água no fundo.', ['Cubra com papel-alumínio e leve ao forno a 200 graus.', 20], ['Tire o papel e deixe dourar.', 10]], 'Os que param em pé sozinhos são os melhores pra rechear.');
+r('batatarecheada', 'Batata recheada', 35, 2, ['batata', ['requeijao', 'queijo', 'creme'], ['bacon', 'frango', 'moida', 'atum', 'presunto', 'brocolis']], ['manteiga', 'milho', 'cheiro', 'parmesao'],
+  [[2, '', 0, 'grandes, com casca'], [4, 'colheres (sopa) de', 1], [100, 'g de', 2]],
+  [['Fure as batatas e cozinhe em água até amaciar. No micro-ondas são 10 minutos, virando na metade.', 20], e => !/atum|presunto/.test(e[2]) && ['Refogue {2} com sal até cozinhar por completo.', 7], 'Abra no meio, amasse o miolo com manteiga e sal e recheie com {2} e {1}.', ['Leve ao forno quente ou à airfryer só pra gratinar.', 6]], 'Casca seca e pincelada com óleo fica crocante.');
+r('berinjelarecheada', 'Barquinho de berinjela', 45, 2, ['berinjela', ['moida', 'frango', 'grao', 'atum'], ['molho', 'tomate'], 'queijo'], ['cebola', 'alho', 'cheiro', 'parmesao', 'pimentao'],
+  [[2, '', 0, 'ao meio, no comprido'], [250, 'g de', 1], [0.5, 'xícara de', 2], [120, 'g de', 3, 'ralado']],
+  ['Risque a polpa da berinjela, salgue e pincele óleo.', ['Leve ao forno a 200 graus até amaciar.', 20], ['Refogue {1} com o miolo da berinjela e {2} até cozinhar por completo.', 10], ['Recheie as metades, cubra com o queijo e volte ao forno.', 10]], 'Salgar antes tira o amargo.');
+r('bisteca', 'Bisteca com cebola e limão', 20, 2, ['porco', ['cebola', 'alho'], ['limao', 'shoyu', 'mostarda']], ['couve', 'arrozp', 'feijao', 'batata', 'cheiro'],
+  [[2, '', 0], [1, '', 'cebola', 'em rodelas'], [1, '', 2]],
+  ['Seque as bistecas e tempere com sal e {2}.', ['Frigideira bem quente com um fio de óleo: doure sem mexer.', 5], ['Vire e termine até não ter parte rosada por dentro. Reserve.', 5], ['Doure a cebola ou o alho no fundo que ficou e jogue por cima.', 5]], 'Dê uns cortes na gordura da borda: a bisteca não enrola.');
+r('chuchucarne', 'Chuchu refogado com carne moída', 25, 3, ['chuchu', ['moida', 'linguica', 'ovo'], ['cebola', 'alho']], ['tomate', 'cheiro', 'pimentao', 'milho'],
+  [[3, '', 0, 'em cubinhos'], [250, 'g de', 1], [1, '', 'cebola', 'picada']],
+  [e => e[1] !== 'ovo' && ['Doure {1} até cozinhar por completo.', 8], ['Refogue a cebola ou o alho em um fio de óleo.', 3], ['Ponha o chuchu, sal e meia xícara de água. Tampe.', 10], e => e[1] === 'ovo' ? ['Quebre os ovos por cima e mexa até firmar.', 3] : ['Destampe e deixe secar um pouco.', 2]], 'Chuchu solta água: comece com pouca.');
+r('empadao', 'Empadão de frango', 65, 6, ['trigo', 'manteiga', 'frango', ['requeijao', 'creme', 'milho']], ['ovo', 'azeitona', 'ervilha', 'cebola', 'alho', 'tomate', 'molho', 'palmito'],
+  [[3, 'xícaras de', 0], [200, 'g de', 1, 'gelada'], [500, 'g de', 2, 'cozido e desfiado'], [1, 'copo de', 3]],
+  [['Cozinhe o frango em água com sal e desfie.', 18], ['Refogue o frango com cebola e alho, se tiver, e misture {3}. Espere esfriar.', 6], 'Misture a manteiga na farinha com sal até virar farofa. Ponha 4 colheres de água gelada e una a massa.', 'Forre a forma com dois terços da massa, recheie e cubra com o resto.', ['Pincele ovo ou óleo e leve ao forno a 200 graus até dourar.', 35]], 'Massa descansada 15 minutos na geladeira não encolhe.');
+
+/* ---------- peixe e camarão ---------- */
+r('moqueca', 'Moqueca de panela', 30, 3, [['peixe', 'camarao'], 'lcoco', 'tomate', ['cebola', 'pimentao']], ['cheiro', 'limao', 'alho', 'arrozp', 'farofa'],
+  [[500, 'g de', 0, 'em postas'], [1, 'garrafinha de', 1], [2, '', 2, 'em rodelas'], [1, '', 3, 'em rodelas']],
+  ['Tempere {0} com sal e limão.', 'Forre a panela com metade do tomate e {3} em rodelas.', 'Ponha {0} por cima, cubra com o resto e regue com o leite de coco.', ['Tampe e cozinhe em fogo baixo, sem mexer.', 15], ['Acerte o sal e finalize com cheiro-verde, se tiver.', 2]], 'Balance a panela em vez de mexer: o peixe fica inteiro.');
+r('bolinhoatum', 'Bolinho de atum', 32, 3, [['atum', 'sardinha'], ['batata', 'mandioca', 'arrozp'], 'ovo', ['trigo', 'aveia', 'farofa']], ['cebola', 'cheiro', 'limao', 'queijo', 'azeitona'],
+  [[2, 'latas de', 0, 'escorrido'], [2, 'xícaras de', 1, 'cozida e amassada'], [1, '', 2], [3, 'colheres (sopa) de', 3]],
+  [e => e[1] !== 'arrozp' && ['Cozinhe {1} em água com sal e amasse.', 15], 'Misture com {0}, o ovo, sal e o que tiver de cebola e cheiro-verde.', 'Junte {3} até conseguir enrolar.', ['Modele e frite em óleo quente, virando, até dourar.', 12]], 'Massa mole? Meia hora de geladeira resolve.');
+r('peixeforno', 'Peixe assado com batata', 45, 3, ['peixe', 'batata', ['tomate', 'cebola', 'pimentao']], ['limao', 'alho', 'azeitona', 'cheiro'],
+  [[600, 'g de', 0, 'em filés ou postas'], [3, '', 1, 'em rodelas finas'], [2, '', 2, 'em rodelas']],
+  ['Tempere o peixe com sal e limão, se tiver.', ['Forre a travessa com a batata, sal e óleo. Leve ao forno a 200 graus.', 18], 'Tire a travessa e ponha o peixe e {2} por cima. Regue com óleo ou azeite.', ['Volte ao forno até o peixe soltar em lascas.', 18]], 'A batata vai antes porque demora mais que o peixe.');
+r('camaraocremoso', 'Camarão cremoso', 20, 3, ['camarao', ['requeijao', 'creme', 'lcoco'], ['tomate', 'molho'], ['cebola', 'alho']], ['cheiro', 'milho', 'abobora', 'arrozp', 'queijo', 'limao'],
+  [[500, 'g de', 0, 'limpo'], [1, 'copo de', 1], [2, '', 2, 'picados'], [1, '', 'cebola', 'picada']],
+  [['Salteie o camarão com sal em fogo alto e reserve.', 2], ['Refogue cebola, alho e {2} até desmanchar.', 8], ['Baixe o fogo e misture {1}.', 3], ['Volte o camarão só pra aquecer.', 2]], 'Servido dentro de uma abóbora assada, vira prato de festa.');
+
+/* ---------- ovos, legumes e milho ---------- */
+r('fritada', 'Fritada de legumes', 25, 3, ['ovo', ['abobrinha', 'brocolis', 'espinafre', 'batata', 'cenoura', 'couveflor'], ['queijo', 'parmesao', 'requeijao']], ['cebola', 'tomate', 'presunto', 'bacon', 'cheiro', 'milho', 'ervilha'],
+  [[6, '', 0], [2, 'xícaras de', 1, 'em cubinhos'], [100, 'g de', 2]],
+  [['Refogue {1} com sal até amaciar.', 8], 'Bata os ovos com sal e {2}.', ['Despeje os ovos na frigideira e cozinhe em fogo baixo, tampado, até firmar.', 8], ['Vire com a ajuda de um prato e doure o outro lado.', 4]], 'Fogo baixo e tampa: cresce e não queima embaixo.');
+r('sufle', 'Suflê de queijo', 40, 3, ['ovo', 'leite', 'trigo', ['queijo', 'parmesao']], ['manteiga', 'milho', 'espinafre', 'brocolis', 'cenoura', 'presunto'],
+  [[4, '', 0, 'claras e gemas separadas'], [1, 'xícara de', 1], [2, 'colheres (sopa) de', 2], [150, 'g de', 3, 'ralado']],
+  [['Cozinhe o leite com a farinha, mexendo, até engrossar.', 5], 'Fora do fogo, misture as gemas, {3} e sal.', 'Bata as claras em neve e junte com delicadeza.', ['Leve ao forno a 200 graus, numa forma untada, sem abrir a porta.', 25]], 'Sirva assim que sair: ele murcha em minutos.');
+r('virado', 'Virado à paulista', 35, 2, ['feijao', ['farofa', 'fuba'], ['porco', 'linguica', 'carne'], 'ovo'], ['couve', 'arrozp', 'bacon', 'alho', 'cebola', 'banana'],
+  [[2, 'xícaras de', 0, 'com caldo'], [0.5, 'xícara de', 1], [2, '', 2], [2, '', 3]],
+  [['Frite {2} até dourar e cozinhar por dentro. Reserve.', 10], ['Refogue alho e cebola, se tiver, e junte o feijão.', 4], ['Ponha {1} aos poucos, mexendo, até virar um pirão mole.', 4], ['Frite os ovos.', 3], 'Monte o prato com o virado, {2} e o ovo por cima.'], 'Banana frita e couve completam o prato de segunda-feira.');
+r('cuscuzpaulista', 'Cuscuz paulista', 30, 6, ['flocao', ['sardinha', 'atum', 'frango'], ['tomate', 'molho'], ['ervilha', 'milho']], ['ovo', 'azeitona', 'palmito', 'cebola', 'alho', 'pimentao', 'cheiro'],
+  [[2, 'xícaras de', 0], [2, 'latas de', 1], [3, '', 2, 'picados'], [1, 'lata de', 3], [2, 'xícaras de', 'agua']],
+  [['Refogue cebola, alho e {2} com sal.', 6], ['Junte {1}, {3} e a água. Deixe ferver.', 5], ['Ponha o flocão aos poucos, mexendo, até soltar do fundo.', 5], ['Aperte numa forma untada e decorada com tomate. Espere esfriar e desenforme.', 10]], 'Rodelas de ovo e tomate no fundo da forma aparecem em cima.');
+r('polenta', 'Polenta cremosa com molho', 30, 3, [['fuba', 'flocao'], ['moida', 'linguica', 'frango', 'cogumelo'], ['molho', 'tomate']], ['queijo', 'parmesao', 'manteiga', 'cebola', 'alho', 'cheiro'],
+  [[1, 'xícara de', 0], [300, 'g de', 1], [1, 'sachê de', 2], [4, 'xícaras de', 'agua']],
+  [['Doure {1} até cozinhar por completo.', 8], ['Junte {2} e deixe apurar.', 8], 'Dissolva {0} em 1 xícara da água fria.', ['Em outra panela, ferva o resto da água com sal, junte a mistura e mexa até engrossar.', 12], 'Sirva a polenta mole com o molho por cima.'], 'Dissolver na água fria é o segredo contra pelotas.');
+r('aboboracarne', 'Abóbora com carne moída', 30, 3, ['abobora', 'moida', ['cebola', 'alho']], ['cheiro', 'queijo', 'tomate', 'couve', 'pimentao'],
+  [[500, 'g de', 0, 'em cubos'], [300, 'g de', 1], [1, '', 'cebola', 'picada']],
+  [['Doure a carne moída até secar a água.', 8], ['Junte cebola e alho.', 3], ['Entre com a abóbora, sal e meia xícara de água. Tampe.', 14], ['Destampe e deixe secar um pouco.', 3]], 'Abóbora cabotiá pode ir com casca: amacia e não desmancha.');
+r('gratinado', 'Legumes gratinados', 35, 3, [['couveflor', 'brocolis', 'chuchu', 'batata'], 'leite', 'trigo', ['queijo', 'parmesao']], ['manteiga', 'presunto', 'bacon', 'cebola', 'requeijao'],
+  [[500, 'g de', 0, 'em pedaços'], [2, 'xícaras de', 1], [2, 'colheres (sopa) de', 2], [150, 'g de', 3, 'ralado']],
+  [['Cozinhe {0} em água com sal, sem deixar mole. Escorra.', 7], ['Engrosse o leite com a farinha, mexendo sempre. Acerte o sal.', 6], 'Numa travessa, cubra {0} com o molho e {3}.', ['Leve ao forno a 220 graus até dourar.', 15]], 'Escorra muito bem: água no fundo estraga o creme.');
+r('batatagratinada', 'Batata gratinada com creme', 50, 4, ['batata', 'creme', ['queijo', 'parmesao']], ['alho', 'presunto', 'bacon', 'cebola', 'leite'],
+  [[5, '', 0, 'em rodelas finas'], [1, 'caixinha de', 1], [150, 'g de', 2, 'ralado']],
+  [['Cozinhe as rodelas de batata em água com sal.', 5], 'Escorra. Tempere o creme de leite com sal e alho, se tiver.', 'Monte camadas de batata, creme e queijo numa travessa.', ['Leve ao forno a 200 graus até a faca entrar fácil e dourar.', 35]], 'Quanto mais fina a rodela, mais cremosa fica.');
+r('rosti', 'Batata rosti recheada', 30, 2, ['batata', ['queijo', 'requeijao'], ['presunto', 'bacon', 'frango', 'linguica']], ['manteiga', 'cebola', 'cheiro', 'parmesao'],
+  [[3, '', 0], [100, 'g de', 1], [80, 'g de', 2, 'picado']],
+  [['Cozinhe as batatas com casca em água até ficarem quase macias.', 10], 'Espere esfriar e rale no ralo grosso. Tempere com sal.', e => /frango|linguica/.test(e[2]) && ['Refogue {2} até cozinhar por completo.', 7], ['Aperte metade da batata na frigideira untada, ponha {2} e {1} e cubra com o resto.', 8], ['Vire com um prato e doure o outro lado.', 7]], 'Batata pré-cozida e fria rala sem virar papa.');
+
+/* ---------- saladas ---------- */
+r('caesar', 'Salada Caesar de casa', 20, 2, ['alface', ['frango', 'ovo', 'atum'], ['pao', 'paoforma'], ['parmesao', 'queijo']], ['maionese', 'limao', 'alho', 'bacon', 'mostarda'],
+  [[1, 'pé de', 0], [250, 'g de', 1, 'em tiras'], [1, '', 2, 'em cubos'], [4, 'colheres (sopa) de', 3]],
+  [e => ({ frango: ['Grelhe {1} com sal até não ter parte rosada.', 9], ovo: ['Cozinhe os ovos em água fervendo e corte.', 10] })[e[1]] || 'Escorra bem {1}.', ['Toste o pão em cubos na frigideira com um fio de óleo.', 5], 'Misture num pote 2 colheres de maionese, limão, alho amassado e metade do queijo.', 'Envolva as folhas secas no molho e monte com o resto por cima.'], 'Tempere só na hora: a folha murcha rápido.');
+r('saladamacarrao', 'Salada de macarrão', 22, 4, ['macarrao', ['atum', 'presunto', 'frango', 'queijo'], ['tomate', 'cenoura', 'milho', 'ervilha']], ['maionese', 'azeitona', 'cebola', 'cheiro', 'limao', 'pepino', 'palmito'],
+  [[250, 'g de', 0, 'curto'], [1, 'lata de', 1, 'escorrido'], [2, '', 2]],
+  [['Cozinhe o macarrão em água com sal, escorra e passe na água fria.', 9], 'Misture o macarrão com {1}, {2} e o que mais tiver.', 'Tempere com azeite, limão e sal, ou com maionese.', ['Deixe na geladeira antes de servir.', 10]], 'Rende marmita: fica melhor no dia seguinte.');
+r('saladalentilha', 'Salada morna de lentilha', 30, 3, ['lentilha', ['tomate', 'cenoura', 'pepino', 'pimentao'], ['cebola', 'alho']], ['limao', 'cheiro', 'ovo', 'queijo', 'azeitona', 'atum', 'espinafre'],
+  [[1, 'xícara de', 0], [2, '', 1, 'em cubinhos'], [0.5, '', 'cebola', 'bem picada'], [4, 'xícaras de', 'agua']],
+  [['Cozinhe a lentilha em água, sem sal, até ficar macia e inteira.', 20], 'Escorra bem e tempere ainda quente com sal, limão e azeite.', 'Misture {1} e a cebola.', 'Finalize com cheiro-verde, ovo ou queijo, se tiver.'], 'O sal só no final: antes, a casca endurece.');
+r('saladafeijao', 'Salada de feijão com atum', 12, 2, ['feijao', ['atum', 'sardinha', 'ovo'], ['tomate', 'pepino', 'milho'], ['cebola', 'cheiro']], ['limao', 'azeitona', 'pimentao', 'alface'],
+  [[2, 'xícaras de', 0, 'escorrido e lavado'], [1, 'lata de', 1, 'escorrido'], [2, '', 2, 'em cubinhos'], [0.5, '', 'cebola', 'em fatias finas']],
+  ['Lave o feijão rapidamente e escorra bem.', e => e[1] === 'ovo' && ['Cozinhe os ovos em água fervendo e pique.', 10], 'Misture com {1}, {2} e a cebola.', ['Tempere com limão ou vinagre, óleo e sal. Espere pegar gosto.', 5]], 'Cebola na água gelada por 5 minutos perde a ardência.');
+r('homus', 'Homus com pão quente', 12, 3, ['grao', 'alho', 'limao', ['pao', 'paoforma', 'wrap']], ['cheiro', 'tomate', 'pepino', 'cenoura', 'azeitona', 'ovo'],
+  [[2, 'xícaras de', 0, 'cozido'], [1, 'dentes de', 1], [1, '', 2], [3, '', 3]],
+  ['Lave o grão-de-bico e guarde meia xícara de água pra bater junto.', ['Bata tudo com alho, suco do limão, sal e 3 colheres de azeite, pingando a água, até ficar liso.', 4], ['Toste {3} na frigideira.', 3], 'Sirva com azeite por cima e legumes em palitos.'], 'Uma colher de tahine, a pasta de gergelim, deixa com gosto de restaurante.');
+
+/* ---------- sopas ---------- */
+r('sopacebola', 'Sopa de cebola gratinada', 45, 2, ['cebola', 'manteiga', ['pao', 'paoforma'], ['queijo', 'parmesao']], ['alho', 'trigo', 'leite', 'cheiro'],
+  [[5, '', 0, 'em fatias finas'], [2, 'colheres (sopa) de', 1], [2, '', 2, 'em fatias'], [100, 'g de', 3, 'ralado'], [4, 'xícaras de', 'agua', 'ou caldo']],
+  [['Cozinhe a cebola na manteiga, em fogo baixo, até ficar bem marrom.', 25], ['Junte água ou caldo, sal e deixe ferver.', 10], 'Toste o pão até ficar crocante.', ['Ponha a sopa em tigelas de forno, com o pão e {3} por cima, e gratine.', 5]], 'Não apresse a cebola: é ela que faz o caldo.');
+r('sopaervilha', 'Creme de ervilha com bacon', 30, 3, ['ervilha', ['bacon', 'linguica'], ['batata', 'cebola']], ['alho', 'creme', 'cheiro', 'pao', 'queijo'],
+  [[2, 'xícaras de', 0], [100, 'g de', 1, 'picado'], [2, '', 2, 'em cubos'], [4, 'xícaras de', 'agua']],
+  [['Frite {1} até ficar crocante. Separe um pouco para o final.', 6], ['Refogue {2} na gordura.', 4], ['Junte a ervilha e a água e cozinhe até amaciar.', 14], 'Bata tudo até ficar liso e acerte o sal.', ['Volte ao fogo só pra aquecer e sirva com o crocante por cima.', 2]], 'Com ervilha seca partida, conte 40 minutos de panela.');
+r('cremedemilho', 'Creme de milho com frango', 30, 3, ['milho', 'frango', ['leite', 'creme'], ['cebola', 'alho']], ['trigo', 'queijo', 'cheiro', 'batata', 'requeijao'],
+  [[2, 'latas de', 0, 'escorrido'], [300, 'g de', 1, 'em cubinhos'], [2, 'xícaras de', 2], [1, '', 'cebola', 'picada']],
+  [['Tempere o frango com sal e doure até não ter parte rosada.', 9], ['Refogue a cebola ou o alho.', 3], 'Bata metade do milho com {2} no liquidificador.', ['Junte tudo na panela, com o resto do milho, e mexa até engrossar.', 10]], 'Uma colher de farinha dissolvida no leite engrossa mais.');
+r('sopatomate', 'Sopa de tomate com queijo quente', 30, 2, [['tomate', 'molho'], ['cebola', 'alho'], ['pao', 'paoforma'], 'queijo'], ['creme', 'manteiga', 'cheiro', 'batata'],
+  [[6, '', 0, 'maduros'], [1, '', 'cebola', 'picada'], [2, '', 2], [100, 'g de', 3, 'em fatias'], [2, 'xícaras de', 'agua']],
+  [['Refogue a cebola ou o alho em um fio de óleo.', 3], ['Junte {0}, a água e sal. Tampe.', 12], 'Bata tudo até ficar liso. Um pouco de creme de leite suaviza.', ['Monte o pão com queijo e doure na frigideira, dos dois lados.', 6], 'Sirva pra mergulhar o queijo quente na sopa.'], 'Uma pitada de açúcar corta a acidez.');
+r('caldomandioca', 'Caldo de mandioca', 40, 4, ['mandioca', ['linguica', 'bacon', 'carne', 'frango'], ['alho', 'cebola']], ['cheiro', 'couve', 'pimentao', 'queijo', 'tomate'],
+  [[600, 'g de', 0], [200, 'g de', 1, 'em cubinhos'], [3, 'dentes de', 'alho'], [6, 'xícaras de', 'agua']],
+  [['Cozinhe a mandioca na água com sal até desmanchar.', 22], ['Frite {1} até dourar e cozinhar por completo.', 8], ['Refogue o alho ou a cebola na gordura.', 2], 'Bata a mandioca com a água do cozimento.', ['Junte tudo na panela e deixe ferver.', 4]], 'Dia frio, caneca na mão e cheiro-verde por cima.');
+
+/* ---------- pão, massa rápida e tigela ---------- */
+r('bauru', 'Bauru de frigideira', 10, 1, [['pao', 'paoforma'], 'queijo', ['carne', 'presunto'], 'tomate'], ['alface', 'maionese', 'manteiga', 'ovo'],
+  [[1, '', 0], [3, 'fatias de', 1], [3, 'fatias de', 2, 'finas'], [3, 'rodelas de', 3]],
+  [e => e[2] === 'carne' ? ['Doure a carne em fogo alto, com sal.', 4] : ['Passe o presunto na frigideira quente.', 1], ['Ponha o queijo por cima, um pingo de água na frigideira e tampe até derreter.', 2], 'Abra o pão, toste e monte com o tomate e sal.'], 'Tire um pouco do miolo do pão: cabe mais recheio.');
+r('natural', 'Sanduíche natural', 12, 2, [['paoforma', 'pao', 'wrap'], ['frango', 'atum', 'ovo', 'presunto'], ['maionese', 'requeijao', 'creme'], ['cenoura', 'alface', 'tomate']], ['milho', 'azeitona', 'cheiro', 'queijo', 'mostarda', 'pepino'],
+  [[4, 'fatias de', 0], [150, 'g de', 1, 'cozido e desfiado'], [2, 'colheres (sopa) de', 2], [1, '', 3]],
+  ['Misture {1} com {2}, sal e o que tiver de milho ou azeitona.', 'Rale ou corte {3} bem fininho.', ['Toste {0} de leve, se quiser.', 2], ['Monte, aperte e corte ao meio. Gelado fica melhor.', 3]], 'Papel-filme bem apertado segura tudo até a hora de comer.');
+r('paoovo', 'Pão com ovo turbinado', 8, 1, [['pao', 'paoforma'], 'ovo', ['queijo', 'requeijao']], ['tomate', 'alface', 'bacon', 'presunto', 'maionese', 'manteiga', 'cheiro'],
+  [[1, '', 0], [2, '', 1], [2, 'fatias de', 2]],
+  [['Toste o pão na frigideira com manteiga.', 2], ['Frite os ovos. Fure a gema, se gostar bem passada.', 3], ['Ponha {2} por cima e tampe até derreter.', 1], 'Monte com o que mais tiver.'], 'Ovo mexido com um pingo de leite também fica ótimo aqui.');
+r('bruschetta', 'Bruschetta de tomate', 12, 2, ['pao', 'tomate', ['alho', 'cebola']], ['queijo', 'parmesao', 'cheiro', 'presunto', 'azeitona'],
+  [[2, '', 0, 'em fatias'], [2, '', 1, 'em cubinhos'], [1, 'dentes de', 'alho']],
+  ['Tempere o tomate com sal e azeite e deixe escorrer um pouco.', ['Toste o pão dos dois lados na frigideira.', 4], 'Esfregue o alho no pão quente.', ['Cubra com o tomate e queijo, se tiver. Leve ao forno só pra aquecer.', 4]], 'Pão amanhecido é o certo pra essa receita.');
+r('pizzafrig', 'Pizza de frigideira', 30, 2, ['trigo', ['leite', 'creme'], ['molho', 'tomate'], 'queijo'], ['presunto', 'linguica', 'milho', 'azeitona', 'cebola', 'atum', 'frango', 'cogumelo'],
+  [[1.5, 'xícaras de', 0], [0.5, 'xícara de', 1], [1, 'colher (sopa) de', 'oleo'], [1, 'colher (chá) de', 'fermento'], [0.5, 'xícara de', 2], [150, 'g de', 3, 'ralado']],
+  ['Misture a farinha, o fermento e uma pitada de sal. Junte {1} e o óleo até dar ponto de abrir.', ['Deixe a massa descansar coberta.', 10], ['Abra fina e asse um lado em fogo baixo, na frigideira tampada.', 4], ['Vire, ponha {2}, o queijo e o que tiver. Tampe até derreter.', 5]], 'Fogo baixo: a massa assa por dentro antes de queimar.');
+r('esfiha', 'Esfiha aberta', 45, 3, ['trigo', 'moida', 'tomate', 'cebola'], ['limao', 'leite', 'cheiro', 'queijo', 'alho'],
+  [[2, 'xícaras de', 0], [300, 'g de', 1], [1, '', 2, 'bem picado'], [1, '', 3, 'bem picada'], [1, 'colher (sopa) de', 'fermento'], [0.75, 'xícara de', 'agua', 'morna']],
+  ['Misture a farinha, o fermento, sal, a água morna e 2 colheres de óleo até a massa ficar lisa.', ['Deixe a massa descansar coberta.', 15], 'Esprema o tomate e a cebola picados e misture com a carne moída crua, sal e limão.', 'Abra discos na assadeira, ponha o recheio fino e deixe a borda livre.', ['Leve ao forno a 220 graus até dourar a borda e cozinhar a carne.', 18]], 'Recheio espremido não encharca a massa.');
+r('quesadilla', 'Quesadilla', 12, 2, ['wrap', 'queijo', ['frango', 'feijao', 'presunto', 'milho', 'moida']], ['tomate', 'cebola', 'pimentao', 'requeijao', 'cheiro', 'limao'],
+  [[4, '', 0], [150, 'g de', 1, 'ralado'], [1, 'xícara de', 2]],
+  [e => /moida|frango/.test(e[2]) && ['Refogue {2} com sal até cozinhar por completo.', 8], 'Espalhe o queijo e {2} em metade do pão folha e dobre.', ['Doure na frigideira seca, virando, até derreter.', 5]], 'Corte em triângulos e sirva com tomate picado e limão.');
+r('burrito', 'Burrito de feijão e carne', 20, 2, ['wrap', 'feijao', ['moida', 'frango', 'carne', 'linguica'], ['queijo', 'requeijao']], ['arrozp', 'tomate', 'alface', 'milho', 'pimentao', 'cebola', 'cheiro'],
+  [[2, '', 0], [1, 'xícara de', 1, 'escorrido'], [200, 'g de', 2], [80, 'g de', 3]],
+  [['Refogue {2} com sal até cozinhar por completo.', 8], ['Junte o feijão e amasse de leve até secar.', 4], ['Aqueça o pão folha na frigideira, 20 segundos de cada lado.', 1], 'Recheie no meio com {3} e o que mais tiver. Dobre as pontas e enrole.', ['Doure a emenda na frigideira pra fechar.', 2]], 'Pouco recheio, bem no centro: cheio demais, abre.');
+r('pastelforno', 'Pastel assado', 25, 3, ['pastel', ['queijo', 'moida', 'frango', 'presunto', 'palmito']], ['tomate', 'requeijao', 'azeitona', 'milho', 'cebola', 'ovo', 'cheiro'],
+  [[12, 'discos de', 0], [250, 'g de', 1]],
+  [e => /moida|frango/.test(e[1]) && ['Refogue {1} com sal até cozinhar e secar. Espere esfriar.', 10], 'Ponha uma colher de recheio em cada disco, molhe a borda e feche com um garfo.', 'Arrume na assadeira e pincele ovo batido ou óleo.', ['Leve ao forno a 200 graus até dourar.', 15]], 'Recheio frio não fura a massa.');
+r('paoqueijo', 'Pão de queijo de frigideira', 10, 1, ['tapioca', 'ovo', ['queijo', 'parmesao'], ['requeijao', 'leite', 'creme']], ['cheiro', 'presunto', 'manteiga'],
+  [[4, 'colheres (sopa) de', 0], [1, '', 1], [0.5, 'xícara de', 2], [1, 'colheres (sopa) de', 3]],
+  ['Misture a goma, o ovo, {2}, {3} e uma pitada de sal até virar um creme.', ['Despeje na frigideira untada, em fogo baixo, e tampe.', 4], ['Vire e doure o outro lado.', 3]], 'Fogo baixo do começo ao fim. É ele que deixa puxa-puxa.');
+r('gyudon', 'Arroz com carne acebolada e ovo', 20, 2, ['arrozp', 'carne', 'cebola', ['shoyu', 'molho']], ['ovo', 'cheiro', 'alho', 'pimentao', 'repolho'],
+  [[3, 'xícaras de', 0], [300, 'g de', 1, 'em fatias finas'], [2, '', 2, 'em tiras'], [3, 'colheres (sopa) de', 3]],
+  [['Refogue a cebola com {3}, meia xícara de água e 1 colher (chá) de açúcar.', 7], ['Junte a carne em fatias e cozinhe em fogo alto.', 4], ['Se tiver ovo, quebre por cima e tampe até firmar.', 3], 'Sirva sobre o arroz quente, com o caldinho.'], 'Carne meio congelada corta em fatias bem finas.');
+r('teriyaki', 'Frango teriyaki', 25, 2, ['frango', 'shoyu', ['alho', 'cebola']], ['arrozp', 'brocolis', 'cenoura', 'limao', 'pimentao'],
+  [[400, 'g de', 0, 'em cubos'], [4, 'colheres (sopa) de', 1], [2, 'dentes de', 'alho']],
+  [['Doure o frango em um fio de óleo até não ter parte rosada.', 10], 'Misture num pote o shoyu, o alho, 2 colheres de açúcar e 4 de água.', ['Despeje na frigideira e deixe borbulhar até virar uma calda brilhante.', 5]], 'Desligue quando a calda cobrir a colher. Um minuto a mais e ela endurece.');
+r('poke', 'Tigela de arroz com atum', 10, 1, ['arrozp', ['atum', 'sardinha', 'frango', 'ovo'], ['pepino', 'cenoura', 'tomate', 'repolho'], ['shoyu', 'limao', 'maionese']], ['milho', 'cebola', 'cheiro', 'alface', 'ervilha'],
+  [[1.5, 'xícaras de', 0], [1, 'lata de', 1, 'escorrido'], [1, '', 2, 'em tirinhas'], [1, 'colheres (sopa) de', 3]],
+  [['Aqueça o arroz com um pingo de água.', 2], 'Tempere {1} com {3}.', ['Corte {2} bem fino.', 2], 'Monte na tigela: arroz embaixo, o resto em cima, cada cor num canto.'], 'Amendoim ou gergelim por cima dá crocância.');
+
 export const RECEITAS = R;
 export const BASICO = { agua: 'água', oleo: 'óleo', sal: 'sal', fermento: 'fermento em pó' };

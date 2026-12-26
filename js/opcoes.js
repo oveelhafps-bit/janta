@@ -4,7 +4,8 @@ import { registra, vai, vista, volta } from './nav.js';
 import { tem } from './tem.js';
 import { le, poe } from './guarda.js';
 import { sugere, nome } from './motor.js';
-import { icone, prato } from './desenhos.js';
+import { icone } from './desenhos.js';
+import { prato } from './pratos.js';
 import * as cena from './cena.js';
 import { viagem } from './receita.js';
 

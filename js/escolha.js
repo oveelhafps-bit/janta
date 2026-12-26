@@ -2,7 +2,7 @@
 import { $, $$, el, ic, anima, depois, calmo, espera, MOLA, PULO, SAI, toque, aviso } from './ui.js';
 import { registra, vai, vista } from './nav.js';
 import { tem, marca, aoMudarTem } from './tem.js';
-import { ING, leIngredientes, limpo, maiuscula, nome } from './motor.js';
+import { ING, leIngredientes, leFalado, limpo, maiuscula, nome } from './motor.js';
 import { icone } from './desenhos.js';
 import * as cena from './cena.js';
 import { temVoz, escuta, micTravado } from './ouvido.js';
@@ -43,20 +43,26 @@ export { poeVarios };
 // falou pelo microfone do teclado: chega em pedaços, e depois do silêncio entra tudo na geladeira
 let ditou = 0; campo.oninput = e => {
   filtra(); clearTimeout(ditou); const t = campo.value; if (/paste|drop|delete|history/i.test(e.inputType || '') || !(/dictation/i.test(e.inputType || '') || (e.data || '').trim().length > 3) || !leIngredientes(t).length) return;
-  ditou = setTimeout(async () => { if (campo.value !== t) return; const novos = leIngredientes(t).filter(x => !tem.has(x)); campo.blur(); campo.value = ''; filtra(); if (!novos.length) return aviso('Isso já está na geladeira.'); const n = await poeVarios(novos); aviso(`Pus ${n} ${n === 1 ? 'coisa' : 'coisas'} na geladeira.`); }, 1700);
+  ditou = setTimeout(async () => { if (campo.value !== t) return; const novos = leFalado(t).filter(x => !tem.has(x)); campo.blur(); campo.value = ''; filtra(); if (!novos.length) return aviso('Isso já está na geladeira.'); const n = await poeVarios(novos); aviso(`Pus ${n} ${n === 1 ? 'coisa' : 'coisas'} na geladeira.`); }, 1700);
 };
 $('#busca').onsubmit = async e => { e.preventDefault(); if (!campo.value.trim()) return campo.blur(); let l = leIngredientes(campo.value); const vistos = $$('.item', achados).map(b => b.dataset.id); if (!l.length && vistos.length) l = [vistos[0]]; if (!l.length) return aviso('Não achei isso na minha lista.'); campo.value = ''; filtra(); campo.blur(); const novos = l.filter(x => !tem.has(x)); if (!novos.length) return aviso('Isso já está na geladeira.'); await poeVarios(novos); };
 
 /* ---------- voz ---------- */
-let ouvindo = null, pulso = null;
-function paraVoz() { ouvindo = null; falar.classList.remove('on', 'aberto'); falar.setAttribute('aria-label', 'Falar o que tem'); pulso?.stop?.(); pulso = null; anima(falar, { scale: 1 }, { duration: .15 }); campo.placeholder = 'Ovo, arroz, queijo…'; }
+let ouvindo = null, pulso = null; const busca = $('#busca');
+function paraVoz() { ouvindo = null; falar.classList.remove('on', 'aberto'); busca.classList.remove('baixa'); falar.setAttribute('aria-label', 'Falar o que tem'); pulso?.stop?.(); pulso = null; anima(falar, { scale: 1 }, { duration: .15 }); campo.placeholder = 'Ovo, arroz, queijo…'; }
 falar.onclick = () => {
   if (ouvindo) return ouvindo.para(); if (!temVoz() || micTravado()) { campo.focus(); return aviso('Toque no microfone do teclado e fale o que tem.'); }
-  toque(20); falar.classList.add('on'); falar.setAttribute('aria-label', 'Pronto, parar de ouvir'); campo.placeholder = 'Abrindo o microfone…';
-  const abriu = () => { campo.placeholder = 'Pode falar o que tem…'; toque([12, 40, 12]); falar.classList.add('aberto'); if (!calmo) pulso = anima(falar, { scale: [1, 1.13, 1] }, { duration: .9, repeat: Infinity, ease: 'easeInOut' }); };
-  let fila = Promise.resolve(), total = 0; const poeOuvidos = t => { campo.value = t; const ids = leIngredientes(t).filter(x => !tem.has(x)); fila = fila.then(() => poeVarios(ids)).then(n => { total += n; }); };
-  try { ouvindo = escuta({ aoAbrir: abriu, pausa: t => / (?:e|de|um|uma|mais|tem|tambem|também)$/i.test(t) ? 2800 : 2000, aoOuvir: poeOuvidos, aoFim: async t => { paraVoz(); if (t) poeOuvidos(t); await fila; campo.value = ''; filtra(); if (t) aviso(total ? `Pus ${total} ${total === 1 ? 'coisa' : 'coisas'} na geladeira.` : leIngredientes(t).length ? 'Isso já está na geladeira.' : 'Não reconheci nenhum ingrediente. Tente falar um por um.'); }, aoErro: m => { paraVoz(); aviso(m); }, aoSurdo: () => { paraVoz(); toque([30, 60, 30]); aviso('O iPhone travou o microfone do site (defeito do iOS 27). Pelo teclado funciona.', 'Abrir teclado', () => campo.focus()); } }); } catch { paraVoz(); aviso('O microfone não abriu. Dá pra escrever.'); }
+  toque(20); falar.classList.add('on'); falar.setAttribute('aria-label', 'Pronto, parar de ouvir'); campo.placeholder = 'Abrindo o microfone…'; let aberto = false, chegou = true, contou = false, luz = 0;
+  const dica = () => { campo.placeholder = !chegou ? campo.placeholder : aberto ? 'Pode falar o que tem…' : 'Abrindo o microfone…'; };
+  const abriu = () => { aberto = true; dica(); toque([12, 40, 12]); falar.classList.add('aberto'); if (!calmo) pulso = anima(falar, { scale: [1, 1.1, 1] }, { duration: .9, repeat: Infinity, ease: 'easeInOut' }); };
+  // a primeira vez baixa o ouvido do app; enquanto isso ele já grava o que a pessoa diz
+  const chega = (f, gravou) => { chegou = f === 2; busca.classList.toggle('baixa', !chegou); busca.style.setProperty('--f', Math.min(1, f)); if (chegou) return gravou ? campo.placeholder = 'Entendendo…' : dica(); campo.placeholder = gravou ? `Já gravei. Baixando: ${Math.round(Math.min(1, f) * 100)}%` : f >= 1 ? 'Ligando o ouvido…' : `Baixando o ouvido: ${Math.round(f * 100)}%`; if (!contou && f < .9) { contou = true; aviso('Só na primeira vez, uns 65 MB. Pode ir falando.'); } };
+  const nivel = (f, fala) => { luz += ((fala ? Math.min(1, f * 9) : 0) - luz) * .4; falar.style.setProperty('--som', luz.toFixed(2)); };
+  let fila = Promise.resolve(), total = 0; const poeOuvidos = (t, fim) => { campo.value = t; const ids = (fim ? leFalado : leIngredientes)(t).filter(x => !tem.has(x)); fila = fila.then(() => poeVarios(ids)).then(n => { total += n; }); };
+  try { ouvindo = escuta({ assunto: COZINHA, aoAbrir: abriu, aoPreparar: chega, aoNivel: nivel, pausa: t => / (?:e|de|um|uma|mais|tem|tambem|também)$/i.test(t) ? 2800 : 2000, aoOuvir: t => poeOuvidos(t), aoFim: async t => { paraVoz(); if (t) poeOuvidos(t, true); await fila; campo.value = ''; filtra(); if (t) aviso(total ? `Pus ${total} ${total === 1 ? 'coisa' : 'coisas'} na geladeira.` : leFalado(t).length ? 'Isso já está na geladeira.' : 'Não reconheci nenhum ingrediente. Tente falar um por um.'); }, aoErro: m => { paraVoz(); aviso(m); }, aoSurdo: () => { paraVoz(); toque([30, 60, 30]); aviso('O iPhone travou o som do microfone. Feche o Safari por completo e abra de novo. Pelo teclado já funciona.', 'Abrir teclado', () => campo.focus()); } }); } catch { paraVoz(); aviso('O microfone não abriu. Dá pra escrever.'); }
 };
+// palavras que o ouvido deve preferir aqui
+const COZINHA = 'ovo ovos arroz feijão feijões queijo queijos ralado muçarela mussarela parmesão requeijão catupiry coalho prato manteiga margarina creme leite iogurte frango peito coxa coxas sobrecoxa sobrecoxas carne moída bife bifes alcatra patinho contrafilé porco bisteca bistecas costelinha costelinhas lombo pernil linguiça linguiças calabresa bacon presunto mortadela salsicha salsichas atum sardinha sardinhas peixe tilápia merluza pescada camarão camarões tomate tomates cebola cebolas alho batata batatas cenoura cenouras abobrinha abobrinhas berinjela berinjelas brócolis couve couves couve-flor repolho espinafre alface pepino pepinos pimentão pimentões abóbora chuchu chuchus quiabo quiabos mandioca aipim macaxeira batata-doce milho ervilha ervilhas palmito palmitos cogumelo cogumelos champignon azeitona azeitonas limão limões banana bananas maçã maçãs cheiro-verde salsinha cebolinha coentro manjericão macarrão espaguete penne talharim instantâneo miojo pão pães forma folha sírio francês farinha trigo farofa fubá cuscuz tapioca goma aveia lentilha lentilhas grão grão-de-bico bico molho extrato sugo passata ketchup mostarda maionese shoyu coco pastel massa wrap wraps tortilha tortilhas palha desfiado desfiada cozido cozida pronto pronta cru crua lata pacote';
 
 $('#esvazia').onclick = () => { const l = [...tem]; l.forEach(id => marca(id, false)); aviso('Geladeira vazia.', 'Desfazer', () => l.forEach(id => marca(id, true))); };
 ver.onclick = () => { if (!tem.size) { anima(ver, { x: [0, -9, 8, -5, 0] }, { duration: .35 }); return aviso('Marque pelo menos uma coisa que você tem.'); } if (ouvindo) ouvindo.para(); vai('opcoes', { nova: Date.now() }); };

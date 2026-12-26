@@ -4,7 +4,8 @@ import { registra, vai, vista, volta } from './nav.js';
 import { tem } from './tem.js';
 import { le, poeCompras } from './guarda.js';
 import { RECEITAS, ING, encaixa, ingredientes, passos, nome, maiuscula } from './motor.js';
-import { icone, prato, DESENHO } from './desenhos.js';
+import { icone, DESENHO } from './desenhos.js';
+import { prato } from './pratos.js';
 import { abreLista, manda } from './compras.js';
 
 export const viagem = { de: null }; const sec = $('#receita'), junta = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l.at(-1);

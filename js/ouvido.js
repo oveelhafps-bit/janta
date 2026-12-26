@@ -5,9 +5,10 @@
 // outra, o celular falar "Pode falar", que acorda o som do aparelho. Se mesmo assim vier silêncio, aoSurdo leva pro microfone do teclado.
 import { ANDROID, IOS } from './ui.js';
 import { limpo } from './motor.js';
+import { escutaPropria, temProprio, prepara } from './ouvido-proprio.js';
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition, VERSAO = +(/Version\/(\d+)/.exec(navigator.userAgent)?.[1] || 0);
-export const TRAVA = IOS && (VERSAO >= 27 || !VERSAO), temVoz = () => !!SR;
+export const TRAVA = IOS && (VERSAO >= 27 || !VERSAO), PROPRIO = temProprio() && (TRAVA || !SR), temVoz = () => !!SR || PROPRIO;
 const MOTIVO = {
   'no-speech': 'Não ouvi nada. Toque e fale de novo, mais perto do celular.',
   network: 'Sem internet pra transformar a voz em texto. Escreva ou use o microfone do teclado.',
@@ -58,7 +59,10 @@ function aviso(depois) {
 
 // aoAbrir(): está ouvindo de verdade. aoOuvir(texto): a cada palavra. aoEsperar(ms): silêncio, fecha em ms; 0 quando voltou a falar.
 // aoFim(texto). aoErro(recado, tentarDeNovo). aoSurdo(): abriu e não chega som. pausa(texto): quanto silêncio fecha.
-export function escuta({ aoAbrir = () => {}, aoOuvir, aoEsperar = () => {}, aoFim, aoErro, aoSurdo, pausa = () => 1300 }) {
+export function escuta(o) { if (PROPRIO) { marca(); return escutaPropria(o); } return escutaNavegador(o); }
+// quem já usou o microfone antes não espera: a rede do ouvido vai chegando enquanto a página está aberta
+if (PROPRIO && usou()) setTimeout(() => prepara().catch(() => {}), 900);
+function escutaNavegador({ aoAbrir = () => {}, aoOuvir, aoEsperar = () => {}, aoFim, aoErro, aoSurdo, pausa = () => 1300 }) {
   let texto = '', t1 = 0, t2 = 0, acabou = false, aberto = false, ultimo = 0, folga = 0; const suspeito = TRAVA && usou();
   const para = () => { clearTimeout(t1); clearTimeout(t2); }, fim = fn => { if (acabou) return; acabou = true; para(); larga(d); fn(); }, termina = () => fim(() => aoFim(texto));
   const surdo = () => { ensurdeceu(); fim(aoSurdo); };

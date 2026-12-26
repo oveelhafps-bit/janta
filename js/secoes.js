@@ -2,7 +2,8 @@
 import { $, $$, el, ic, anima, depois, calmo, espera, MOLA, PULO, SAI } from './ui.js';
 import { scroll, inView } from '../vendor/motion.js';
 import { RECEITAS, encaixa, sugere, passos } from './motor.js';
-import { icone, prato } from './desenhos.js';
+import { icone } from './desenhos.js';
+import { pratoImg } from './pratos.js';
 import { carta } from './opcoes.js';
 
 // roda enquanto a seção está na tela
@@ -20,8 +21,10 @@ export function liga(abre) {
     anima(its, { opacity: 0, y: 14 }, SAI); await anima(k, { y: 90, opacity: 0, rotate: 8 }, { duration: .25, ease: 'easeIn' }).finished; await espera(120);
   });
 
-  /* o cardápio inteiro, em duas filas que andam devagar */
-  const pratoM = r => { const c = encaixa(r, new Set(r.precisa.flat().concat(r.combina)), false); return el('button.prato-m', { onclick: () => abre(r.id) }, el('span.pr', { html: prato(r.id, c.escolha.concat(c.extras)) }), el('b', {}, r.n), el('span.min', {}, ic('relogio'), `${r.min} min`)); };
+  /* o cardápio inteiro, em duas filas que andam devagar. Os 58 desenhos saem aos poucos, quando a vitrine está chegando */
+  const F = [], fila = (img, faz) => { F.push([img, faz]); return img; }, desenha = () => { const t = performance.now(); while (F.length && performance.now() - t < 9) { const [img, faz] = F.shift(); img.src = faz(); } if (F.length) setTimeout(desenha, 16); };
+  new IntersectionObserver(([q], o) => { if (q.isIntersecting) { o.disconnect(); desenha(); } }, { rootMargin: '1400px 0px' }).observe($('.esteira'));
+  const pratoM = r => { const c = encaixa(r, new Set(r.precisa.flat().concat(r.combina)), false); return el('button.prato-m', { onclick: () => abre(r.id) }, el('span.pr', {}, fila(el('img', { alt: '', width: 112, height: 112, decoding: 'async' }), () => pratoImg(r.id, c.escolha.concat(c.extras)))), el('b', {}, r.n), el('span.min', {}, ic('relogio'), `${r.min} min`)); };
   const meio = Math.ceil(RECEITAS.length / 2); $$('.esteira').forEach((e, i) => {
     const pista = el('div', {}, (i ? RECEITAS.slice(meio) : RECEITAS.slice(0, meio)).map(pratoM)); e.append(pista); if (calmo) return;
     let x = 0, d = i ? -1 : 1, para = 0, ult = 0, vivo = false; const max = () => pista.scrollWidth - e.clientWidth; if (i) { x = Math.min(900, max()); } const mexeu = () => { para = performance.now() + 3500; };

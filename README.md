@@ -10,7 +10,7 @@ Marque o que tem na geladeira, ou tire uma foto, e receba três opções de jant
 - Reconhece ingredientes em uma foto da geladeira. A imagem é analisada dentro do aparelho.
 - Aceita voz ou texto: “tenho ovo, arroz de ontem e queijo”. No iPhone com iOS 27 a voz vira texto dentro do aparelho, porque o reconhecimento do Safari só ouve uma vez.
 - Cozinha junto: um passo por vez, cronômetro com campainha, tela acesa e leitura em voz alta.
-- Tem um modo fitness: calorias, proteína, carboidrato e gordura de todas as receitas e de 250 comidas do dia a dia, diário por refeição (escrito, falado ou a um toque), meta com piso de segurança, água, três treinos em casa com boneco animado e resumo da semana.
+- Tem um modo fitness: calorias, proteína, carboidrato e gordura de todas as receitas e de 250 comidas do dia a dia, diário por refeição (escrito, falado ou a um toque), meta com piso de segurança, água com lembrete no calendário do celular, peso, três treinos em casa com boneco animado e resumo da semana.
 - Manda o que faltou pra lista de compras, a mesma do [Fala que eu resolvo](https://oveelhafps-bit.github.io/fala-que-eu-resolvo/).
 - Instala como aplicativo e funciona sem internet.
 
@@ -30,6 +30,7 @@ Site estático, sem etapa de montagem: é só publicar a pasta.
 | `js/escolha.js`, `js/opcoes.js`, `js/receita.js`, `js/cozinhar.js` | As telas |
 | `js/fit.js`, `js/comer.js`, `js/corpo.js` | O dia fitness, a folha de anotar comida e a meta |
 | `js/nutri.js`, `js/comidas.js`, `js/meta.js`, `js/diario.js` | Calorias das receitas, comidas de fora e leitor de frases, conta da meta e o que fica guardado |
+| `js/agua.js`, `js/gole.js`, `agua/` | A água do dia e o lembrete. `agua/monta.py` gera os arquivos de calendário |
 | `js/treino.js`, `js/boneco.js` | Treino guiado e o boneco, que é um esqueleto com ângulos |
 | `js/olho.js`, `js/olho-trabalho.js` | Leitura da foto |
 

@@ -19,11 +19,17 @@ export const poeItens = (d, l) => { l = l.map(x => ({ i: novo(), ...x })); muda(
 export const tiraItens = (d, ids) => { const s = new Set(ids); let fora = []; muda(d, x => { fora = x.itens.filter(y => s.has(y.i)); x.itens = x.itens.filter(y => !s.has(y.i)); }); return fora; };
 export const devolve = (d, l) => muda(d, x => x.itens.push(...l));
 export const trocaItem = (d, i, novoItem) => muda(d, x => { const k = x.itens.findIndex(y => y.i === i); if (k >= 0) x.itens[k] = { ...x.itens[k], ...novoItem }; });
-export const poeAgua = (d, ml) => { let v = 0; muda(d, x => { v = x.agua = Math.max(0, Math.min(8000, x.agua + ml)); }); return v; };
+// cada gole guarda a hora: serve pro lembrete e pra desfazer o último
+export const poeAgua = (d, ml) => muda(d, x => { x.agua = Math.max(0, Math.min(9000, x.agua + ml)); x.goles = [...(x.goles || []), [Date.now(), ml]].slice(-40); });
+export const tiraGole = d => muda(d, x => { const g = (x.goles || []).pop(); x.agua = Math.max(0, x.agua - (g ? g[1] : 250)); });
+export const ultimoGole = () => (dia(hoje()).goles || []).at(-1)?.[0] || 0;
 export const poeTreino = (d, t) => { const x = { i: novo(), ...t }; muda(d, y => y.treino.push(x)); return x; };
 export const tiraTreino = (d, i) => muda(d, x => { x.treino = x.treino.filter(y => y.i !== i); });
 export const soma = l => l.reduce((a, x) => ({ k: a.k + x.k, p: a.p + x.p, c: a.c + x.c, g: a.g + x.g }), { k: 0, p: 0, c: 0, g: 0 });
 export const perfil = () => tudo().perfil; export const poePerfil = p => { const t = tudo(); t.perfil = p; poe(K, t); }; export const meta = () => calcula(perfil());
+// peso: um por dia, do mais antigo pro mais novo. Anotar também acerta a meta
+export const pesos = () => tudo().pesos || []; export function poePeso(kg) { const t = tudo(), d = hoje(); t.pesos = [...(t.pesos || []).filter(x => x.d !== d), { d, kg }].sort((a, b) => a.d < b.d ? -1 : 1).slice(-200); if (t.perfil) t.perfil = { ...t.perfil, peso: kg }; poe(K, t); }
+export const tiraPeso = d => { const t = tudo(); t.pesos = (t.pesos || []).filter(x => x.d !== d); poe(K, t); };
 export const temDiario = () => Object.keys(tudo().dias).length > 0;
 // o que a pessoa mais põe, pra ficar a um toque
 export function deSempre(m, max = 8) { const v = new Map(), ks = Object.keys(tudo().dias).sort().slice(-30); ks.forEach((d, i) => { for (const x of tudo().dias[d].itens || []) if (x.f) { const a = v.get(x.f) || { x, n: 0 }; a.n += (x.m === m ? 3 : 1) + i / 30; a.x = x; v.set(x.f, a); } }); return [...v.values()].sort((a, b) => b.n - a.n).slice(0, max).map(a => a.x); }

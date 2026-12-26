@@ -55,7 +55,7 @@ input, textarea { font-size: 17px; border: 2px solid var(--claro-3); border-radi
 
 #avisos { position: fixed; left: 16px; right: 16px; bottom: calc(18px + var(--b)); z-index: 60; display: grid; justify-items: center; gap: 8px; pointer-events: none; }
 .aviso { pointer-events: auto; display: flex; align-items: center; gap: 14px; background: var(--tinta); color: #fff; border-radius: 17px; padding: 9px 10px 9px 18px; min-height: 54px; max-width: 480px; font-weight: 600; line-height: 1.28; box-shadow: 0 10px 30px #0006; }
-.aviso:not(:has(button)) { padding-right: 18px; } .aviso button { border: 0; background: none; color: var(--gema); font-weight: 750; min-height: 44px; padding: 0 8px; }
+.aviso:not(:has(button)) { padding-right: 18px; } .aviso button { border: 0; background: none; color: var(--gema); font-weight: 750; min-height: 44px; padding: 0 8px; white-space: nowrap; }
 html:is([data-v="escolha"], [data-v="receita"], [data-v="cozinhar"], [data-v="leitura"]) #avisos { bottom: calc(98px + var(--b)); }
 @media (min-width: 900px) { .camada { align-items: center; } .folha { border-radius: 28px; } .folha::after { display: none; } .bt:hover { filter: brightness(1.04); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

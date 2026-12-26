@@ -28,7 +28,7 @@ pao|Pão francês|pao/pao frances/pao de sal/paozinho/pao na chapa/cacetinho|300
 paoforma|Pão de forma|pao de forma/pao de sanduiche|267,8.3,50.5,3.2|fatia=25,unidade=25|2|paoforma*
 paointegral|Pão integral|pao integral/pao de forma integral|253,9.4,49.9,3.7|fatia=25,unidade=25|2|paoforma
 torrada|Torrada|torrada|377,10.5,74.6,3.3|unidade=10|3|paoforma
-paoqueijo|Pão de queijo|pao de queijo|363,5.1,34.2,24.6|unidade=40|2|paoqueijo
+paoqueijo|Pão de queijo|pao de queijo/pao queijo/po queijo/paozinho de queijo|363,5.1,34.2,24.6|unidade=40|2|paoqueijo
 tapioca|Tapioca sem recheio|tapioca/beiju|240,0,60,0|unidade=60|1|tapioca*
 crepioca|Crepioca|crepioca|186,7.2,27.5,5|unidade=90|1|ovo*
 panqueca|Panqueca|panqueca|180,8.5,16,9|unidade=100|1|panqueca*
@@ -50,9 +50,9 @@ canjica|Canjica|canjica/munguza|112,2.4,23.6,1.2|concha=130,copo=200|1|sopa
 curau|Curau|curau|78,2.4,13.9,1.6|copo=200,colher=30|1|sopa
 misto|Misto-quente|misto quente/misto/queijo quente/torrada com presunto e queijo|255,13,25,12|unidade=105|1|paoforma*
 natural|Sanduíche natural|sanduiche natural/sanduiche/lanche natural/sanduiche de frango|215,12,20,9.5|unidade=150|1|paoforma*
-xburger|X-burger|x burger/x burguer/xburguer/xburger/cheeseburger/cheese burger/hamburguer/hamburger/burger/big mac|255,14,24,11.5|unidade=180|1|hamburguer*
-xsalada|X-salada|x salada/xsalada/x bacon/xbacon/x egg|245,12.5,19,13.5|unidade=230|1|hamburguer*
-xtudo|X-tudo|x tudo/xtudo|250,13.5,18,13.8|unidade=350|1|hamburguer*
+xburger|X-burger|x burger/x burguer/xburguer/xis burguer/xis burger/chis burguer/sanduiche de hamburguer/xburger/cheeseburger/cheese burger/hamburguer/hamburger/burger/big mac|255,14,24,11.5|unidade=180|1|hamburguer*
+xsalada|X-salada|x salada/xsalada/xis salada/x bacon/xbacon/x egg|245,12.5,19,13.5|unidade=230|1|hamburguer*
+xtudo|X-tudo|x tudo/xtudo/xis tudo|250,13.5,18,13.8|unidade=350|1|hamburguer*
 hotdog|Cachorro-quente|cachorro quente/hot dog/hotdog/dogao/dog|240,8.5,25,12|unidade=200|1|hotdog*
 pizza|Pizza de muçarela|pizza/pizza de mucarela/pizza de queijo/pizza de mussarela/pizza marguerita|270,12,31,11|fatia=110,pedaço=110,unidade=880|2|pizza*
 pizzacal|Pizza de calabresa|pizza de calabresa/pizza calabresa/pizza de pepperoni|285,12.5,29,13.5|fatia=115,pedaço=115,unidade=920|2|pizza*
@@ -137,7 +137,7 @@ grao|Grão-de-bico|grao de bico/homus|130,7,20,2.2|colher=25,concha=100|3|grao*
 ervilha|Ervilha|ervilha|74,4.6,13.4,.4|colher=20|2|ervilha
 milho|Milho|milho/milho verde|98,3.2,17.1,2.4|colher=20,espiga=100|2|milho
 tofu|Tofu|tofu|64,6.6,2.1,4|pedaço=80,fatia=40|1|ricota
-whey|Whey|whey/whey protein/scoop de whey/proteina em po|390,75,10,6|dose=30,colher=15|1|whey*
+whey|Whey|whey/whey protein/scoop de whey/proteina em po/uei/wei/wey/ueiprotein/way|390,75,10,6|dose=30,colher=15|1|whey*
 barraprot|Barra de proteína|barra de proteina/barrinha de proteina/barra proteica|360,32,32,12|unidade=45|1|barra*
 barracereal|Barra de cereal|barra de cereal/barrinha de cereal/barrinha/nutry|390,5,72,9|unidade=22|1|barra*
 hiper|Hipercalórico|hipercalorico/massa hipercalorica/hiper calorico|380,20,70,2.5|dose=80|1|whey*
@@ -259,7 +259,7 @@ const seca = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase
 // singular do jeito mais simples: vale igual pra lista e pra fala, então não precisa ser português perfeito
 const FIXA = new Set(['mais', 'bis', 'gas', 'red', 'chips', 'big', 'dose', 'tres', 'seis', 'dois', 'duas']);
 const um = w => FIXA.has(w) || w.length < 3 ? w : /oes$|aes$/.test(w) ? w.slice(0, -3) + 'ao' : /[^s]eis$/.test(w) ? w.slice(0, -3) + 'el' : /ais$/.test(w) ? w.slice(0, -3) + 'al' : /ns$/.test(w) ? w.slice(0, -2) + 'm' : /(?:r|z)es$/.test(w) ? w.slice(0, -2) : /[^s]s$/.test(w) ? w.slice(0, -1) : w;
-const palavras = s => (seca(s).replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)\s*(g|gr|gramas?|kg|ml|l)\b/g, '$1 $2 ').replace(/x[- ](?=burg|salada|tudo|bacon|egg)/g, 'x').replace(/[-/]/g, ' ').match(/\d+\.\d+|\d+|[a-z]+|[,;.+\n½¼]/g) || []).map(um);
+const palavras = s => (seca(s).replace(/(refrigerante|refri|coca|cola|pepsi|guarana|sprite|cerveja) 0\b/g, '$1 zero').replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)\s*(g|gr|gramas?|kg|ml|l)\b/g, '$1 $2 ').replace(/x[- ](?=burg|salada|tudo|bacon|egg)/g, 'x').replace(/[-/]/g, ' ').match(/\d+\.\d+|\d+|[a-z]+|[,;.+\n½¼]/g) || []).map(um);
 
 export const COMIDAS = new Map(), NOMES = new Map(); let maior = 1;
 const poeNome = (s, c) => { const w = palavras(s); if (!w.length) return; const k = w.join(' '); if (!NOMES.has(k)) NOMES.set(k, c); maior = Math.max(maior, w.length); };
@@ -335,10 +335,13 @@ export function leComida(txt) {
   guarda(); depois(); return { itens: itens.map(({ c, q, u }) => ({ c, q, u })), agua, sobra };
 }
 // Na voz, a palavra que não existe na lista vira a mais parecida pelo som: "arros" é arroz, "fejão" é feijão
+const CEDILHA = { acai: 'açai', acucar: 'açucar', maca: 'maça', linguica: 'linguiça', pacoca: 'paçoca', cachaca: 'cachaça', mucarela: 'muçarela', adocante: 'adoçante', moca: 'moça', moqueca: 'moqueca' }, osso = s => s.replace(/[aeiou]/g, ''), soa = w => som(CEDILHA[w] || w);
 let VOCAB = null; export function leComidaFalada(txt) {
-  if (!VOCAB) { VOCAB = new Map(); for (const k of [...NOMES.keys(), ...Object.keys(NUM), ...Object.keys(UN), 'agua', 'com', 'sem']) for (const w of k.split(' ')) if (w.length > 2 && !VOCAB.has(w)) VOCAB.set(w, som(w)); }
-  const troca = w => { const u = um(w); if (w.length < 4 || VOCAB.has(u) || SOLTAS.has(u) || SOLTAS.has(w) || TAMANHO[u] || /\d/.test(w)) return w; const s = som(w); let m = w, mv = 9; for (const [v, t] of VOCAB) { if (Math.abs(t.length - s.length) > 1) continue; const d = s === t ? 0 : t.length >= 5 ? dist(s, t) : 9, n = d + (NOMES.has(v) ? 0 : .3); if (d <= (t.length >= 8 ? 2 : 1) && n < mv) { mv = n; m = v; } } return m; };
-  return leComida((seca(txt).match(/\d+[.,]\d+|\d+|[a-z]+|[,;+\n½¼]/g) || []).map(troca).join(' '));
+  if (!VOCAB) { VOCAB = new Map(); for (const k of [...NOMES.keys(), ...Object.keys(NUM), ...Object.keys(UN), 'agua', 'com', 'sem']) for (const w of k.split(' ')) if (w.length > 2 && !VOCAB.has(w)) VOCAB.set(w, soa(w)); }
+  const troca = w => { const u = um(w); if (w.length < 4 || VOCAB.has(u) || SOLTAS.has(u) || SOLTAS.has(w) || TAMANHO[u] || /\d/.test(w)) return w; const s = som(w); let m = w, mv = 9; for (const [v, t] of VOCAB) { if (Math.abs(t.length - s.length) > 1) continue; const d = s === t ? 0 : t.length >= 5 ? dist(s, t) : t.length === 4 && s.length > 3 && NOMES.has(v) && osso(s) === osso(t) ? dist(s, t) : 9, n = d + (NOMES.has(v) ? 0 : .3); if (d <= (t.length >= 8 ? 2 : 1) && n < mv) { mv = n; m = v; } } return m; };
+  // "a sair" é açaí: junta a sobra curta com a palavra seguinte
+  const colado = l => { const o = []; for (let i = 0; i < l.length; i++) { const a = l[i], b = l[i + 1]; if (b && /^[a-z]{1,2}$/.test(a) && /^[a-z]{3,}$/.test(b) && !VOCAB.has(um(b)) && !SOLTAS.has(b)) { const s = som(a + b); let m = null; for (const [v, t] of VOCAB) if (NOMES.has(v) && t.length > 3 && Math.abs(t.length - s.length) < 2 && dist(s, t) < 2) { m = v; break; } if (m) { o.push(m); i++; continue; } } o.push(a); } return o; };
+  return leComida(colado(seca(txt).match(/\d+[.,]\d+|\d+|[a-z]+|[,;+\n½¼]/g) || []).map(troca).join(' '));
 }
 // pra busca enquanto escreve: o que começa com a palavra vem primeiro
 const TODAS = () => [...COMIDAS.values(), ...RECEITAS.filter(r => ![...COMIDAS.values()].some(c => c.n === r.n)).map(r => ({ r, n: r.n, id: 'r:' + r.id }))].map(c => [c, seca(c.n)]); let cache = null;

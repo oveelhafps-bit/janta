@@ -25,8 +25,8 @@ export function liga(abre) {
   const F = [], fila = (img, faz) => { F.push([img, faz]); return img; }, desenha = () => { const t = performance.now(); while (F.length && performance.now() - t < 9) { const [img, faz] = F.shift(); img.src = faz(); } if (F.length) setTimeout(desenha, 16); };
   new IntersectionObserver(([q], o) => { if (q.isIntersecting) { o.disconnect(); desenha(); } }, { rootMargin: '1400px 0px' }).observe($('.esteira'));
   const pratoM = r => { const c = encaixa(r, new Set(r.precisa.flat().concat(r.combina)), false); return el('button.prato-m', { onclick: () => abre(r.id) }, el('span.pr', {}, fila(el('img', { alt: '', width: 112, height: 112, decoding: 'async' }), () => pratoImg(r.id, c.escolha.concat(c.extras)))), el('b', {}, r.n), el('span.min', {}, ic('relogio'), `${r.min} min`)); };
-  const meio = Math.ceil(RECEITAS.length / 2); $$('.esteira').forEach((e, i) => {
-    const pista = el('div', {}, (i ? RECEITAS.slice(meio) : RECEITAS.slice(0, meio)).map(pratoM)); e.append(pista); if (calmo) return;
+  const JANTAS = RECEITAS.filter(r => r.quando !== 'lanche'), meio = Math.ceil(JANTAS.length / 2); $$('.esteira').forEach((e, i) => {
+    const pista = el('div', {}, (i ? JANTAS.slice(meio) : JANTAS.slice(0, meio)).map(pratoM)); e.append(pista); if (calmo) return;
     let x = 0, d = i ? -1 : 1, para = 0, ult = 0, vivo = false; const max = () => pista.scrollWidth - e.clientWidth; if (i) { x = Math.min(900, max()); } const mexeu = () => { para = performance.now() + 3500; };
     for (const ev of ['pointerdown', 'wheel', 'touchmove', 'focusin']) e.addEventListener(ev, mexeu, { passive: true }); e.addEventListener('pointerenter', a => { if (a.pointerType === 'mouse') para = Infinity; }); e.addEventListener('pointerleave', a => { if (a.pointerType === 'mouse') para = 0; });
     const anda = t => { if (!vivo) return; requestAnimationFrame(anda); const dt = Math.min(50, t - (ult || t)); ult = t; if (t < para) return; x += d * dt * .026; if (x > max() - e.scrollLeft) d = -1; if (x < -e.scrollLeft) d = 1; pista.style.transform = `translate3d(${-x}px,0,0)`; };
@@ -47,4 +47,14 @@ export function liga(abre) {
     const p = P[k++ % P.length], anel = p.m > 0 && el('div.anel', {}, el('span', { html: '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle class="anda" cx="60" cy="60" r="54" pathLength="1"/></svg>' }), el('b', {}, `${p.m}:00`)), x = el('div', { style: { display: 'grid', gap: '24px' } }, el('p', {}, p.t), anel); dp.replaceChildren(x); if (calmo) return; anima(x, { x: [120, 0], opacity: [0, 1] }, { type: 'spring', stiffness: 220, damping: 25 }); await espera(anel ? 700 : 2900); if (!vivo()) return;
     if (anel) { const b = $('b', anel), a = $('.anda', anel); a.style.transition = 'none'; await anima(0, 1, { duration: 2.6, ease: [.3, 0, .6, 1], onUpdate: v => { const s = Math.ceil(p.m * 60 * (1 - v)); b.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; a.style.strokeDashoffset = v; } }).finished; anima(anel, { rotate: [0, -6, 6, -4, 0], scale: [1, 1.08, 1] }, { duration: .5 }); await espera(800); } if (vivo()) await anima(x, { x: -120, opacity: 0 }, { duration: .18, ease: 'easeIn' }).finished;
   });
+
+  /* o prato que conta: a comida cai na borda e o número sobe */
+  const dfit = $('.demo-fit'); new IntersectionObserver(async ([q], o) => {
+    if (!q.isIntersecting) return; o.disconnect(); const [{ discoVazio, arruma, gira }, { COMIDAS, conta }] = await Promise.all([import('./fit.js'), import('./comidas.js')]), D1 = [['cafeleite', 1], ['pao', 1], ['ovofrito', 2], ['banana', 1], ['arroz', 5], ['feijao', 1], ['frango', 1.5], ['salada', 1], ['iogurte', 1], ['maca', 1], ['peixe', 1.5], ['batatadoce', 1]].map(([id, n], i) => { const c = COMIDAS.get(id); return { i: 'd' + i, f: id, k: conta(c, n, c.u).k }; }), META = 2100, p = discoVazio(); dfit.append(p); const num = $('.f-num', p), b = el('b', {}, '0'); num.append(b, el('span', {}, `de ${META.toLocaleString('pt-BR')} kcal`));
+    naTela(dfit, async vivo => {
+      const L = []; let t = 0; arruma(p, [], false); gira(p, 0, META, true); b.textContent = 0; if (calmo) { arruma(p, D1); t = D1.reduce((a, x) => a + x.k, 0); gira(p, t, META); b.textContent = t.toLocaleString('pt-BR'); return; } await espera(350);
+      for (const x of D1) { if (!vivo()) return; L.push(x); const de = t; t += x.k; arruma(p, L, true); gira(p, t, META); anima(de, t, { duration: .5, onUpdate: v => { b.textContent = Math.round(v).toLocaleString('pt-BR'); } }); await espera(560); }
+      await espera(3600); if (vivo()) await anima($$('.f-coisa', p), { scale: 0, rotate: 90 }, { ...SAI, delay: i => i * .03 }).finished;
+    });
+  }, { rootMargin: '500px 0px' }).observe(dfit);
 }

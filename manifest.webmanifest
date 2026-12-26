@@ -1,7 +1,7 @@
 {
   "name": "Janta",
   "short_name": "Janta",
-  "description": "Marque o que tem na geladeira, ou tire uma foto, e receba três opções de janta com passo a passo e cronômetro.",
+  "description": "Marque o que tem na geladeira, ou tire uma foto, e receba três opções de janta com passo a passo. E conte calorias, água e treino do dia.",
   "lang": "pt-BR",
   "id": "/janta/",
   "start_url": "./",
@@ -10,7 +10,7 @@
   "orientation": "portrait-primary",
   "background_color": "#d2e9df",
   "theme_color": "#d2e9df",
-  "categories": ["food", "lifestyle", "utilities"],
+  "categories": ["food", "health", "fitness", "lifestyle"],
   "icons": [
     { "src": "img/icone-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png" },
@@ -23,6 +23,7 @@
   ],
   "shortcuts": [
     { "name": "Abrir a geladeira", "url": "./?geladeira", "icons": [{ "src": "img/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Meu dia fitness", "short_name": "Fitness", "url": "./?fit", "icons": [{ "src": "img/icone-192.png", "sizes": "192x192" }] },
     { "name": "Tirar foto", "url": "./?foto", "icons": [{ "src": "img/icone-192.png", "sizes": "192x192" }] },
     { "name": "Lista de compras", "url": "./?compras", "icons": [{ "src": "img/icone-192.png", "sizes": "192x192" }] }
   ]

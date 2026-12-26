@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Janta</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Marque o que tem na geladeira, ou tire uma foto, e receba três opções de janta com passo a passo e cronômetro. Grátis e sem cadastro.">
+<meta name="description" content="Marque o que tem na geladeira, ou tire uma foto, e receba três opções de janta com passo a passo e cronômetro. Tem contador de calorias, receitas leves e treino em casa. Grátis e sem cadastro.">
 <meta name="theme-color" content="#d2e9df">
 <link rel="canonical" href="https://oveelhafps-bit.github.io/janta/">
 <meta property="og:type" content="website">
@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/secoes.css">
+<link rel="stylesheet" href="css/fit.css">
 </head>
 <body>
 <a class="pula" href="#abrir">Pular para abrir a geladeira</a>
@@ -42,6 +43,7 @@
   <div id="inicio">
     <h1>O que tem <br class="quebra">pra janta?</h1>
     <p class="sub">Marque o que tem aí. Saem três opções, com passo a passo e cronômetro.</p>
+    <button id="b-fit"><svg viewBox="-34 -34 68 68" aria-hidden="true"><circle r="30" fill="none" stroke="#ffe3a0" stroke-width="6"/><circle class="volta" r="30" pathLength="1" transform="rotate(-90)" stroke-dashoffset=".36"/><path d="M-19-5v10M19-5v10M-13-10v20M13-10v20M-13 0h26" fill="none" stroke="#12211b" stroke-width="5.500" stroke-linecap="round"/></svg><span><b>Fitness</b><small>Calorias, treino e água</small></span></button>
   </div>
   <div id="chamada"><button class="bt" id="abrir">Abrir a geladeira</button><button class="bt vidro" id="foto-inicio"><span data-ic="camera"></span>Tirar foto</button></div>
 
@@ -60,13 +62,15 @@
   </section>
 
   <section id="opcoes" hidden aria-labelledby="opcoes-t">
-    <div class="cabeca"><h2 id="opcoes-t" tabindex="-1">Dá pra fazer isto.</h2><div class="filtros" role="group" aria-label="Filtros"><button class="filtro" id="f-carne" aria-pressed="false">Sem carne</button><button class="filtro" id="f-tempo" aria-pressed="false">Até 20 min</button></div></div>
+    <div class="cabeca"><h2 id="opcoes-t" tabindex="-1">Dá pra fazer isto.</h2><div class="filtros" role="group" aria-label="Filtros"><button class="filtro" id="f-carne" aria-pressed="false">Sem carne</button><button class="filtro" id="f-tempo" aria-pressed="false">Até 20 min</button><button class="filtro" id="f-leve" aria-pressed="false">Leve</button></div></div>
     <div id="cartas"></div>
     <div class="pe"><button class="bt vidro" id="mudar">Mudar o que tenho</button><button class="bt" id="outras"><span data-ic="giro"></span>Outras três</button></div>
   </section>
 
   <section id="receita" hidden aria-labelledby="receita-t"></section>
   <section id="cozinhar" hidden aria-labelledby="cozinhar-t"></section>
+  <section id="fit" hidden aria-labelledby="fit-t"></section>
+  <section id="treino" hidden aria-labelledby="treino-t"></section>
   <input type="file" id="arquivo" accept="image/*" capture="environment" hidden aria-label="Tirar foto"><input type="file" id="galeria" accept="image/*" hidden aria-label="Escolher foto">
 </div>
 
@@ -81,7 +85,7 @@
   <div class="xadrez" aria-hidden="true"></div>
 
   <section id="cardapio" aria-labelledby="cardapio-t">
-    <div class="miolo"><h2 id="cardapio-t"><span id="n-receitas">139</span> jantas de verdade.</h2><p class="gr">Comida de casa, com ingrediente de mercado e panela comum. Toque em uma pra abrir.</p></div>
+    <div class="miolo"><h2 id="cardapio-t"><span id="n-receitas">157</span> jantas de verdade.</h2><p class="gr">Comida de casa, com ingrediente de mercado e panela comum. Toque em uma pra abrir.</p></div>
     <div class="esteira" tabindex="0" role="group" aria-label="Receitas, primeira fila"></div><div class="esteira" tabindex="0" role="group" aria-label="Receitas, segunda fila"></div>
   </section>
 
@@ -96,6 +100,13 @@
     <div class="miolo dois">
       <div><h2 id="maos-t">Mão suja? Ele lê pra você.</h2><p class="gr">Na hora de cozinhar aparece um passo por vez, em letra grande. A tela não apaga, o cronômetro toca na hora e o celular pode ler em voz alta.</p></div>
       <div class="demo-passo" aria-hidden="true"><div class="aparece"></div></div>
+    </div>
+  </section>
+
+  <section id="fitness" class="faixa" aria-labelledby="fitness-t">
+    <div class="miolo dois">
+      <div><h2 id="fitness-t">Comeu? O prato conta.</h2><p class="gr">Escreva ou fale “dois ovos e um pão com manteiga” e as calorias entram na hora. A meta sai do seu corpo, a água sai do filtro de barro e o treino em casa vem com um boneco que mostra o movimento.</p><button class="bt escuro" id="abre-fit">Abrir o fitness</button></div>
+      <div class="demo-fit" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -115,6 +126,8 @@
       <details><summary>Minha foto vai pra algum lugar?</summary><p>Não. Ela é analisada dentro do seu aparelho e some quando você sai. O site não tem cadastro nem servidor guardando nada.</p></details>
       <details><summary>Dá pra tirar a carne?</summary><p>Dá. Toque em “Sem carne” na tela das opções e só aparecem receitas que ficam boas sem ela.</p></details>
       <details><summary>Tenho alergia. Posso confiar?</summary><p>Confira sempre o rótulo e o modo de preparo. As receitas não avisam sobre glúten, lactose, ovo, camarão ou outros alergênicos.</p></details>
+      <details><summary>As calorias são exatas?</summary><p>São uma boa estimativa. Os valores vêm da tabela brasileira de alimentos da Unicamp, a TACO, e de rótulos comuns. O tamanho da porção e a mão no óleo mudam a conta.</p></details>
+      <details><summary>O fitness serve pra qualquer pessoa?</summary><p>Pra adulto saudável. Menor de 18, grávida e quem está em tratamento usa sem meta, só somando o que comeu. E a meta tem um mínimo: ele não monta dieta de fome. Pra um plano de verdade, procure nutricionista.</p></details>
       <details><summary>Quanto custa?</summary><p>Nada. Sem plano, sem anúncio e sem limite de uso.</p></details>
     </div>
   </section>

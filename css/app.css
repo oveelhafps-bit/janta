@@ -3,7 +3,7 @@
 .usando #app { position: fixed; inset: 0; height: auto; min-height: 0; z-index: 20; } .usando main { padding-top: max(100svh, 590px); }
 #app.por-cima { background: none; } #app.por-cima > :is(#cozinha, #cozinha-foto, #inicio, #chamada) { visibility: hidden; }
 #cozinha { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; touch-action: pan-y; } .com3d #cozinha { opacity: 1; }
-#cozinha-foto { position: absolute; left: 50%; bottom: 60px; height: 58%; width: auto; translate: -50% 0; }
+#cozinha-foto { position: absolute; left: 50%; bottom: 60px; height: 58%; width: auto; translate: -50% 0; } @media (min-width: 900px) { #cozinha-foto { left: 76%; height: 82%; bottom: 5%; } }
 .sem3d:not([data-v="inicio"]) #cozinha-foto { display: none !important; } .sem3d[data-v="opcoes"] { background: linear-gradient(105deg, #e23a2f, var(--tomate) 40%, #a8170f) !important; }
 
 [data-v="inicio"] #topo { opacity: 1 !important; visibility: visible !important; } [data-v="inicio"] #topo > :is(#fechar, .marca-topo), [data-v="inicio"] #b-lista:has(em[hidden]) { visibility: hidden; }

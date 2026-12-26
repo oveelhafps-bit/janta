@@ -1,0 +1,40 @@
+// Quanto tem em cada prato: calorias, proteína, carboidrato e gordura por porção.
+// Valores por 100 g da Tabela Brasileira de Composição de Alimentos (TACO, 4ª edição, Nepa/Unicamp). Com * vem de rótulo comum, porque a TACO não traz.
+import { ingredientes, encaixa, RECEITAS } from './motor.js';
+
+//          kcal  prot  carb  gord
+const N = {
+  ovo: [143, 13, 1.6, 8.9], frango: [119, 21.5, 0, 3], carne: [145, 21.6, 0, 6], porco: [164, 21.5, 0, 8], moida: [137, 19.4, 0, 5.9], linguica: [227, 16.1, 0, 17.6], salsicha: [250, 12, 3, 21] /* * */, bacon: [420, 12, 1, 41] /* * */, presunto: [94, 14.3, 2.1, 2.7], atum: [166, 26.2, 0, 6], sardinha: [285, 15.9, 0, 24], peixe: [95, 17.5, 0, 2.4], camarao: [65, 14, 0, .7],
+  queijo: [330, 22.6, 3, 25.2], parmesao: [453, 35.6, 1.7, 33.5], leite: [61, 3.2, 4.7, 3.3] /* * */, creme: [221, 1.5, 4.5, 22.5], requeijao: [257, 9.6, 2.4, 23.4] /* * */, manteiga: [726, .4, .1, 82.4], iogurte: [52, 4.1, 4.5, 3], ricota: [140, 12.6, 3.8, 8.1],
+  tomate: [15, 1.1, 3.1, .2], cebola: [39, 1.7, 8.9, .1], alho: [113, 7, 23.9, .2], batata: [64, 1.8, 14.7, 0], cenoura: [34, 1.3, 7.7, .2], pimentao: [22, 1.1, 5.2, .1], abobrinha: [19, 1.1, 4.3, .1], berinjela: [20, 1.2, 4.4, .1], brocolis: [25, 3.6, 4, .3], couve: [27, 2.9, 4.3, .5], repolho: [17, .9, 3.9, .1], alface: [11, 1.3, 1.7, .2], pepino: [10, .9, 2, 0], milho: [98, 3.2, 17.1, 2.4], ervilha: [74, 4.6, 13.4, .4], cogumelo: [22, 3.1, 3.3, .3] /* * */, abobora: [39, 1.7, 8.4, .5], mandioca: [151, 1.1, 36.2, .3], batatadoce: [118, 1.3, 28.2, .1], espinafre: [16, 2, 2.6, .2], couveflor: [23, 1.9, 4.5, .2], quiabo: [30, 1.9, 6.4, .3], chuchu: [17, .7, 4.1, .1], cheiro: [26, 2.5, 4.5, .4], limao: [22, .6, 7.3, .1], banana: [98, 1.3, 26, .1], palmito: [26, 2.1, 4.9, .4], abacate: [96, 1.2, 6, 8.4], maca: [56, .3, 15.2, 0], morango: [30, .9, 6.8, .3],
+  arrozp: [128, 2.5, 28.1, .2], integral: [124, 2.6, 25.8, 1], feijao: [76, 4.8, 13.6, .5], arroz: [358, 7.2, 78.8, .3], macarrao: [371, 10, 77.9, 1.3], lamen: [436, 8.8, 62.4, 17.2], pao: [300, 8, 58.6, 3.1], paoforma: [253, 9.4, 49.9, 3.7], molho: [38, 1.4, 7.7, .9], tapioca: [240, 0, 60, 0] /* * */, flocao: [351, 7.2, 79.1, 1.5], farofa: [361, 1.6, 87.9, .3], trigo: [360, 9.8, 75.1, 1.4], maionese: [302, .6, 7.9, 30.5], ketchup: [105, 1.2, 25, .2] /* * */, shoyu: [61, 3.3, 11.6, .3], mostarda: [66, 4, 5, 3.5] /* * */, grao: [130, 7, 20, 2.2] /* * */, lentilha: [339, 23.2, 62, .8], azeitona: [137, .9, 4.1, 14.2], aveia: [394, 13.9, 66.6, 8.5], batatapalha: [560, 5, 48, 38] /* * */, lcoco: [166, 1, 2.2, 18.4], fuba: [353, 7.2, 78.9, 1.9], wrap: [310, 8.5, 52, 7.5] /* * */, pastel: [310, 6.9, 57.4, 5.5], amendoim: [590, 25, 20, 48] /* * */,
+  oleo: [884, 0, 0, 100], acucar: [387, .3, 99.5, 0], agua: [0, 0, 0, 0], fermento: [0, 0, 0, 0],
+};
+// quantos gramas (ou ml) tem cada medida. '' é a unidade inteira, já sem casca e sem osso
+const XIC = 'xícara', COL = 'colher (sopa)', CHA = 'colher (chá)', CAIXA = 'caixinha';
+const PESO = {
+  ovo: { '': 50 }, frango: { 'pedaço': 110, 'filé': 130, [XIC]: 130, [COL]: 20, lata: 200 }, carne: { '': 120, 'filé': 120, fatia: 60, [XIC]: 150 }, porco: { '': 120 }, moida: { [XIC]: 160 }, linguica: { '': 90, [XIC]: 130 }, salsicha: { '': 50, [XIC]: 130 }, bacon: { [XIC]: 120 }, presunto: { fatia: 15, [XIC]: 120, punhado: 30 }, atum: { lata: 120, [COL]: 20, [XIC]: 150 }, sardinha: { lata: 85, [XIC]: 150 }, peixe: { 'filé': 120 },
+  queijo: { fatia: 20, [XIC]: 100, punhado: 30, [COL]: 10 }, parmesao: { [XIC]: 80, [COL]: 8 }, leite: { [XIC]: 240, copo: 200, [COL]: 15, [CAIXA]: 200 }, creme: { [CAIXA]: 200, [XIC]: 240, [COL]: 15 }, requeijao: { copo: 200, [XIC]: 240, [COL]: 30 }, manteiga: { [COL]: 13, [CHA]: 5 }, iogurte: { pote: 170, copo: 200, [XIC]: 240, [COL]: 20 }, ricota: { [XIC]: 120, [COL]: 20, fatia: 30 },
+  tomate: { '': 120, rodela: 15, [XIC]: 160, punhado: 40 }, cebola: { '': 100 }, alho: { dente: 4, '': 4 }, batata: { '': 150, [XIC]: 150 }, cenoura: { '': 90, [XIC]: 110 }, pimentao: { '': 120, [XIC]: 110 }, abobrinha: { '': 220, [XIC]: 120 }, berinjela: { '': 270, [XIC]: 80 }, brocolis: { [XIC]: 80 }, couve: { [XIC]: 35, 'maço': 180 }, repolho: { '': 900, [XIC]: 75 }, alface: { 'pé': 220, [XIC]: 35, folha: 12, '': 220 }, pepino: { '': 200, [XIC]: 120 }, milho: { lata: 170, [XIC]: 160, '': 100 }, ervilha: { lata: 170, [XIC]: 160 }, cogumelo: { [XIC]: 75, punhado: 50 }, abobora: { [XIC]: 130 }, mandioca: { '': 180, [XIC]: 140 }, batatadoce: { '': 200, [XIC]: 140 }, espinafre: { 'maço': 200, [XIC]: 30, punhado: 30 }, couveflor: { [XIC]: 100 }, quiabo: { [XIC]: 100 }, chuchu: { '': 250, [XIC]: 130 }, cheiro: { punhado: 10 }, limao: { '': 35, [COL]: 15 }, banana: { '': 80 }, abacate: { '': 200, [COL]: 30 }, maca: { '': 130 }, morango: { [XIC]: 140, '': 15 },
+  arrozp: { [XIC]: 150 }, integral: { [XIC]: 150 }, feijao: { [XIC]: 180 }, arroz: { [XIC]: 185, punhado: 45 }, macarrao: { [XIC]: 90, punhado: 50, pacote: 250 }, lamen: { pacote: 80 }, pao: { '': 50, fatia: 25, [XIC]: 50, [COL]: 7 }, paoforma: { fatia: 25, '': 25 }, molho: { 'sachê': 300, [XIC]: 240, [COL]: 15 }, tapioca: { [COL]: 20 }, flocao: { [XIC]: 120 }, farofa: { [XIC]: 120, [COL]: 12 }, trigo: { [XIC]: 120, [COL]: 10 }, maionese: { [COL]: 13 }, ketchup: { [XIC]: 240, [COL]: 15 }, shoyu: { [COL]: 15, [XIC]: 240 }, mostarda: { [COL]: 12, '': 12 }, grao: { lata: 240, [XIC]: 160 }, lentilha: { [XIC]: 190 }, azeitona: { punhado: 30, [COL]: 15 }, aveia: { [XIC]: 90, [COL]: 10 }, batatapalha: { [XIC]: 40, punhado: 20 }, lcoco: { garrafinha: 200, copo: 200, [XIC]: 240 }, fuba: { [XIC]: 130 }, palmito: {}, wrap: { '': 40, fatia: 20 }, pastel: { disco: 20 }, amendoim: { [COL]: 15 },
+  oleo: { [COL]: 12, [XIC]: 200, [CHA]: 4 }, acucar: { [COL]: 12, [XIC]: 180, [CHA]: 4 }, agua: { [XIC]: 240 }, fermento: { [COL]: 10, [CHA]: 4 },
+};
+// "xícaras de" e "xícara de" são a mesma medida
+const base = u => (u || '').replace(/ de$/, '').replace(/^colheres/, 'colher').replace(/^(xícara|lata|fatia|rodela|dente|pacote|pedaço|filé|folha|disco|copo|caixinha|garrafinha|sachê|maço|punhado|pote)s$/, '$1');
+export function gramas(id, q, un) { const u = base(un); if (u === 'g') return q; if (u === 'kg' || u === 'litro') return q * 1000; const w = PESO[id]?.[u]; return w == null ? null : q * w; }
+export const por100 = id => N[id];
+// o que entra "a gosto", por porção
+const GOSTO = { queijo: 15, parmesao: 8, bacon: 15, linguica: 20, presunto: 15, manteiga: 5, creme: 20, requeijao: 15, maionese: 10, batatapalha: 10, azeitona: 8, amendoim: 10, ovo: 25 };
+const FRITA = /óleo|azeite|refogu|dour|frite|frija|sele|grelh|unte/i, FUNDO = /óleo fundo|óleo quente|imers/i;
+
+const guarda = new Map();
+// c: receita já encaixada. Devolve por porção { k, p, c, g }
+export function nutre(c) {
+  const ch = c.r.id + '|' + c.escolha + '|' + c.extras, ja = guarda.get(ch); if (ja) return ja; const s = [0, 0, 0, 0], por = c.r.por, soma = (id, g) => { const n = N[id]; if (n && g) for (let i = 0; i < 4; i++) s[i] += n[i] * g / 100; }; let gordura = false;
+  for (const x of ingredientes(c, por)) { if (x.extra) { soma(x.id, (GOSTO[x.id] ?? 25) * por); continue; } if (x.opcional) continue; const g = gramas(x.id, x.q, x.un); if (g == null) { nutre.falta?.(c.r.id, x.id, x.un); continue; } soma(x.id, g); if (x.id === 'oleo' || x.id === 'manteiga') gordura = true; }
+  const t = c.r.passos.map(p => typeof p === 'function' ? p(c.escolha) : p).flat().filter(x => typeof x === 'string').join(' '); if (FUNDO.test(t)) soma('oleo', 9 * por); else if (!gordura && FRITA.test(t)) soma('oleo', 6 * Math.min(por, 4)); // um fio de óleo na panela
+  const v = s.map(x => x / por), r = { k: Math.round(v[0] / 5) * 5, p: Math.round(v[1]), c: Math.round(v[2]), g: Math.round(v[3]) }; guarda.set(ch, r); return r;
+}
+export const nutreId = id => { const r = RECEITAS.find(x => x.id === id), c = r && encaixa(r, new Set(), false); return c && nutre(c); };
+// leve e com proteína que segura a fome
+export const ehFit = c => { if (c.r.fit) return true; const n = nutre(c); return n.k <= 450 && n.p >= 18 && n.g <= 18; };

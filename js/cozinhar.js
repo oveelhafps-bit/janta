@@ -6,7 +6,8 @@ import { marca, tem } from './tem.js';
 import { passos, nome, maiuscula, leIngredientes, ING } from './motor.js';
 import { icone, DESENHO } from './desenhos.js';
 import { prato, roteiro, noFogo } from './pratos.js';
-import { acha, andamento, vapor } from './receita.js';
+import { acha, andamento, vapor, comi } from './receita.js';
+import { nutre } from './nutri.js';
 
 const sec = $('#cozinhar'); let c = null, P = [], i = 0, tic = 0, ler = le('ler', false), trava = null, som = null, T = new Map(), plano = []; // T: passo → { total, resta, fim }
 const doisD = n => String(n).padStart(2, '0'), mmss = s => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${doisD(s % 60)}`; };
@@ -42,7 +43,7 @@ const deste = t => { const u = new Set([...c.usa, ...c.escolha, ...c.r.ing.map(x
 function corpoPasso(k) {
   const p = P[k]; if (p) { const q = plano[k], cai = q.novos.slice(0, 4), on = q.fim ? q.quente ? 'fogo' : 'mesa' : q.onde; return el('div.passo', {}, el('div.fogao', { 'aria-hidden': 'true', 'data-onde': on }, el('span.pr', { html: noFogo(q) }), (q.quente > 0 || q.fim || on === 'forno') && vapor(), cai.map((id, n) => el('span.cai', { html: icone(id), style: { left: `calc(50% + ${(n - (cai.length - 1) / 2) * 62}px)` } }))), el('p.texto', { class: p.t.length > 120 ? 'longo' : '' }, p.t), p.m > 0 && el('div.cron', {}, el('button.anel', { onclick: aperta }, el('span', { html: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle class="anda" cx="60" cy="60" r="54" pathLength="1"/></svg>' }), el('span.so-leitor', {}, 'Cronômetro: '), el('b', {}, mmss(p.m * 60)), ' ', el('small', {}, 'Começar')), el('button.mais1', { onclick: maisUm }, 'Mais 1 min'))); }
   const usados = [...new Set([...c.usa, ...c.escolha])].filter(x => ING[x] && tem.has(x));
-  return el('div.passo.mesa', {}, el('div.r-prato', {}, el('span.pr', { html: prato(c.r.id, c.usa.length ? c.usa : c.escolha) }), vapor()), usados.length > 0 && el('div.acabou', {}, el('p', {}, 'Acabou alguma coisa? Toque e ela vai pra lista de compras.'), el('div.fichas', {}, usados.map(id => { const b = el('button.item.curto', { 'aria-pressed': 'false', onclick: () => { if (b.getAttribute('aria-pressed') === 'true') return; b.setAttribute('aria-pressed', 'true'); marca(id, false); poeCompras([{ nome: maiuscula(nome(id)) }]); toque(12); anima(b, { scale: [.9, 1] }, PULO); } }, el('span.des', { html: icone(id) }), el('span.nm', {}, maiuscula(nome(id))), el('span.ok', {}, ic('check'))); return b; }))));
+  return el('div.passo.mesa', {}, el('div.r-prato', {}, el('span.pr', { html: prato(c.r.id, c.usa.length ? c.usa : c.escolha) }), vapor()), el('button.bt.menor.comi', { onclick: e => comi(c, e.currentTarget) }, `Comi isso: ${nutre(c).k} kcal`), usados.length > 0 && el('div.acabou', {}, el('p', {}, 'Acabou alguma coisa? Toque e ela vai pra lista de compras.'), el('div.fichas', {}, usados.map(id => { const b = el('button.item.curto', { 'aria-pressed': 'false', onclick: () => { if (b.getAttribute('aria-pressed') === 'true') return; b.setAttribute('aria-pressed', 'true'); marca(id, false); poeCompras([{ nome: maiuscula(nome(id)) }]); toque(12); anima(b, { scale: [.9, 1] }, PULO); } }, el('span.des', { html: icone(id) }), el('span.nm', {}, maiuscula(nome(id))), el('span.ok', {}, ic('check'))); return b; }))));
 }
 // os ingredientes caem do alto e viram pedaço dentro da panela
 function enche(novo) {

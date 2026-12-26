@@ -7,12 +7,17 @@ import { RECEITAS, ING, encaixa, ingredientes, passos, nome, maiuscula } from '.
 import { icone, DESENHO } from './desenhos.js';
 import { prato } from './pratos.js';
 import { abreLista, manda } from './compras.js';
+import { nutre } from './nutri.js';
+import { mil } from './diario.js';
 
 export const viagem = { de: null }; const sec = $('#receita'), junta = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l.at(-1);
 export const vapor = () => el('span.vapor', { 'aria-hidden': 'true', html: '<svg viewBox="0 0 120 90"><path d="M30 84c-14-14 12-24 0-40s8-24 2-36"/><path d="M60 84c-14-14 12-24 0-40s8-24 2-36"/><path d="M90 84c-14-14 12-24 0-40s8-24 2-36"/></svg>' });
 export const acha = id => { const r = RECEITAS.find(x => x.id === id); return r && (encaixa(r, tem, le('semcarne', false)) || encaixa(r, tem, false)); };
 const porcoesDe = new Map(); export const porcoes = c => porcoesDe.get(c.r.id) || c.r.por;
 const topo_ = $('#topo'), marca_ = $('.marca-topo'); sec.addEventListener('scroll', () => topo_.classList.toggle('cheio', vista === 'receita' && !$('.r-topo', sec)?.matches(':empty') && sec.scrollTop > $('.r-topo', sec).offsetHeight + 40), { passive: true });
+// calorias por porção e o botão que põe no diário. O diário só carrega quando alguém toca
+export const comi = async (c, b) => { b.disabled = true; const m = await import('./comer.js'); m.comiReceita(c.r.id, nutre(c), () => dispatchEvent(new Event('abre-fit'))); b.replaceChildren(ic('check'), 'Anotado'); anima(b, { scale: [.94, 1] }, PULO); setTimeout(() => { b.disabled = false; b.replaceChildren('Comi isso'); }, 2600); };
+export function nutricao(c) { const n = nutre(c), t = Math.max(1, n.p * 4 + n.c * 4 + n.g * 9), b = el('button.bt.menor', { onclick: () => comi(c, b) }, 'Comi isso'), li = (r, g, v, k) => el('li', { style: { '--v': v, '--k': k } }, r, ' ', el('b', {}, `${g} g`), el('i')); return el('div.r-nutri', {}, el('p', {}, el('b', {}, mil(n.k)), 'kcal por porção'), b, el('ul', {}, li('Proteína', n.p, n.p * 4 / t, '#d9352b'), li('Carbo', n.c, n.c * 4 / t, '#e0a01a'), li('Gordura', n.g, n.g * 9 / t, '#3b82b4'))); }
 let aberta = null; export const andamento = { id: null, passo: 0 };
 
 export const textoDa = c => `${c.r.n} (${c.r.min} min, ${porcoes(c)} ${porcoes(c) > 1 ? 'porções' : 'porção'})\n\n${ingredientes(c, porcoes(c)).filter(x => !x.extra).map(x => '• ' + x.txt + (x.det ? ', ' + x.det : '')).join('\n')}\n\n${passos(c).map((p, i) => `${i + 1}. ${p.t}`).join('\n')}\n\nhttps://oveelhafps-bit.github.io/janta/#r=${c.r.id}`;
@@ -28,7 +33,7 @@ function monta(c) {
     el('div.r-topo', {}, el('div.r-prato', {}, el('span.pr', { html: prato(c.r.id, c.usa.length ? c.usa : c.escolha) }), vapor())),
     el('article.r-folha', {}, el('h2', { id: 'receita-t', tabIndex: -1 }, c.r.n),
       el('div.r-meta', {}, el('span.min', {}, ic('relogio'), `${c.r.min} min`), el('div.porcoes', { role: 'group', 'aria-label': 'Porções' }, el('button', { 'aria-label': 'Menos uma porção', onclick: () => muda(-1) }, ic('menos')), el('span', { 'aria-live': 'polite' }, n, ' ', rot), el('button', { 'aria-label': 'Mais uma porção', onclick: () => muda(1) }, ic('mais')))),
-      falta.length > 0 && el('div.r-falta', {}, el('p', {}, el('b', {}, `Falta ${junta(falta)}.`)), el('button.bt.menor', { onclick: e => poeLista(falta, e.currentTarget) }, ic('sacola'), 'Pôr na lista')),
+      nutricao(c), falta.length > 0 && el('div.r-falta', {}, el('p', {}, el('b', {}, `Falta ${junta(falta)}.`)), el('button.bt.menor', { onclick: e => poeLista(falta, e.currentTarget) }, ic('sacola'), 'Pôr na lista')),
       el('h3', {}, 'Ingredientes'), ul, !temAlgo && el('button.bt.menor.vidro', { onclick: e => poeLista([...new Set(ingredientes(c, porcoes(c)).filter(x => ING[x.id] && !x.extra).map(x => nome(x.id)))], e.currentTarget) }, ic('sacola'), 'Pôr tudo na lista de compras'),
       el('h3', {}, 'Como fazer'), el('ol.passos-r', {}, pes.map(p => el('li', {}, p.t, p.m > 0 && el('span.min', {}, ic('relogio'), `${p.m} min`)))), c.r.dica && el('p.dica', {}, c.r.dica), el('button.link', { onclick: () => manda(textoDa(c), c.r.n) }, 'Mandar a receita pra alguém')),
     el('div.r-pe', {}, el('button.bt', { id: 'comecar', onclick: () => vai('cozinhar', { id: c.r.id }) }, retoma ? `Continuar do passo ${andamento.passo + 1}` : 'Começar a cozinhar')));

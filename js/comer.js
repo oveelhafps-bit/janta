@@ -1,0 +1,74 @@
+// "O que você comeu?": escreve, fala ou toca. Vira uma lista com medida de casa e a soma na hora.
+import { $, $$, el, ic, anima, depois, calmo, MOLA, PULO, SAI, stagger, toque, aviso, folha } from './ui.js';
+import * as D from './diario.js';
+import { leComida, leComidaFalada, procura, conta, passo, medida, quanto, acha, COMIDAS } from './comidas.js';
+import { icone, DESENHO } from './desenhos.js';
+import './desenhos-fit.js';
+import { pratoImg } from './pratos.js';
+import { RECEITAS, encaixa } from './motor.js';
+import { escuta, temVoz, micTravado } from './ouvido.js';
+
+const fotos = new Map(), fotoR = id => { if (!fotos.has(id)) { const r = RECEITAS.find(x => x.id === id), c = r && encaixa(r, new Set(r.precisa.flat().concat(r.combina)), false); fotos.set(id, c ? pratoImg(id, c.escolha.concat(c.extras)) : ''); } return fotos.get(id); };
+export const figura = f => f?.startsWith('r:') ? el('span.des', {}, el('img', { src: fotoR(f.slice(2)), alt: '' })) : el('span.des', { html: icone(DESENHO[COMIDAS.get(f)?.d] ? COMIDAS.get(f).d : 'arrozp') });
+export const paraItem = (x, m) => ({ m, n: x.c.n, d: medida(x.c, x.q, x.u), f: x.c.id, q: x.q, u: x.u, ...(x.c.r ? { v: x.c.v } : {}), ...conta(x.c, x.q, x.u) }); // v: a receita feita com o que a pessoa tinha
+const nomeRef = m => D.REFEICOES.find(r => r[0] === m)[2], unidades = c => [...Object.keys(c.un), ...(c.r ? [] : [c.un['copo'] && !c.un.fatia && !c.un.unidade && !c.un.concha ? 'ml' : 'g'])];
+
+// linha com quantidade, medida e calorias. aoMudar() refaz a soma
+export function linhaQtd(x, aoMudar, aoTirar) {
+  const q = el('b', { 'aria-live': 'polite' }), kc = el('em'), med = unidades(x.c), sel = el('select', { 'aria-label': 'Medida', onchange: () => { const g = x.u === 'g' || x.u === 'ml' ? x.q : x.q * (x.c.un[x.u] || 0), novo = sel.value; x.q = novo === 'g' || novo === 'ml' ? Math.max(10, Math.round(g / 10) * 10) : Math.max(.5, Math.round(g / (x.c.un[novo] || 1) * 2) / 2); x.u = novo; pinta(); aoMudar(); } }, med.map(u => el('option', { value: u, selected: u === x.u }, u)));
+  if (!med.includes(x.u)) { sel.prepend(el('option', { value: x.u, selected: true }, x.u)); }
+  const pinta = d => { const v = conta(x.c, x.q, x.u); q.textContent = x.u === 'g' || x.u === 'ml' ? Math.round(x.q) : quanto(x.q); kc.textContent = `${D.mil(v.k)} kcal`; if (d) anima(q, { y: [d * 12, 0], opacity: [0, 1] }, PULO); };
+  const muda = d => { const p = passo(x.c, x.q, x.u), v = x.q + d * p; if (v < Math.min(p, .5)) return aoTirar?.(); x.q = Math.min(x.u === 'g' || x.u === 'ml' ? 2000 : 40, v); toque(8); pinta(d); aoMudar(); };
+  const li = el('li.c-linha', {}, figura(x.c.id), el('span.tx', {}, el('b', {}, x.c.n), el('span.md', {}, med.length > 1 ? el('span.sel', {}, sel, ic('vai')) : el('span', {}, x.u), kc)), el('span.passos', {}, el('button', { 'aria-label': `Menos ${x.c.n}`, onclick: () => muda(-1) }, ic('menos')), q, el('button', { 'aria-label': `Mais ${x.c.n}`, onclick: () => muda(1) }, ic('mais'))));
+  pinta(); return li;
+}
+export const abasRef = (m, troca) => { const G = el('div.c-ref', { role: 'radiogroup', 'aria-label': 'Refeição' }), pil = el('i', { 'aria-hidden': 'true' }), N = { cafe: 'Café', almoco: 'Almoço', lanche: 'Lanche', janta: 'Janta' }; G.append(pil); const poe = (v, ja) => { const i = D.REFEICOES.findIndex(r => r[0] === v); $$('button', G).forEach((b, k) => { b.setAttribute('aria-checked', k === i); b.tabIndex = k === i ? 0 : -1; }); anima(pil, { x: i * 100 + '%' }, ja ? { duration: 0 } : MOLA); }; D.REFEICOES.forEach(([id]) => G.append(el('button', { role: 'radio', onclick: () => { toque(8); poe(id); troca(id); } }, N[id]))); G.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const bs = $$('button', G), i = (bs.indexOf(document.activeElement) + d + 4) % 4; bs[i].focus(); bs[i].click(); }; poe(m, true); return G; };
+
+// palavras que o ouvido deve preferir aqui
+const ASSUNTO = () => [...new Set([...COMIDAS.values()].flatMap(c => c.n.toLowerCase().split(/[ -]/)).concat('um uma dois duas três quatro cinco seis meia meio colher colheres concha conchas copo copos xícara fatia fatias prato pedaço pedaços lata unidade unidades gramas filé ovos pães bifes com sem e mais frito frita cozido cozida grelhado grelhada assado arroz feijão ovo pão leite café açúcar queijo presunto manteiga frango carne'.split(' ')))].filter(w => w.length > 1 || w === 'e').join(' ');
+
+export function abreComer({ dia = D.hoje(), m = D.refeicaoDeAgora(), aoPor, falando = false } = {}) {
+  const cesta = [], campo = el('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', enterKeyHint: 'done', placeholder: '2 ovos e um pão com manteiga', 'aria-label': 'Escreva o que você comeu' }), mic = el('button.quad', { type: 'button', 'aria-label': 'Falar o que comeu' }, ic('mic')), form = el('form.c-busca', {}, campo, mic);
+  const sug = el('div.c-sug'), lista = el('ul.c-cesta'), rodape = el('div.m-pe'), botao = el('button.bt', { onclick: () => guarda() }), mao = el('button.link', { onclick: () => naMao() }, 'Não achei, vou pôr as calorias na mão');
+  const f = folha('O que você comeu?', abasRef(m, v => { m = v; pinta(); sugere(); }), form, sug, lista, mao); f.cx.classList.add('comer'); f.cx.append(rodape); rodape.append(botao);
+  const total = () => cesta.reduce((a, x) => a + (x.k ?? conta(x.c, x.q, x.u).k), 0); let visto = 0;
+  function pinta() { const t = total(), n = cesta.length; rodape.hidden = !n; if (!n) { visto = 0; return; } const de = visto; visto = t; if (calmo || de === t) botao.textContent = `Pôr ${nomeRef(m)}: ${D.mil(t)} kcal`; else anima(de, t, { duration: .45, ease: 'easeOut', onUpdate: v => { botao.textContent = `Pôr ${nomeRef(m)}: ${D.mil(v)} kcal`; } }); }
+  function tira(x, li) { cesta.splice(cesta.indexOf(x), 1); pinta(); depois(anima(li, { height: 0, opacity: 0, x: 60 }, { duration: .22 }), () => li.remove()); }
+  function poe(itens) { for (const x of itens) { const ja = cesta.find(y => y.c.id === x.c.id && y.u === x.u); if (ja) { ja.q += x.q; const v = ja.li; ja.li = linhaQtd(ja, pinta, () => tira(ja, ja.li)); v.replaceWith(ja.li); anima(ja.li, { scale: [.95, 1] }, PULO); continue; } cesta.push(x); x.li = linhaQtd(x, pinta, () => tira(x, x.li)); lista.append(x.li); anima(x.li, { opacity: [0, 1], y: [26, 0] }, MOLA); anima($('.des', x.li), { scale: [0, 1], rotate: [-50, 0] }, PULO); } toque([10, 30, 10]); pinta(); requestAnimationFrame(() => lista.lastChild?.scrollIntoView({ block: 'nearest', behavior: calmo ? 'instant' : 'smooth' })); }
+  function agua(ml) { D.poeAgua(dia, ml); aviso(`${D.litros(ml)} de água na conta.`); aoPor?.('agua'); }
+  // frase inteira vira lista; o que não conheço é avisado
+  function engole(t, falou) { const r = (falou ? leComidaFalada : leComida)(t); if (r.agua) agua(r.agua); if (r.itens.length) poe(r.itens); if (r.sobra.length && r.itens.length + r.agua) aviso(`Não conheço “${r.sobra[0]}”. O resto entrou.`); return r.itens.length + (r.agua ? 1 : 0); }
+  const chip = c => el('button.c-chip', { type: 'button', onclick: () => { const ult = campo.value.search(/[^,;+]*$/), antes = campo.value.slice(0, ult).trim(); if (antes) engole(antes); poe([{ c, q: c.q0 || c.q, u: c.u0 || c.u }]); campo.value = ''; sugere(); } }, figura(c.id), el('span', {}, c.n));
+  const COMUNS = { cafe: ['pao', 'ovo', 'cafeleite', 'queijo', 'banana', 'tapioca', 'iogurte', 'aveia'], almoco: ['arroz', 'feijao', 'bife', 'frango', 'salada', 'macarrao', 'ovofrito', 'suco'], lanche: ['banana', 'iogurte', 'paoqueijo', 'maca', 'bolo', 'coxinha', 'whey', 'frutas'], janta: ['arroz', 'frango', 'salada', 'ovofrito', 'sopa', 'pizza', 'xburger', 'feijao'] };
+  function sugere() {
+    const t = campo.value, q = t.split(/[,;+]| e | com /).pop().replace(/^\s*(?:\d+|um|uma|dois|duas|três|meia?)\s+(?:(?:colher(?:es)?|copos?|fatias?|pedaços?|xícaras?|conchas?|pratos?) (?:de )?)?/i, '').trim(); let l, titulo = '';
+    if (q.length > 1) l = procura(q, 5); else if (t.trim()) l = []; else { const s = D.deSempre(m, 8); titulo = s.length > 2 ? 'Você sempre põe' : 'Mais comuns'; l = [...s.map(x => { const c = acha(x.f); return c && { ...c, q0: x.q, u0: x.u }; }).filter(Boolean), ...COMUNS[m].map(id => COMIDAS.get(id))].filter((c, i, a) => a.findIndex(y => y.id === c.id) === i).slice(0, 8); }
+    // a frase já faz sentido? mostra o que entendi, a um toque
+    const r = t.trim() ? leComida(t) : null, tudo = r?.itens.length && (r.itens.length > 1 || /\d|^\s*(um|uma|dois|duas|três|mei[oa])\s/i.test(t)) ? el('button.c-entendi', { type: 'button', onclick: () => form.requestSubmit() }, el('b', {}, r.itens.map(x => `${x.c.n}, ${medida(x.c, x.q, x.u)}`).join('. ') + '.'), `${D.mil(r.itens.reduce((a, x) => a + conta(x.c, x.q, x.u).k, 0))} kcal. Toque pra pôr.`, ic('mais')) : '';
+    sug.replaceChildren(...(titulo ? [el('p', {}, titulo)] : []), tudo, el('div', {}, l.map(chip))); sug.hidden = !l.length && !tudo; sug.parentNode?.classList.toggle('digita', !!t.trim());
+  }
+  campo.oninput = e => { sugere(); clearTimeout(campo.t); const t = campo.value; if (/dictation/i.test(e.inputType || '') || (e.data || '').trim().length > 4) campo.t = setTimeout(() => { if (campo.value === t && engole(t, true)) { campo.value = ''; campo.blur(); sugere(); } }, 1700); }; // ditado do teclado chega em pedaços
+  form.onsubmit = e => { e.preventDefault(); clearTimeout(campo.t); const t = campo.value.trim(); if (!t) return campo.blur(); if (engole(t)) { campo.value = ''; campo.blur(); return sugere(); } const l = procura(t, 1); if (l.length) { poe([{ c: l[0], q: l[0].q, u: l[0].u }]); campo.value = ''; campo.blur(); return sugere(); } aviso('Não conheço essa. Tente outro nome ou ponha na mão.'); };
+  /* voz */
+  let ouvindo = null, pulso = null, luz = 0; const solta = () => { ouvindo = null; mic.classList.remove('on', 'aberto'); form.classList.remove('baixa'); mic.setAttribute('aria-label', 'Falar o que comeu'); pulso?.stop?.(); pulso = null; anima(mic, { scale: 1 }, { duration: .15 }); campo.placeholder = '2 ovos e um pão com manteiga'; };
+  mic.onclick = () => {
+    if (ouvindo) return ouvindo.para(); if (!temVoz() || micTravado()) { campo.focus(); return aviso('Toque no microfone do teclado e fale o que comeu.'); }
+    toque(20); mic.classList.add('on'); mic.setAttribute('aria-label', 'Pronto, parar de ouvir'); campo.placeholder = 'Abrindo o microfone…'; let aberto = false, chegou = true, contou = false; const dica = () => { if (chegou) campo.placeholder = aberto ? 'Pode falar o que comeu…' : 'Abrindo o microfone…'; };
+    const chega = (v, gravou) => { chegou = v === 2; form.classList.toggle('baixa', !chegou); form.style.setProperty('--f', Math.min(1, v)); if (chegou) return gravou ? campo.placeholder = 'Entendendo…' : dica(); campo.placeholder = gravou ? `Já gravei. Baixando: ${Math.round(Math.min(1, v) * 100)}%` : v >= 1 ? 'Ligando o ouvido…' : `Baixando o ouvido: ${Math.round(v * 100)}%`; if (!contou && v < .9) { contou = true; aviso('Só na primeira vez, uns 65 MB. Pode ir falando.'); } };
+    try { ouvindo = escuta({ assunto: ASSUNTO(), pausa: t => / (?:e|de|um|uma|mais|com|dois|duas)$/i.test(t) ? 2800 : 1900, aoAbrir: () => { aberto = true; dica(); toque([12, 40, 12]); mic.classList.add('aberto'); if (!calmo) pulso = anima(mic, { scale: [1, 1.1, 1] }, { duration: .9, repeat: Infinity, ease: 'easeInOut' }); }, aoPreparar: chega, aoNivel: (v, fala) => { luz += ((fala ? Math.min(1, v * 9) : 0) - luz) * .4; mic.style.setProperty('--som', luz.toFixed(2)); }, aoOuvir: t => { campo.value = t; }, aoFim: t => { solta(); if (!t) return; if (engole(t, true)) { campo.value = ''; sugere(); } else { campo.value = t; aviso('Não reconheci comida aí. Dá pra corrigir escrevendo.'); } }, aoErro: x => { solta(); aviso(x); }, aoSurdo: () => { solta(); aviso('O iPhone travou o som do microfone. Feche o Safari por completo e abra de novo. Pelo teclado já funciona.', 'Abrir teclado', () => campo.focus()); } }); } catch { solta(); aviso('O microfone não abriu. Dá pra escrever.'); }
+  };
+  /* na mão */
+  function naMao() { const n = el('input', { type: 'text', placeholder: 'Nome da comida', 'aria-label': 'Nome da comida', maxLength: 40 }), k = el('input', { type: 'text', inputMode: 'numeric', placeholder: 'kcal', 'aria-label': 'Calorias' }), p = el('input', { type: 'text', inputMode: 'numeric', placeholder: 'Proteína (g)', 'aria-label': 'Proteína em gramas' }); const cx = el('form.c-mao', { onsubmit: e => { e.preventDefault(); const v = parseInt(k.value.replace(/\D/g, ''), 10), pr = parseInt(p.value.replace(/\D/g, ''), 10) || 0; if (!(v > 0 && v < 5000)) { anima(k, { x: [0, -8, 7, -4, 0] }, { duration: .3 }); return k.focus(); } const x = { k: v, solto: { n: n.value.trim() || 'Outra comida', k: v, p: Math.min(pr, 400), c: 0, g: 0, d: 'na mão' } }; x.li = el('li.c-linha', {}, el('span.des', { html: icone('sopa') }), el('span.tx', {}, el('b', {}, x.solto.n), el('span.md', {}, el('em', {}, `${D.mil(v)} kcal`))), el('button.tira', { type: 'button', 'aria-label': 'Tirar', onclick: () => tira(x, x.li) }, ic('x'))); cesta.push(x); lista.append(x.li); anima(x.li, { opacity: [0, 1], y: [26, 0] }, MOLA); cx.replaceWith(mao); pinta(); } }, n, el('div', {}, k, p, el('button.bt.menor', {}, 'Pôr'))); mao.replaceWith(cx); anima(cx, { opacity: [0, 1], y: [14, 0] }, MOLA); n.focus(); }
+  function guarda() { if (!cesta.length) return; if (campo.value.trim()) engole(campo.value); const l = D.poeItens(dia, cesta.map(x => x.solto ? { m, ...x.solto } : paraItem(x, m))); ouvindo?.cancela(); f.fecha(); toque([20, 40, 30]); aoPor?.('comida', l); }
+  sugere(); pinta(); if (falando) setTimeout(() => mic.click(), 350); return f;
+}
+
+// mexe em uma coisa que já está no diário
+export function abreItem(dia, it, aoMudar) {
+  const c0 = it.f && acha(it.f), c = c0 && (it.v ? { ...c0, v: it.v } : c0), x = c && { c, q: it.q, u: it.u }; let m = it.m; const f = folha(it.n), rola = $('.rola', f.cx);
+  const ok = el('button.bt', { onclick: () => { D.trocaItem(dia, it.i, x ? paraItem(x, m) : { m }); f.fecha(); aoMudar(); } }, 'Guardar'), tira = () => { const fora = D.tiraItens(dia, [it.i]); f.fecha(); aoMudar(); aviso(`${it.n} saiu.`, 'Desfazer', () => { D.devolve(dia, fora); aoMudar(); }); };
+  rola.append(abasRef(m, v => { m = v; }), x ? el('ul.c-cesta', {}, linhaQtd(x, () => {}, tira)) : el('p', {}, `${D.mil(it.k)} kcal, posto na mão.`), el('div.lado', {}, el('button.bt.menor.vidro', { onclick: tira }, ic('lixo'), 'Tirar'), ok)); return f;
+}
+
+// "Comi isso", da página da receita e do fim do preparo
+export function comiReceita(id, k, abreDia) { const c = acha('r:' + id), m = D.refeicaoDeAgora(), d = D.hoje(); if (k) c.v = [k.k, k.p, k.c, k.g]; const it = paraItem({ c, q: 1, u: 'porção' }, m); D.poeItens(d, [it]); toque([20, 40, 30]); aviso(`Entrou ${nomeRef(m)}: ${D.mil(it.k)} kcal.`, 'Ver meu dia', abreDia); }

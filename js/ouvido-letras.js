@@ -27,8 +27,8 @@ export function leSimples(p, passos, L, letras) { let s = '', ant = -1; for (let
 
 // noção de frase: palavras que existem, e o que costuma vir depois do quê
 const PESO = .9, PALAVRA = 3.2, INVENTADA = 15, FEIXE = 28, limpa = s => s.toLowerCase();
-// palavra de cozinha que não aparece em legenda de filme
-const EXTRA = new Set('couves bistecas bisteca costelinhas palmitos wrap wraps tortilhas quiabos chuchus alcatra contrafilé coxão sobrecoxas linguiças calabresa muçarela coalho catupiry penne talharim nissin aipim macaxeira champignon shimeji shitake passata sugo pimentões tilápia merluza pescada couve-flor cheiro-verde grão-de-bico batata-doce cominho'.split(' ')), COMECO = new Set([...EXTRA].flatMap(w => Array.from(w, (_, i) => w.slice(0, i + 1))));
+// palavra do dia a dia que não aparece em legenda de filme
+const EXTRA = new Set('couves bistecas bisteca costelinhas palmitos wrap wraps tortilhas quiabos chuchus alcatra contrafilé coxão sobrecoxas linguiças calabresa muçarela coalho catupiry penne talharim nissin aipim macaxeira champignon shimeji shitake passata sugo pimentões tilápia merluza pescada couve-flor cheiro-verde grão-de-bico batata-doce cominho ibuprofeno amoxicilina omeprazol losartana metformina buscopan novalgina torsilax rivotril neosaldina loratadina azitromicina prednisona sinvastatina pantoprazol nimesulida antialérgico esparadrapo pampers bucha nubank picpay itaú bradesco santander sicredi sicoob ifood shopee shein spotify whatsapp fgts cnh darf petshop tosa raio-x borracheiro balanceamento coca-cola danone toddy nescau nutella panetone rapadura maminha acém coxinha mexerica goiaba rúcula agrião jiló maxixe'.split(' ')), COMECO = new Set([...EXTRA].flatMap(w => Array.from(w, (_, i) => w.slice(0, i + 1))));
 // assunto: as palavras que o site espera ouvir ganham preferência (na Janta, os ingredientes)
 export function abreFrases({ p, c, fim, b, h, m }, assunto = '', custo = 5) {
   const A = new Set(assunto.split(' ').filter(Boolean)), AC = new Set([...A].flatMap(w => Array.from(w, (_, i) => w.slice(0, i + 1))));

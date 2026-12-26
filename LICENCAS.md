@@ -8,6 +8,7 @@
 | [TinyCLIP ViT-40M/32](https://github.com/microsoft/Cream/tree/main/TinyCLIP), que lê a foto | Microsoft | MIT, texto em `modelo/LICENCA-TinyCLIP.txt` |
 | [FastConformer PT](https://huggingface.co/nvidia/stt_pt_fastconformer_hybrid_large_pc), que transforma voz em texto, exportado pelo [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | NVIDIA | **CC BY-NC 4.0: só uso sem fins lucrativos** |
 | [FrequencyWords](https://github.com/hermitdave/FrequencyWords) e [top-open-subtitles-sentences](https://github.com/orgtre/top-open-subtitles-sentences), base da lista de palavras comuns | hermitdave, orgtre, a partir do OpenSubtitles | CC BY-SA 4.0 e termos do OpenSubtitles |
+| [TACO, 4ª edição](https://nepa.unicamp.br/publicacoes/), a tabela brasileira de composição de alimentos, usada nas calorias | Nepa, Unicamp | uso permitido com a fonte citada |
 | [Gabarito](https://github.com/naipefoundry/gabarito) | Naipe Foundry | SIL Open Font License 1.1 |
 | [Yesteryear](https://fonts.google.com/specimen/Yesteryear), nas letras cromadas da porta | Astigmatic | SIL Open Font License 1.1 |
 

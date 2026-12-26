@@ -1,0 +1,22 @@
+// Janta: abre a geladeira, marca o que tem e cozinha.
+import { $, $$, poeIcones, anima, calmo, MOLA, stagger, instalar } from './ui.js';
+import { vai, vista } from './nav.js';
+import * as cena from './cena.js';
+import { RECEITAS } from './motor.js';
+import { tem } from './tem.js';
+import './escolha.js';
+import './receita.js';
+import './opcoes.js';
+import './cozinhar.js';
+import { pedeFoto } from './foto.js';
+import { abreLista } from './compras.js';
+
+poeIcones(); instalar('Janta'); $('#n-receitas').textContent = RECEITAS.length;
+const abrir = () => { if (vista === 'inicio') { scrollTo({ top: 0, behavior: 'instant' }); vai('escolha'); } };
+$('#abrir').onclick = abrir; cena.aoTocar(abrir);
+if (!calmo) { anima($('h1'), { opacity: [0, 1], y: [-46, 0] }, { type: 'spring', stiffness: 170, damping: 15 }); anima($('.sub'), { opacity: [0, 1], y: [16, 0] }, { ...MOLA, delay: .16 }); anima($$('#chamada .bt'), { opacity: [0, 1], y: [120, 0] }, { type: 'spring', stiffness: 170, damping: 18, delay: stagger(.08, { startDelay: .2 }) }); }
+cena.liga(); import('./secoes.js').then(m => m.liga(id => vai('receita', { id }))); document.fonts?.ready.then(cena.recalcula);
+
+/* chegou por um link de receita ou por um atalho do celular */
+{ const r = new URLSearchParams(location.hash.slice(1)).get('r'), u = new URLSearchParams(location.search); if (r || u.has('foto') || u.has('compras') || u.has('geladeira')) history.replaceState(null, '', location.pathname + (u.has('sem3d') ? '?sem3d' : '')); if (r && RECEITAS.some(x => x.id === r)) vai('receita', { id: r }); else if (u.has('foto')) pedeFoto(); else if (u.has('compras')) abreLista(); else if (u.has('geladeira')) vai('escolha'); }
+export { tem };

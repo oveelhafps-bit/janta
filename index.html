@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Janta</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Marque o que tem na geladeira, ou tire uma foto, e receba três opções de janta com passo a passo e cronômetro. Grátis e sem cadastro.">
+<meta name="theme-color" content="#d2e9df">
+<link rel="canonical" href="https://oveelhafps-bit.github.io/janta/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Janta">
+<meta property="og:title" content="O que tem pra janta?">
+<meta property="og:description" content="Marque o que tem na geladeira e receba três opções com passo a passo e cronômetro.">
+<meta property="og:url" content="https://oveelhafps-bit.github.io/janta/">
+<meta property="og:image" content="https://oveelhafps-bit.github.io/janta/img/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Janta">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/ui.js">
+<link rel="modulepreload" href="vendor/motion.js">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/secoes.css">
+</head>
+<body>
+<a class="pula" href="#abrir">Pular para abrir a geladeira</a>
+
+<main>
+<div id="app" data-v="inicio">
+  <canvas id="cozinha" aria-hidden="true"></canvas>
+  <img id="cozinha-foto" src="img/cozinha.webp" alt="" width="582" height="1090" hidden>
+  <header id="topo"><button class="x" id="fechar" aria-label="Voltar"><span data-ic="volta"></span></button><span class="marca-topo">Janta</span><button class="x" id="b-lista" aria-label="Lista de compras"><span data-ic="sacola"></span><em hidden></em></button></header>
+
+  <div id="inicio">
+    <h1>O que tem pra janta?</h1>
+    <p class="sub">Marque o que tem aí. Saem três opções, com passo a passo e cronômetro.</p>
+  </div>
+  <div id="chamada"><button class="bt" id="abrir">Abrir a geladeira</button><button class="bt vidro" id="foto-inicio"><span data-ic="camera"></span>Tirar foto</button></div>
+
+  <section id="escolha" hidden aria-labelledby="escolha-t">
+    <h2 id="escolha-t" class="so-leitor" tabindex="-1">O que tem na sua geladeira</h2>
+    <form id="busca"><input id="campo" type="text" autocomplete="off" autocapitalize="off" enterkeyhint="done" placeholder="Ovo, arroz, queijo…" aria-label="Escreva o que você tem"><button type="button" id="falar" class="quad" aria-label="Falar o que tem"><span data-ic="mic"></span></button><button type="button" id="foto" class="quad" aria-label="Tirar foto da geladeira"><span data-ic="camera"></span></button></form>
+    <div id="grupos" role="tablist" aria-label="Partes da cozinha"></div>
+    <div id="paginas"></div>
+    <div id="achados" hidden></div>
+    <div id="pronto"><div class="conta"><b></b><button class="link" id="esvazia">Esvaziar</button></div><button class="bt" id="ver">Ver a janta</button></div>
+  </section>
+
+  <section id="leitura" hidden aria-labelledby="leitura-t">
+    <div class="moldura"><img alt="Foto que você mandou"><div class="visor" aria-hidden="true"></div><div class="marcas" aria-hidden="true"></div></div>
+    <div class="achou"><h2 id="leitura-t" tabindex="-1" aria-live="polite"></h2><p class="diz"></p><div class="andando"><i></i></div><div class="lista-foto"></div><div class="acoes"></div></div>
+  </section>
+
+  <section id="opcoes" hidden aria-labelledby="opcoes-t">
+    <div class="cabeca"><h2 id="opcoes-t" tabindex="-1">Dá pra fazer isto.</h2><div class="filtros" role="group" aria-label="Filtros"><button class="filtro" id="f-carne" aria-pressed="false">Sem carne</button><button class="filtro" id="f-tempo" aria-pressed="false">Até 20 min</button></div></div>
+    <div id="cartas"></div>
+    <div class="pe"><button class="bt vidro" id="mudar">Mudar o que tenho</button><button class="bt" id="outras"><span data-ic="giro"></span>Outras três</button></div>
+  </section>
+
+  <section id="receita" hidden aria-labelledby="receita-t"></section>
+  <section id="cozinhar" hidden aria-labelledby="cozinhar-t"></section>
+  <input type="file" id="arquivo" accept="image/*" capture="environment" hidden aria-label="Tirar foto"><input type="file" id="galeria" accept="image/*" hidden aria-label="Escolher foto">
+</div>
+
+<div id="resto">
+  <section id="como" class="faixa clara" aria-labelledby="como-t">
+    <div class="miolo dois">
+      <div><h2 id="como-t">Não precisa ter tudo.</h2><p class="gr">Marque só o que está aí. Ele escolhe primeiro o que aproveita mais coisa sua, e o que faltar vai direto pra lista de compras.</p></div>
+      <div class="demo-junta" aria-hidden="true"><div class="prateleira"></div><div class="sai"></div></div>
+    </div>
+  </section>
+
+  <div class="xadrez" aria-hidden="true"></div>
+
+  <section id="cardapio" aria-labelledby="cardapio-t">
+    <div class="miolo"><h2 id="cardapio-t"><span id="n-receitas">58</span> jantas de verdade</h2><p class="gr">Comida de casa, com ingrediente de mercado e panela comum. Toque em uma pra abrir.</p></div>
+    <div class="esteira" tabindex="0" role="group" aria-label="Receitas, primeira fila"></div><div class="esteira" tabindex="0" role="group" aria-label="Receitas, segunda fila"></div>
+  </section>
+
+  <section id="porfoto" class="faixa azulejo" aria-labelledby="porfoto-t">
+    <div class="miolo dois">
+      <div class="demo-foto" aria-hidden="true" data-acha='[["leite",0.35,0.282],["queijo",0.53,0.3],["ovo",0.351,0.579],["cenoura",0.462,0.884],["limao",0.714,0.899],["ketchup",0.1,0.88],["manteiga",0.709,0.307]]'><img src="img/aberta.webp" alt="" width="900" height="1100" loading="lazy"><div class="visor"></div></div>
+      <div><h2 id="porfoto-t">Preguiça de marcar? Tire uma foto.</h2><p class="gr">Ele procura os ingredientes na imagem, mostra o que achou e você confirma. A foto não sai do seu celular.</p><button class="bt" id="foto-secao"><span data-ic="camera"></span>Tirar foto da geladeira</button></div>
+    </div>
+  </section>
+
+  <section id="maos" class="faixa verde" aria-labelledby="maos-t">
+    <div class="miolo dois">
+      <div><h2 id="maos-t">Mão suja? Ele lê pra você.</h2><p class="gr">Na hora de cozinhar aparece um passo por vez, em letra grande. A tela não apaga, o cronômetro toca na hora e o celular pode ler em voz alta.</p></div>
+      <div class="demo-passo" aria-hidden="true"><div class="aparece"></div></div>
+    </div>
+  </section>
+
+  <section id="instalar" class="faixa clara" aria-labelledby="instalar-t">
+    <div class="miolo dois">
+      <div><h2 id="instalar-t">Deixe na tela do celular.</h2><p class="gr">Abre como aplicativo e funciona até sem internet, que é quando a fome aperta.</p><button class="bt" id="bt-instalar" hidden>Instalar agora</button></div>
+      <div class="aparelhos"><div class="abas" role="tablist" aria-label="Seu celular"><button role="tab" data-aparelho="iphone" aria-selected="true">iPhone</button><button role="tab" data-aparelho="android" aria-selected="false">Android</button></div>
+        <ol data-passos="iphone"><li>Abra este site no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b>, o quadrado com a seta pra cima.</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li></ol>
+        <ol data-passos="android" hidden><li>Abra este site no <b>Chrome</b>.</li><li>Toque nos <b>três pontinhos</b>, no canto de cima.</li><li>Escolha <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b>.</li></ol></div>
+    </div>
+  </section>
+
+  <section id="duvidas" class="faixa vermelha" aria-labelledby="duvidas-t">
+    <div class="miolo">
+      <h2 id="duvidas-t">Perguntas rápidas</h2>
+      <details><summary>A foto da geladeira acerta tudo?</summary><p>Não. Ela vai bem com fruta, verdura, leite, queijo e carne à vista, e se perde com pote fechado e sacola. Por isso ele mostra o que achou e você confirma antes. Na primeira foto baixa o leitor, de 34 MB, então é melhor estar no Wi-Fi.</p></details>
+      <details><summary>Minha foto vai pra algum lugar?</summary><p>Não. Ela é analisada dentro do seu aparelho e some quando você sai. O site não tem cadastro nem servidor guardando nada.</p></details>
+      <details><summary>Dá pra tirar a carne?</summary><p>Dá. Toque em “Sem carne” na tela das opções e só aparecem receitas que ficam boas sem ela.</p></details>
+      <details><summary>Tenho alergia. Posso confiar?</summary><p>Confira sempre o rótulo e o modo de preparo. As receitas não avisam sobre glúten, lactose, ovo, camarão ou outros alergênicos.</p></details>
+      <details><summary>Quanto custa?</summary><p>Nada. Sem plano, sem anúncio e sem limite de uso.</p></details>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="faixa escura">
+  <div class="miolo rodape">
+    <p class="nome" aria-hidden="true">Tá na mesa.</p>
+    <nav aria-label="Outros sites"><p>Do mesmo criador</p><a href="https://oveelhafps-bit.github.io/fala-que-eu-resolvo/"><b>Fala que eu resolvo</b><span>Fale tudo embolado, receba separado e pronto</span></a><a href="https://oveelhafps-bit.github.io/e-golpe/"><b>É golpe?</b><span>Confere mensagem, link, boleto e Pix</span></a></nav>
+    <p class="fino">Feito por oveelhagod. Cozinhe carne, frango, peixe e ovo até o ponto seguro, e guarde sobra na geladeira em até duas horas.</p>
+  </div>
+</footer>
+
+<div id="folhas"></div>
+<div id="avisos" role="status" aria-live="polite"></div>
+<noscript><p style="position:fixed;inset:auto 0 0;padding:16px;background:#10291f;color:#fff;margin:0;z-index:99">Este site precisa de JavaScript ligado pra montar a janta.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

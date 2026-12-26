@@ -1,0 +1,47 @@
+// As seções: a prateleira que vira janta, o cardápio que passa, a foto e o passo a passo.
+import { $, $$, el, ic, anima, depois, calmo, espera, MOLA, PULO, SAI } from './ui.js';
+import { scroll, inView } from '../vendor/motion.js';
+import { RECEITAS, encaixa, sugere, passos } from './motor.js';
+import { icone, prato } from './desenhos.js';
+import { carta } from './opcoes.js';
+
+// roda enquanto a seção está na tela
+const naTela = (e, volta) => { let vivo = false, v = 0; new IntersectionObserver(([x]) => { const a = x.isIntersecting; if (a && !vivo) { vivo = true; const k = ++v; (async () => { while (vivo && k === v) { await volta(() => vivo && k === v); if (calmo) break; } })(); } else if (!a) vivo = false; }, { threshold: .25 }).observe(e); };
+
+export function liga(abre) {
+  if (!calmo) $$('.xadrez').forEach(x => scroll(p => x.style.setProperty('--anda', (p - .5) * -260 + 'px'), { target: x, offset: ['start end', 'end start'] }));
+
+  /* o que tem vira janta: tudo sai do motor de verdade */
+  const sec = $('.demo-junta'), prat = $('.prateleira', sec), sai = $('.sai', sec), CASOS = [['ovo', 'arrozp', 'alho'], ['frango', 'creme', 'alho'], ['pao', 'linguica', 'milho'], ['batata', 'moida', 'cheiro'], ['macarrao', 'atum', 'alho']]; let n = 0;
+  naTela(sec, async vivo => {
+    const tem = CASOS[n++ % CASOS.length], c = sugere(tem)[0], its = tem.map(id => el('span', { html: icone(id) })); prat.replaceChildren(...its); const k = carta(c); k.tabIndex = -1; k.inert = true; sai.replaceChildren(k); if (calmo) return;
+    anima(k, { opacity: 0 }, { duration: 0 }); its.forEach((s, i) => anima(s, { y: [-90, 0, -12, 0], opacity: [0, 1, 1, 1], rotate: [i % 2 ? 14 : -14, 0, 0, 0] }, { duration: .6, delay: i * .15, times: [0, .5, .75, 1], ease: ['easeIn', 'easeOut', 'easeIn'] })); await espera(600 + tem.length * 150); if (!vivo()) return;
+    anima(k, { opacity: [0, 1], scale: [1.25, 1] }, { type: 'spring', stiffness: 250, damping: 20 }); anima(k, { rotate: [-10, -1.5] }, { type: 'spring', stiffness: 120, damping: 6.5 }); await espera(3400); if (!vivo()) return;
+    anima(its, { opacity: 0, y: 14 }, SAI); await anima(k, { y: 90, opacity: 0, rotate: 8 }, { duration: .25, ease: 'easeIn' }).finished; await espera(120);
+  });
+
+  /* o cardápio inteiro, em duas filas que andam devagar */
+  const pratoM = r => { const c = encaixa(r, new Set(r.precisa.flat().concat(r.combina)), false); return el('button.prato-m', { onclick: () => abre(r.id) }, el('span.pr', { html: prato(r.id, c.escolha.concat(c.extras)) }), el('b', {}, r.n), el('span.min', {}, ic('relogio'), `${r.min} min`)); };
+  const meio = Math.ceil(RECEITAS.length / 2); $$('.esteira').forEach((e, i) => {
+    const pista = el('div', {}, (i ? RECEITAS.slice(meio) : RECEITAS.slice(0, meio)).map(pratoM)); e.append(pista); if (calmo) return;
+    let x = 0, d = i ? -1 : 1, para = 0, ult = 0, vivo = false; const max = () => pista.scrollWidth - e.clientWidth; if (i) { x = Math.min(900, max()); } const mexeu = () => { para = performance.now() + 3500; };
+    for (const ev of ['pointerdown', 'wheel', 'touchmove', 'focusin']) e.addEventListener(ev, mexeu, { passive: true }); e.addEventListener('pointerenter', a => { if (a.pointerType === 'mouse') para = Infinity; }); e.addEventListener('pointerleave', a => { if (a.pointerType === 'mouse') para = 0; });
+    const anda = t => { if (!vivo) return; requestAnimationFrame(anda); const dt = Math.min(50, t - (ult || t)); ult = t; if (t < para) return; x += d * dt * .026; if (x > max() - e.scrollLeft) d = -1; if (x < -e.scrollLeft) d = 1; pista.style.transform = `translate3d(${-x}px,0,0)`; };
+    new IntersectionObserver(([q]) => { const a = q.isIntersecting; if (a && !vivo) { vivo = true; ult = 0; requestAnimationFrame(anda); } else if (!a) vivo = false; }).observe(e);
+  });
+
+  /* a foto: o visor passa e as coisas aparecem */
+  const df = $('.demo-foto'), vis = $('.visor', df), ACHA = JSON.parse(df.dataset.acha || '[]'), pct = v => v * 100 + '%', poe = p => { const m = el('span.marca', { html: icone(p[0]), style: { left: pct(p[1]), top: pct(p[2]) } }); df.append(m); return m; };
+  if (ACHA.length) naTela(df, async vivo => {
+    $$('.marca', df).forEach(m => m.remove()); if (calmo) { ACHA.forEach(poe); return; } anima(vis, { opacity: 1 }, { duration: .2 });
+    for (const p of ACHA) { if (!vivo()) return; anima(vis, { left: pct(p[1] - .17), top: pct(p[2] - .13), width: '34%', height: '26%' }, { type: 'spring', stiffness: 200, damping: 24 }); await espera(430); anima(poe(p), { scale: [0, 1], y: [20, 0] }, PULO); await espera(170); }
+    anima(vis, { opacity: 0 }, { duration: .25 }); await espera(3200); if (vivo()) await anima($$('.marca', df), { scale: 0 }, { ...SAI, delay: i => i * .04 }).finished;
+  });
+
+  /* um passo por vez */
+  const dp = $('.demo-passo .aparece'), c = sugere(['macarrao', 'alho', 'tomate', 'bacon'])[0], P = passos(c).slice(0, 4); let k = 0;
+  naTela($('.demo-passo'), async vivo => {
+    const p = P[k++ % P.length], anel = p.m > 0 && el('div.anel', {}, el('span', { html: '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle class="anda" cx="60" cy="60" r="54" pathLength="1"/></svg>' }), el('b', {}, `${p.m}:00`)), x = el('div', { style: { display: 'grid', gap: '24px' } }, el('p', {}, p.t), anel); dp.replaceChildren(x); if (calmo) return; anima(x, { x: [120, 0], opacity: [0, 1] }, { type: 'spring', stiffness: 220, damping: 25 }); await espera(anel ? 700 : 2900); if (!vivo()) return;
+    if (anel) { const b = $('b', anel), a = $('.anda', anel); a.style.transition = 'none'; await anima(0, 1, { duration: 2.6, ease: [.3, 0, .6, 1], onUpdate: v => { const s = Math.ceil(p.m * 60 * (1 - v)); b.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; a.style.strokeDashoffset = v; } }).finished; anima(anel, { rotate: [0, -6, 6, -4, 0], scale: [1, 1.08, 1] }, { duration: .5 }); await espera(800); } if (vivo()) await anima(x, { x: -120, opacity: 0 }, { duration: .18, ease: 'easeIn' }).finished;
+  });
+}

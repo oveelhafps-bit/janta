@@ -1,0 +1,61 @@
+/* Cores e peças. A linguagem é a da cozinha: esmalte, azulejo, gema e botão de fogão. */
+@font-face { font-family: Gabarito; src: url(../fontes/gabarito.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --azulejo: #d2e9df; --rejunte: #aacbbc; --tomate: #cf2118; --tomate-2: #8c120c; --gema: #ffc93c; --gema-2: #cf9408; --verde: #1c4a3b; --escuro: #10291f;
+  --tinta: #12211b; --claro: #f3f8f5; --claro-2: #dbe8e1; --claro-3: #7f9689; --cinza: #46564d;
+  --t: env(safe-area-inset-top, 0px); --b: env(safe-area-inset-bottom, 0px); --e: max(20px, env(safe-area-inset-left, 0px));
+  --parede: linear-gradient(var(--rejunte) 2px, #0000 2px), linear-gradient(90deg, var(--rejunte) 2px, #0000 2px);
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { background: var(--azulejo); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; color: var(--tinta); font: 500 17px/1.5 Gabarito, system-ui, sans-serif; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+html.usando, html.usando body { overflow: hidden; overscroll-behavior: none; }
+.r-topo, .faixa.azulejo, #app.sem3d { background: var(--azulejo); background-image: var(--parede); background-size: 46px 46px; } .faixa.azulejo { --rejunte: #c0dccf; }
+h1, h2, h3 { margin: 0; font-weight: 850; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+p, dl, dd, ol, ul { margin: 0; padding: 0; } p { text-wrap: pretty; } b, strong { font-weight: 750; }
+a { color: inherit; } button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; } svg, img, canvas { display: block; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 10px; } .escura :focus-visible, .vermelha :focus-visible, .verde :focus-visible, #opcoes :focus-visible, #cozinhar :focus-visible, #leitura :focus-visible { outline-color: #fff; }
+h1:focus, h2:focus { outline: none; }
+.pula { position: absolute; left: 12px; top: -90px; z-index: 99; background: var(--tinta); color: #fff; padding: 12px 18px; border-radius: 12px; } .pula:focus { top: 12px; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.icn, [data-ic] { display: inline-grid; place-items: center; flex: none; } .icn svg, [data-ic] svg { width: 22px; height: 22px; stroke-width: 2.500; }
+
+/* botão de fogão: tem altura e afunda */
+.bt { --f: var(--gema); --s: var(--gema-2); --l: var(--tinta); display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 58px; padding: 0 24px 1px; border: 0; border-radius: 18px; background: var(--f); color: var(--l); font-weight: 750; font-size: 18.500px; line-height: 1.15; letter-spacing: -.01em; text-decoration: none; text-align: center; box-shadow: inset 0 1.500px 0 #ffffff80, 0 5px 0 var(--s), 0 11px 18px #0b1f1833; }
+.bt:active { translate: 0 4px; box-shadow: inset 0 1.500px 0 #ffffff80, 0 1px 0 var(--s), 0 3px 8px #0b1f1833; }
+.bt.vidro { --f: #fff; --s: #a9c3b6; } .bt.tomate { --f: var(--tomate); --s: var(--tomate-2); --l: #fff; box-shadow: inset 0 1.500px 0 #ffffff40, 0 5px 0 var(--s), 0 11px 18px #0b1f1833; } .bt.menor { min-height: 50px; font-size: 17px; padding-inline: 18px; border-radius: 15px; }
+.bt[aria-disabled="true"] { --f: #e3ece7; --s: #bccdc4; --l: #4b5b52; }
+.x { width: 48px; height: 48px; border: 0; border-radius: 16px; background: #fff; color: var(--tinta); display: grid; place-items: center; padding: 0; position: relative; box-shadow: 0 3px 0 #a9c3b6, 0 6px 14px #0b1f1829; }
+.x:active { translate: 0 2px; box-shadow: 0 1px 0 #a9c3b6; } .x em { position: absolute; right: -5px; top: -6px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--tomate); color: #fff; font-style: normal; font-weight: 750; font-size: 14px; line-height: 24px; text-align: center; }
+.link { border: 0; background: none; padding: 0; min-height: 44px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-align: left; }
+input, textarea { font-size: 17px; border: 2px solid var(--claro-3); border-radius: 15px; background: #fff; color: var(--tinta); padding: 11px 14px; width: 100%; min-height: 50px; }
+::placeholder { color: #57675e; opacity: 1; } input:focus, textarea:focus { outline: 3px solid var(--tinta); outline-offset: 1px; }
+
+.camada { position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center; }
+.fundo { position: absolute; inset: 0; background: #0b1f18b3; }
+.folha { position: relative; width: 100%; max-width: 580px; max-height: calc(100% - 40px - var(--t)); background: var(--claro); border-radius: 28px 28px 0 0; display: flex; flex-direction: column; will-change: transform; }
+.folha::after { content: ""; position: absolute; left: 0; right: 0; top: 99%; height: 160px; background: var(--claro); }
+.puxa { height: 22px; touch-action: none; } .puxa::after { content: ""; display: block; width: 44px; height: 5px; border-radius: 3px; background: var(--claro-3); margin: 10px auto 0; }
+.folha .cab { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 2px 16px 10px 20px; touch-action: none; } .folha .cab h2 { font-size: 30px; }
+.folha .rola { overflow-y: auto; overscroll-behavior: contain; padding: 4px 20px calc(26px + var(--b)); display: grid; gap: 16px; }
+.opcoes-f { display: grid; gap: 10px; }
+.opcao { display: flex; align-items: center; gap: 14px; background: #fff; color: var(--tinta); border-radius: 20px; padding: 12px 16px 12px 12px; text-decoration: none; min-height: 74px; border: 0; text-align: left; width: 100%; box-shadow: 0 3px 0 var(--claro-2); }
+.opcao .icn { width: 50px; height: 50px; border-radius: 15px; background: var(--gema); } .opcao b { display: block; font-size: 19px; line-height: 1.2; } .opcao small { font-size: 15.500px; line-height: 1.3; display: block; color: var(--cinza); }
+
+/* lista de compras: papel preso com ímã */
+.novo-item { display: grid; grid-template-columns: 1fr 52px; gap: 8px; } .novo-item button { border: 0; border-radius: 15px; background: var(--tinta); color: #fff; display: grid; place-items: center; }
+.papel { list-style: none; background: linear-gradient(#0000 calc(100% - 2px), var(--claro-2) 0) 0 0 / 100% 54px, #fff; border-radius: 8px; padding: 0; box-shadow: 0 8px 20px #0b1f181f; }
+.papel li { display: flex; align-items: center; height: 54px; overflow: hidden; } .papel .nm { flex: 1; display: flex; align-items: center; gap: 12px; height: 54px; border: 0; background: none; text-align: left; padding: 0 0 0 14px; font-size: 18px; font-weight: 600; } .papel .nm > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.papel .q { width: 26px; height: 26px; border-radius: 8px; border: 2.500px solid var(--claro-3); flex: none; display: grid; place-items: center; color: #0000; } .papel .q svg { width: 17px; height: 17px; stroke-width: 4; } .papel em { font-style: normal; color: var(--cinza); font-size: 16px; } .papel .tira { width: 50px; height: 54px; border: 0; background: none; color: #5d6f65; display: grid; place-items: center; } .papel .tira svg { width: 18px; }
+.papel .ok .q { background: var(--verde); border-color: var(--verde); color: #fff; } .papel .ok .nm > span:nth-child(2) { text-decoration: line-through; text-decoration-thickness: 2px; color: #52635a; }
+.lado { display: flex; flex-wrap: wrap; gap: 12px; } .lado .bt { flex: 1 1 auto; } .vazio b { font-size: 22px; } .vazio { padding: 10px 2px 6px; }
+
+#avisos { position: fixed; left: 16px; right: 16px; bottom: calc(18px + var(--b)); z-index: 60; display: grid; justify-items: center; gap: 8px; pointer-events: none; }
+.aviso { pointer-events: auto; display: flex; align-items: center; gap: 14px; background: var(--tinta); color: #fff; border-radius: 17px; padding: 9px 10px 9px 18px; min-height: 54px; max-width: 480px; font-weight: 600; line-height: 1.28; box-shadow: 0 10px 30px #0006; }
+.aviso:not(:has(button)) { padding-right: 18px; } .aviso button { border: 0; background: none; color: var(--gema); font-weight: 750; min-height: 44px; padding: 0 8px; }
+html:is([data-v="escolha"], [data-v="receita"], [data-v="cozinhar"], [data-v="leitura"]) #avisos { bottom: calc(98px + var(--b)); }
+@media (min-width: 900px) { .camada { align-items: center; } .folha { border-radius: 28px; } .folha::after { display: none; } .bt:hover { filter: brightness(1.04); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

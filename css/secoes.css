@@ -1,0 +1,38 @@
+/* As seções que explicam o site. */
+#resto { position: relative; z-index: 1; }
+.faixa { padding: clamp(66px, 10vw, 124px) var(--e); position: relative; }
+.faixa.clara { background: var(--claro); } .faixa.verde { background: var(--verde); color: #fff; } .faixa.escura { background: var(--escuro); color: #fff; } .faixa.vermelha { background: var(--tomate); color: #fff; }
+.miolo { max-width: 1120px; margin: auto; } .faixa h2, #cardapio h2 { font-size: clamp(45px, 13vw, 90px); line-height: .9; letter-spacing: -.055em; font-weight: 900; max-width: 11ch; }
+.gr { font-size: clamp(18px, 2.200vw, 21px); font-weight: 600; line-height: 1.42; max-width: 42ch; margin-top: 18px; } .dois { display: grid; gap: 40px; } .miolo > div > .bt { margin-top: 26px; }
+/* piso xadrez que corre com a rolagem */
+.xadrez { height: 56px; background: conic-gradient(var(--verde) 25%, #f1f5f1 0 50%, var(--verde) 0 75%, #f1f5f1 0) calc(var(--anda, 0px)) 0 / 56px 56px; }
+
+/* junta o que tem e sai a janta */
+.demo-junta { position: relative; min-height: 372px; } .prateleira { position: relative; display: flex; align-items: end; justify-content: space-around; height: 118px; padding: 0 10px 8px; } .prateleira::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; border-radius: 6px; background: linear-gradient(#fff, #c3d3ca 45%, #8fa69a); box-shadow: 0 9px 14px #0b1f1826; } .prateleira span { width: 21%; max-width: 92px; } .prateleira svg { width: 100%; height: auto; overflow: visible; }
+.sai { margin-top: 46px; } .sai .carta { max-width: 460px; margin: auto; box-shadow: 0 18px 34px #0b1f1833, 0 2px 4px #0b1f1826; }
+
+/* cardápio inteiro */
+#cardapio { background: var(--gema); padding: clamp(66px, 10vw, 120px) 0; overflow: hidden; } #cardapio .miolo { padding: 0 var(--e); max-width: calc(1120px + var(--e) * 2); margin-bottom: 34px; }
+.esteira { overflow-x: auto; scrollbar-width: none; padding: 8px 0; } .esteira::-webkit-scrollbar { display: none; } .esteira:focus-visible { outline-offset: -4px; } .esteira > div { display: flex; gap: 12px; width: max-content; padding: 0 16px; }
+.prato-m { border: 0; background: #fff; border-radius: 24px; width: 172px; padding: 18px 12px 16px; display: grid; justify-items: center; align-content: start; gap: 12px; text-align: center; box-shadow: 0 4px 0 #d79d14; } .prato-m .pr { height: 112px; } .prato-m .pr svg { height: 112px; width: auto; max-width: 148px; overflow: visible; } .prato-m b { font-size: 18px; line-height: 1.08; letter-spacing: -.02em; min-height: 2.160em; display: grid; align-items: center; } .prato-m .min { font-size: 15.500px; }
+
+/* foto */
+.demo-foto { position: relative; max-width: 440px; border-radius: 26px; box-shadow: 0 20px 40px #0b1f1840; } .demo-foto img { width: 100%; height: auto; border-radius: inherit; } .demo-foto .marca { width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 20px; padding: 8px; } .demo-foto .visor { backdrop-filter: none; opacity: 0; }
+
+/* um passo por vez */
+.demo-passo { background: var(--escuro); border-radius: 30px; padding: 26px 24px 28px; min-height: 356px; display: grid; align-content: center; overflow: hidden; } .demo-passo .aparece { display: grid; gap: 24px; } .demo-passo p { font-size: clamp(27px, 7.400vw, 36px); line-height: 1.12; font-weight: 700; letter-spacing: -.025em; } .demo-passo .anel { width: 150px; height: 150px; } .demo-passo .anel b { font-size: 40px; }
+
+.abas { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--claro-2); border-radius: 17px; padding: 4px; } .abas button { border: 0; background: none; min-height: 50px; font-weight: 750; font-size: 17px; border-radius: 13px; } .abas button[aria-selected="true"] { background: var(--tinta); color: #fff; }
+.aparelhos { display: grid; gap: 14px; align-content: start; } .aparelhos ol { list-style: none; counter-reset: p; display: grid; gap: 10px; } .aparelhos li { counter-increment: p; position: relative; background: #fff; border-radius: 20px; padding: 14px 16px 14px 74px; min-height: 72px; line-height: 1.38; align-content: center; box-shadow: 0 3px 0 var(--claro-2); } .aparelhos li::before { content: counter(p); position: absolute; left: 14px; top: 50%; translate: 0 -50%; width: 46px; height: 46px; border-radius: 15px; background: var(--gema); display: grid; place-items: center; font-weight: 800; font-size: 22px; }
+
+#duvidas h2 { margin-bottom: 30px; max-width: none; } details { border-top: 2px solid #e8695f; } details:last-child { border-bottom: 2px solid #e8695f; } summary { list-style: none; cursor: pointer; padding: 21px 48px 21px 0; font-weight: 750; font-size: 20px; line-height: 1.25; position: relative; } summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: var(--gema); background: linear-gradient(currentColor, currentColor) center / 20px 4px no-repeat, linear-gradient(currentColor, currentColor) center / 4px 20px no-repeat; transition: transform .3s; } details[open] summary::after { transform: rotate(135deg); } details p { padding: 0 40px 23px 0; max-width: 62ch; }
+
+footer { padding-top: 56px !important; padding-bottom: calc(44px + var(--b)) !important; overflow: hidden; } .rodape { display: grid; gap: 30px; } .rodape .nome { font-weight: 900; font-size: clamp(74px, 24vw, 230px); line-height: .8; letter-spacing: -.065em; color: var(--gema); max-width: 5ch; }
+.rodape nav { display: grid; gap: 10px; } .rodape nav p { color: #cfe0d7; } .rodape nav a { display: grid; gap: 2px; background: #1f4234; border-radius: 20px; padding: 16px 18px 17px; text-decoration: none; } .rodape nav b { font-size: 21px; } .rodape nav span { font-size: 16px; color: #dbe8e1; } .fino { font-size: 15px; color: #c9dbd1; max-width: 78ch; }
+.instalado #resto, .instalado footer { display: none; }
+
+@media (min-width: 900px) {
+  .dois { grid-template-columns: 1fr 1fr; gap: 76px; align-items: center; } .demo-foto { justify-self: start; } .rodape nav { grid-template-columns: 1fr 1fr; } .rodape nav p { grid-column: 1 / -1; } .rodape nav a:hover { background: #2a5443; } .rodape .nome { max-width: none; font-size: clamp(140px, 16vw, 236px); }
+  .prato-m { width: 226px; padding: 24px 16px 20px; transition: translate .2s; } .prato-m:hover { translate: 0 -6px; } .prato-m .pr, .prato-m .pr svg { height: 148px; max-width: 194px; } .prato-m b { font-size: 21px; } .esteira { padding: 10px 0; } .sai .carta { grid-template-columns: 150px 1fr; min-height: 180px; padding: 30px 22px 24px; } .sai .carta .pr, .sai .carta .pr svg { height: 140px; } .sai .carta b { font-size: 29px; } .prateleira { height: 150px; } .xadrez { height: 72px; background-size: 72px 72px; } .demo-passo { padding: 44px 46px; min-height: 420px; }
+}

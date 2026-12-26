@@ -28,7 +28,7 @@ async function pixels(arquivo) {
 export async function olha(arquivo, { baixando, passo } = {}) {
   const minha = ++vez; chega = false; const { w, h, px } = await pixels(arquivo); try { turma ||= chama(baixando); var ts = await turma; } catch (e) { turma = null; throw e; } if (minha !== vez) throw new Error('parou');
   const J = pedacos(w, h), m = Math.min(w, h), topo = new Map(), t0 = performance.now(), de = J.length; let feito = 0, i = 0;
-  const junta = (j, por) => { let vence = null; for (const k in por) { if (k[0] === '_') continue; const q = por[k]; if (q > .55 && (!vence || q > por[vence])) vence = k; const l = topo.get(k) || topo.set(k, { p: [], onde: null, v: 0 }).get(k); l.p = [...l.p, q].sort((a, b) => b - a).slice(0, 3); const v = q * (1.15 - j.t / m * .3); if (v > l.v) { l.v = v; l.onde = j; } } return vence; };
+  const junta = (j, por) => { let vence = null; for (const k in por) { if (k[0] === '_') continue; const q = por[k]; if (q > .55 && (!vence || q > por[vence])) vence = k; const l = topo.get(k) || topo.set(k, { p: [], onde: null, v: 0 }).get(k); l.p = [...l.p, q].sort((a, b) => b - a).slice(0, 3); const v = q * (1.35 - j.t / m * .7); if (v > l.v) { l.v = v; l.onde = j; } } return vence; };
   const meio = j => ({ x: (j.x + j.t / 2) / w, y: (j.y + j.t / 2) / h, lx: j.t / w, ly: j.t / h });
   await Promise.all(ts.map(t => new Promise((ok, ruim) => {
     const proximo = () => { if (minha !== vez) return ruim(new Error('parou')); if (chega || i >= J.length || performance.now() - t0 > 20000) return ok(); t.postMessage({ vez: minha, pedaco: J[i++] }); };

@@ -38,7 +38,7 @@ const Z = () => ({ k: 0, p: 0, c: 0, g: 0 }), mais = (a, b, f = 1) => ({ k: a.k 
 const doLado = ([f, q, u]) => conta(COMIDAS.get(f), q, u);
 // a receita sai com o que a pessoa tem em casa; sem isso, com o primeiro de cada troca
 export const receitaDe = (x, tem = new Set(), semCarne = false) => { const r = RECEITAS.find(y => y.id === x.r); return r && (encaixa(r, tem, semCarne) || encaixa(r, tem, false)); };
-export function somaRef(x) { let s = Z(); if (x.r) s = mais(s, nutre(receitaDe(x, new Set(x.com || []), !!x.sc)), x.por || 1); for (const l of x.l || []) s = mais(s, doLado(l)); return s; }
+export function somaRef(x) { if (x.ja) return x.ja; let s = Z(); if (x.r) s = mais(s, nutre(receitaDe(x, new Set(x.com || []), !!x.sc)), x.por || 1); for (const l of x.l || []) s = mais(s, doLado(l)); return s; }
 export const somaDia = d => REFS.reduce((a, m) => d[m] ? mais(a, somaRef(d[m])) : a, Z());
 
 /* ---------- variações de acompanhamento ---------- */
@@ -78,15 +78,18 @@ function umaRef(m, op, alvo, protAlvo, P) {
   const lista = P[m], pr = op.rapido || m === 'almoco' || m === 'janta' ? [] : null, usa = PRONTOS[m] && op.sorte() < .4 && !pr?.length ? PRONTOS[m].map(p => [p, fator(p[0], op)]) : null;
   if (PRONTOS[m] && (usa || !lista.length)) { const x = doPronto(m, sorteia(usa || PRONTOS[m].map(p => [p, 1]), op.sorte), op.semCarne); if (x) return x; } const f = sorteia(lista, op.sorte); if (!f) return null; const b = acerta(m, f, alvo, protAlvo); return b && { ...b, f };
 }
+// fixos: o que já foi comido hoje, por refeição. O resto do dia se acerta em volta disso
 export function monta(op) {
-  const M = op.meta || PADRAO, r = op.sorte || Math.random, o = { ...op, sorte: r }, P = {}; for (const m of REFS) P[m] = peneira(m, o); let bom = null, nota = 1e9;
+  const M = op.meta || PADRAO, r = op.sorte || Math.random, o = { ...op, sorte: r }, F = op.fixos || {}, P = {}, vaz = REFS.filter(m => !F[m]); let bom = null, nota = 1e9; const base = {}; let ja = Z(); for (const m of REFS) if (F[m]) { base[m] = { ja: F[m] }; ja = mais(ja, F[m]); }
+  if (!vaz.length) return base; for (const m of vaz) P[m] = peneira(m, o);
+  // quem fecha a conta é a maior refeição que falta; cada uma fica entre metade e pouco mais que o normal
+  const fecha = ['almoco', 'janta', 'cafe', 'lanche'].find(m => vaz.includes(m)), ordem = [...vaz.filter(m => m !== fecha), fecha], partes = vaz.reduce((a, m) => a + PARTE[m], 0), sobra = Math.max(0, M.k - ja.k), alvoDe = m => Math.max(M.k * PARTE[m] * .5, Math.min(M.k * PARTE[m] * 1.3, sobra * PARTE[m] / partes)), protDe = m => Math.max(0, M.p - ja.p) * PARTE[m] / partes, teto = M.k > 3000 ? .46 : .42;
   for (let n = 0; n < 260; n++) {
-    const d = {}; let s = Z(), ok = true, prots = [], torto = 0; for (const m of ['cafe', 'lanche', 'janta', 'almoco']) {
-      // o almoço fecha a conta: leva o que sobrou da meta
-      const alvo = m === 'almoco' ? Math.max(M.k * .26, Math.min(M.k * (M.k > 3000 ? .46 : .42), M.k - s.k)) : M.k * PARTE[m], x = umaRef(m, o, alvo, m === 'almoco' ? Math.max(0, M.p - s.p) : M.p * PARTE[m], P); if (!x) { ok = false; break; } d[m] = x.ref; s = mais(s, x.s); torto += Math.max(0, Math.abs(x.s.k - M.k * PARTE[m]) / (M.k * PARTE[m]) - .28) * 14; if (x.f && (m === 'almoco' || m === 'janta')) prots.push(x.f.prot); }
-    if (!ok) continue; const desvio = Math.abs(s.k - M.k) / M.k * 100, v = desvio * 2.4 + Math.max(0, M.p - s.p) / M.p * 90 + Math.max(0, s.g - M.g * 1.15) / M.g * 24 + (prots[0] === prots[1] ? 9 : 0) + (d.almoco.r === d.janta.r ? 60 : 0) + (d.cafe.r && d.cafe.r === d.lanche.r ? 40 : 0) + torto + r() * 3; if (v < nota) { nota = v; bom = d; }
+    const d = {}; let s = { ...ja }, ok = true, prots = [], torto = 0; for (const m of ordem) {
+      const alvo = m === fecha ? Math.max(alvoDe(m) * (ja.k ? .92 : .74), Math.min(M.k * (fecha === 'almoco' ? teto : PARTE[m] * 1.35), M.k - s.k)) : alvoDe(m), x = umaRef(m, o, alvo, m === fecha ? Math.max(0, M.p - s.p) : protDe(m), P); if (!x) { ok = false; break; } d[m] = x.ref; s = mais(s, x.s); torto += Math.max(0, Math.abs(x.s.k - alvoDe(m)) / alvoDe(m) - .28) * 14 + Math.max(0, x.s.k / (M.k * PARTE[m]) - 1.4) * 90; if (x.f && (m === 'almoco' || m === 'janta')) prots.push(x.f.prot); }
+    if (!ok) continue; const desvio = Math.abs(s.k - Math.max(M.k, ja.k)) / M.k * 100, v = desvio * 2.4 + Math.max(0, M.p - s.p) / M.p * 90 + Math.max(0, s.g - M.g * 1.15) / M.g * 24 + (prots[1] && prots[0] === prots[1] ? 9 : 0) + (d.almoco && d.janta && d.almoco.r === d.janta.r ? 60 : 0) + (d.cafe?.r && d.cafe.r === d.lanche?.r ? 40 : 0) + torto + r() * 3; if (v < nota) { nota = v; bom = d; }
   }
-  if (bom && op.usaTem) for (const m of REFS) if (bom[m].r) { const c = receitaDe(bom[m], op.tem, op.semCarne); bom[m].com = c.usa.filter(x => c.escolha.includes(x)); } if (bom && op.semCarne) for (const m of REFS) bom[m].sc = 1; return bom;
+  if (!bom) return null; for (const m of vaz) { if (op.usaTem && bom[m].r) { const c = receitaDe(bom[m], op.tem, op.semCarne); bom[m].com = c.usa.filter(x => c.escolha.includes(x)); } if (op.semCarne) bom[m].sc = 1; } return { ...base, ...bom };
 }
 // troca uma refeição só, sem estragar a conta do dia
 export function troca(d, m, op) {
@@ -96,7 +99,7 @@ export function troca(d, m, op) {
 }
 
 /* ---------- pra mostrar e pra anotar ---------- */
-export const tituloDe = (m, x) => x.r ? RECEITAS.find(r => r.id === x.r).n : pronto(m, x.pr)?.[1] || 'Refeição';
+export const tituloDe = (m, x) => x.ja ? 'O que você já anotou' : x.r ? RECEITAS.find(r => r.id === x.r).n : pronto(m, x.pr)?.[1] || 'Refeição';
 export const minutosDe = x => x.r ? RECEITAS.find(r => r.id === x.r).min : 8;
 const junta = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l.at(-1);
 const VARIOS = { pao: 'pães franceses', ovo: 'ovos cozidos', ovofrito: 'ovos fritos', ovomexido: 'ovos mexidos', torrada: 'torradas', banana: 'bananas', maca: 'maçãs', laranja: 'laranjas', tapioca: 'tapiocas' }, UM = { pao: 'um pão francês', ovo: 'um ovo cozido', ovofrito: 'um ovo frito', ovomexido: 'um ovo mexido', torrada: 'uma torrada', banana: 'uma banana', maca: 'uma maçã', laranja: 'uma laranja', tapioca: 'uma tapioca' };
@@ -117,7 +120,7 @@ const quilo = g => g > 950 ? `${(Math.ceil(g / 100 - .01) / 10).toLocaleString('
 // dias: lista de cardápios. pessoas: pra quantas. tem: o que já está em casa não entra
 export function compras(dias, { pessoas = 1, tem = new Set(), semCarne = false } = {}) {
   const S = new Map(), T = new Map(), poe = (id, g) => S.set(id, (S.get(id) || 0) + g), solta = (n, g) => T.set(n, (T.get(n) || 0) + g);
-  for (const d of dias) for (const m of REFS) { const x = d?.[m]; if (!x) continue; if (x.r) { const c = receitaDe(x, new Set(x.com || []), semCarne || !!x.sc); for (const i of ingredientes(c, (x.por || 1) * pessoas)) { if (i.basico || i.extra || i.opcional && !/^(?:alho|cebola|limao)$/.test(i.id)) continue; poe(i.id, gramas(i.id, i.q, i.un) || 0); } } for (const [f, q, u] of x.l || []) { const c = COMIDAS.get(f), g = (u === 'g' || u === 'ml' ? q : q * (c.un[u] || 0)) * pessoas; if (COMPRA_LADO[f]) poe(COMPRA_LADO[f], f === 'cafeleite' ? g * .6 : f === 'salada' ? g : g); else if (SOLTO[f]) solta(f, f === 'sucolaranja' ? g * 1.6 : g); } }
+  for (const d of dias) for (const m of REFS) { const x = d?.[m]; if (!x || x.feito || x.ja) continue; if (x.r) { const c = receitaDe(x, new Set(x.com || []), semCarne || !!x.sc); for (const i of ingredientes(c, (x.por || 1) * pessoas)) { if (i.basico || i.extra || i.opcional && !/^(?:alho|cebola|limao)$/.test(i.id)) continue; poe(i.id, gramas(i.id, i.q, i.un) || 0); } } for (const [f, q, u] of x.l || []) { const c = COMIDAS.get(f), g = (u === 'g' || u === 'ml' ? q : q * (c.un[u] || 0)) * pessoas; if (COMPRA_LADO[f]) poe(COMPRA_LADO[f], f === 'cafeleite' ? g * .6 : f === 'salada' ? g : g); else if (SOLTO[f]) solta(f, f === 'sucolaranja' ? g * 1.6 : g); } }
   if (S.has('arroz') && S.has('arrozp')) { S.set('arroz', S.get('arroz') + S.get('arrozp') * .36); S.delete('arrozp'); }
   const L = []; for (const [id, g] of S) { if (tem.has(id) || !g) continue; const v = VENDE[id], g0 = ING[id].g; if (!v) { L.push({ nome: maiuscula(nome(id)), qtd: quilo(g), g: g0 }); continue; } if (v[0] === 'kg') { L.push({ nome: v[2] || maiuscula(nome(id)), qtd: quilo(g * v[1]), g: g0 }); continue; } const n = Math.max(1, Math.ceil(g / v[1] - .15)); L.push({ nome: v[3] || maiuscula(nome(id)), qtd: v[2] ? `${n} ${n > 1 ? PLU[v[2]] : v[2]}` : String(n), g: g0 }); }
   const lar = T.get('sucolaranja'); if (lar) { T.set('laranja', (T.get('laranja') || 0) + lar); T.delete('sucolaranja'); } for (const [f, g] of T) { const [n, u, t] = SOLTO[f], q = Math.max(1, Math.ceil(g / u - .1)); L.push({ nome: n, qtd: t ? `${q} ${q > 1 ? t + 's' : t}` : String(q), g: f === 'laranja' ? 'horta' : 'armario' }); }

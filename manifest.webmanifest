@@ -24,6 +24,7 @@
   "shortcuts": [
     { "name": "Abrir a geladeira", "url": "./?geladeira", "icons": [{ "src": "img/ovo-192.png", "sizes": "192x192" }] },
     { "name": "Meu dia fitness", "short_name": "Fitness", "url": "./?fit", "icons": [{ "src": "img/ovo-192.png", "sizes": "192x192" }] },
+    { "name": "Cardápio do dia", "short_name": "Cardápio", "url": "./?cardapio", "icons": [{ "src": "img/ovo-192.png", "sizes": "192x192" }] },
     { "name": "Beber água", "url": "./?agua", "icons": [{ "src": "img/ovo-192.png", "sizes": "192x192" }] },
     { "name": "Tirar foto", "url": "./?foto", "icons": [{ "src": "img/ovo-192.png", "sizes": "192x192" }] },
     { "name": "Lista de compras", "url": "./?compras", "icons": [{ "src": "img/ovo-192.png", "sizes": "192x192" }] }

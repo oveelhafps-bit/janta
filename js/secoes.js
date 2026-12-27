@@ -59,7 +59,7 @@ export function liga(abre) {
   }, { rootMargin: '500px 0px' }).observe(dfit);
 
   /* os três cartões do fitness: o boneco troca de exercício, a água corre e os pratos giram */
-  const vt = $('.fit-vitrine'), vaiFit = depoisDe => { dispatchEvent(new Event('abre-fit')); setTimeout(depoisDe, 1100); }; $('.v-agua', vt).onclick = () => vaiFit(() => $('.a-barra')?.click()); $('.v-treino', vt).onclick = () => vaiFit(() => $('.f-treino')?.scrollIntoView({ block: 'center', behavior: calmo ? 'instant' : 'smooth' })); $('.v-leves', vt).onclick = () => vaiFit(() => $('.f-leves .link')?.click());
+  const vt = $('.fit-vitrine'), vaiFit = depoisDe => { dispatchEvent(new Event('abre-fit')); setTimeout(depoisDe, 1100); }; $('.v-agua', vt).onclick = () => vaiFit(() => $('.a-barra')?.click()); $('.v-cardapio', vt).onclick = () => vaiFit(async () => (await import('./cardapio.js')).abreCardapio()); $('.v-treino', vt).onclick = () => vaiFit(() => $('.f-treino')?.scrollIntoView({ block: 'center', behavior: calmo ? 'instant' : 'smooth' })); $('.v-leves', vt).onclick = () => vaiFit(() => $('.f-leves .link')?.click());
   new IntersectionObserver(async ([q], o) => {
     if (!q.isIntersecting) return; o.disconnect(); const [{ boneco, EXERCICIOS }, { FILTRO }, { ehFit }] = await Promise.all([import('./boneco.js'), import('./agua.js'), import('./nutri.js')]), nomes = Object.keys(EXERCICIOS), b = boneco('agachamento'), em = $('.v-treino em', vt), fl = $('.v-filtro', vt), pr = $('.v-pratos', vt); $('.v-gente', vt).append(b.svg); fl.innerHTML = FILTRO.replaceAll('jarra', 'jarra-v');
     const nv = $('.nivel', fl), fio = $('.fio', fl), L = RECEITAS.map(r => encaixa(r, new Set(r.precisa.flat().concat(r.combina)), false)).filter(c => c.r.fit && ehFit(c)), img = () => { const c = L[k++ % L.length], i = el('img', { src: pratoImg(c.r.id, c.escolha.concat(c.extras)), alt: '' }); return i; }; let n = 1, k = 3; fio.style.strokeDasharray = '1 1'; fio.style.strokeDashoffset = 1; nv.style.transform = 'translateY(178px)'; pr.append(img()); if (calmo) { nv.style.transform = 'translateY(130px)'; return; }
@@ -68,4 +68,9 @@ export function liga(abre) {
       await espera(900); anima(fio, { strokeDashoffset: [0, -1] }, { duration: .2 }); await espera(2700);
     });
   }, { rootMargin: '300px 0px' }).observe(vt);
+  // a bandeja: cardápios de verdade, sorteados na hora
+  const tira = $('.v-cardapio .k-tira', vt); new IntersectionObserver(async ([q], o) => {
+    if (!q.isIntersecting) return; o.disconnect(); const [P, { figuraDe }] = await Promise.all([import('./plano.js'), import('./cardapio.js')]), nichos = P.REFS.map(() => el('span')); tira.append(...nichos); let s = Math.floor(Date.now() / 6e5), d = P.monta({ sorte: P.dado(s) }); nichos.forEach((n, i) => n.append(figuraDe(d[P.REFS[i]]))); if (calmo) return;
+    naTela(tira, async vivo => { await espera(2600); if (!vivo()) return; d = P.monta({ sorte: P.dado(++s) }); for (let i = 0; i < 4; i++) { const v = nichos[i].firstChild, n = figuraDe(d[P.REFS[i]]); await anima(v, { scale: .2, rotate: 160, opacity: 0 }, { duration: .16, ease: 'easeIn' }).finished; v.replaceWith(n); anima(n, { scale: [.2, 1], rotate: [-160, 0], opacity: [0, 1] }, { type: 'spring', stiffness: 170, damping: 16 }); await espera(90); if (!vivo()) return; } });
+  }, { rootMargin: '300px 0px' }).observe(tira);
 }
